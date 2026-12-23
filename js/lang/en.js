@@ -96,7 +96,7 @@ export default {
 
   intro: 'Build a town from the Dark Age to the Imperial Age. Every building starts with a question.',
   howOld: 'How old are you?',
-  howOldNote: 'This only sets how hard the questions are. You can change it later.',
+  howOldNote: 'This only sets how hard the questions are. Changing it later starts a new town.',
   how: minutes => `Tap a plot, choose Build and answer a question. Building takes ${minutes} minutes, and more right answers make it faster. Your town keeps working while you are away.`,
   answered: (right, total) => `<b>${right} of ${total}</b> questions answered right so far.`,
   difficulty: 'Question difficulty, by age',
@@ -117,6 +117,7 @@ export default {
     replaces: 'It will replace the town on this device. To keep that one, copy its code first.',
     open: 'Open this town',
   },
+  changeAgeAsk: band => `<b>Change to “${band}”?</b> Your town will be gone for good, and a new one starts in the ${ages[0]}.`,
   startOver: 'Start over',
   startOverAsk: '<b>Start over?</b> Your town will be gone for good.',
   keepTown: 'Keep my town',

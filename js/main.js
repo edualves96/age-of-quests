@@ -294,19 +294,23 @@ function start(town) {
   if (document.startViewTransition) document.startViewTransition(drawAll); else drawAll();
 }
 
-function showMenu(confirming = false) {
+// Both ways of losing a town ask first. confirming: 'wipe', or the id of the age range to change to.
+function showMenu(confirming = null) {
   view = { mode: 'menu' };
   const total = state.right + state.wrong;
+  const sure = (text, button) => `<p>${text}</p><div class="row"><button class="btn quiet" data-do="menu">${T.keepTown}</button><button class="btn danger" ${button}>${T.startOver}</button></div>`;
   show(`<div class="top plain"><h2 id="sheet-title">Age of Quests</h2>${closeButton()}</div>
     <p>${T.how(RULES.buildMinutes)}</p>
     ${total ? `<p>${T.answered(state.right, total)}</p>` : ''}
-    <div class="group"><h3>${T.difficulty}</h3><div class="choices">${BANDS.map(b => `<button class="btn" data-reband="${b.id}" aria-pressed="${b.id === state.band}">${T.bands[b.id]}</button>`).join('')}</div></div>
+    <div class="group"><h3>${T.difficulty}</h3><div class="choices">${BANDS.map(b => `<button class="btn" data-reband="${b.id}" aria-pressed="${b.id === state.band}">${T.bands[b.id]}</button>`).join('')}</div>
+      ${T.bands[confirming] ? sure(T.changeAgeAsk(T.bands[confirming]), `data-band="${confirming}"`) : ''}</div>
     <div class="group"><h3>${T.language}</h3><div class="choices">${languageButtons()}</div></div>
     <div class="group"><h3>${T.backup.heading}</h3><div class="row"><button class="btn quiet" data-do="code">${T.backup.get}</button><button class="btn quiet" data-do="enter">${T.backup.have}</button></div></div>
     ${installPrompt ? `<div class="group"><button class="btn quiet" data-do="install">${T.install}</button></div>` : ''}
-    <div class="group">${confirming
-      ? `<p>${T.startOverAsk}</p><div class="row"><button class="btn quiet" data-do="menu">${T.keepTown}</button><button class="btn danger" data-do="wipe">${T.startOver}</button></div>`
+    <div class="group">${confirming === 'wipe'
+      ? sure(T.startOverAsk, 'data-do="wipe"')
       : `<button class="btn quiet" data-do="confirm">${T.startOver}</button>`}</div>`);
+  if (confirming) sheet.querySelector('[data-do="menu"]').focus({ focusVisible: false }); // also scrolls to the question
 }
 
 /* Moving a town to another device */
@@ -380,17 +384,11 @@ sheet.addEventListener('click', e => {
   if (choice) return choose(+choice);
   if (band) return start(E.newGame(band, Date.now()));
   if (lang) return changeLanguage(lang);
-  if (reband) {
-    if (reband === state.band) return;
-    state.band = reband;
-    state.pending = {};
-    save();
-    return showMenu();
-  }
+  if (reband) return showMenu(reband === state.band ? null : reband);
   ({
     close: () => sheet.close(),
     menu: () => showMenu(),
-    confirm: () => showMenu(true),
+    confirm: () => showMenu('wipe'),
     wipe: () => { localStorage.removeItem(SAVE); state = null; showStart(); },
     title: () => showStart(),
     code: () => showCode(),

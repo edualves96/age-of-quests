@@ -99,7 +99,7 @@ export default {
 
   intro: 'Constrói uma vila, da Idade das Trevas à Idade Imperial. Cada edifício começa com uma pergunta.',
   howOld: 'Quantos anos tens?',
-  howOldNote: 'Só serve para escolher a dificuldade das perguntas. Podes mudar mais tarde.',
+  howOldNote: 'Só serve para escolher a dificuldade das perguntas. Se a mudares mais tarde, começas uma vila nova.',
   how: minutes => `Toca num terreno, escolhe Construir e responde a uma pergunta. Cada obra demora ${minutes} minutos, mas acaba mais depressa com mais respostas certas. A tua vila continua a trabalhar quando não estás.`,
   answered: (right, total) => `Já acertaste em <b>${right} de ${total}</b> perguntas.`,
   difficulty: 'Dificuldade das perguntas, por idade',
@@ -120,6 +120,7 @@ export default {
     replaces: 'Vai substituir a vila que tens neste dispositivo. Se a quiseres guardar, copia primeiro o código dela.',
     open: 'Abrir esta vila',
   },
+  changeAgeAsk: band => `<b>Mudar para «${band}»?</b> A tua vila desaparece para sempre e começas outra na ${ages[0]}.`,
   startOver: 'Começar de novo',
   startOverAsk: '<b>Começar de novo?</b> A tua vila desaparece para sempre.',
   keepTown: 'Manter a vila',
