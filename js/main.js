@@ -4,6 +4,7 @@ import { building, emptyPlot, grove } from './art.js';
 import { Scene, time } from './scene.js';
 import { LANGUAGES, T, setLanguage } from './i18n.js';
 import { exists, wording } from './questions/index.js';
+import { codeFromTown, townFromCode } from './backup.js';
 
 const SAVE = 'age-of-quests';
 const $ = selector => document.querySelector(selector);
@@ -280,11 +281,12 @@ function showStart() {
     <div class="choices small">${languageButtons()}</div>
     <p>${T.intro}</p>
     <h3>${T.howOld}</h3><div class="choices">${BANDS.map(b => `<button class="btn" data-band="${b.id}">${T.bands[b.id]}</button>`).join('')}</div>
-    <p class="stakes">${T.howOldNote}</p>`);
+    <p class="stakes">${T.howOldNote}</p>
+    <div class="group"><button class="btn quiet" data-do="enter">${T.backup.have}</button></div>`);
 }
 
-function start(band) {
-  state = E.newGame(band, Date.now());
+function start(town) {
+  state = town;
   earned = {};
   save();
   document.body.classList.remove('starting');
@@ -300,10 +302,64 @@ function showMenu(confirming = false) {
     ${total ? `<p>${T.answered(state.right, total)}</p>` : ''}
     <div class="group"><h3>${T.difficulty}</h3><div class="choices">${BANDS.map(b => `<button class="btn" data-reband="${b.id}" aria-pressed="${b.id === state.band}">${T.bands[b.id]}</button>`).join('')}</div></div>
     <div class="group"><h3>${T.language}</h3><div class="choices">${languageButtons()}</div></div>
+    <div class="group"><h3>${T.backup.heading}</h3><div class="row"><button class="btn quiet" data-do="code">${T.backup.get}</button><button class="btn quiet" data-do="enter">${T.backup.have}</button></div></div>
     ${installPrompt ? `<div class="group"><button class="btn quiet" data-do="install">${T.install}</button></div>` : ''}
     <div class="group">${confirming
       ? `<p>${T.startOverAsk}</p><div class="row"><button class="btn quiet" data-do="menu">${T.keepTown}</button><button class="btn danger" data-do="wipe">${T.startOver}</button></div>`
       : `<button class="btn quiet" data-do="confirm">${T.startOver}</button>`}</div>`);
+}
+
+/* Moving a town to another device */
+
+const codeBox = (text, attributes) => `<textarea class="code" id="code" rows="${Math.max(4, Math.ceil(text.length / 24))}" ${attributes} autocomplete="off" autocapitalize="off" spellcheck="false">${text}</textarea>`;
+
+function showCode() {
+  view = { mode: 'code' };
+  announce(E.settle(state, Date.now()));
+  if (view.mode !== 'code') return; // the city was completed just now
+  show(`<div class="top plain"><h2 id="sheet-title">${T.backup.title}</h2>${closeButton()}</div>
+    <p>${T.backup.about}</p>
+    ${codeBox(codeFromTown(state), 'readonly aria-labelledby="sheet-title"')}
+    <p class="stakes">${T.backup.how}</p>
+    <div class="row"><button class="btn quiet" data-do="menu">${T.backup.back}</button><button class="btn" data-do="copy">${T.backup.copy}</button></div>`);
+}
+
+async function copyCode(button) {
+  const box = $('#code');
+  let copied = true;
+  try { await navigator.clipboard.writeText(box.value); } catch {
+    box.focus();
+    box.select();
+    copied = document.execCommand('copy');
+  }
+  if (copied) button.textContent = T.backup.copied;
+}
+
+function showEnter() {
+  view = { mode: 'enter' };
+  show(`<div class="top plain"><h2 id="sheet-title">${T.backup.enterTitle}</h2>${closeButton()}</div>
+    <p id="code-help">${T.backup.enter}</p>
+    ${codeBox('', 'aria-labelledby="code-help"')}
+    <p class="verdict bad" role="alert" hidden></p>
+    <div class="row"><button class="btn quiet" data-do="${state ? 'menu' : 'title'}">${T.backup.back}</button><button class="btn" data-do="check">${T.backup.next}</button></div>`);
+  $('#code').focus();
+}
+
+function checkCode() {
+  const town = townFromCode($('#code').value);
+  if (!town) {
+    const message = sheet.querySelector('.verdict');
+    message.hidden = false;
+    message.textContent = T.backup.invalid;
+    return;
+  }
+  view = { mode: 'found', town };
+  const buildings = E.IDS.filter(id => town.b[id].lvl).length;
+  show(`<div class="top plain"><h2 id="sheet-title">${T.backup.enterTitle}</h2>${closeButton()}</div>
+    <p>${T.backup.found(town.age, buildings, town.right)}</p>
+    ${state ? `<p>${T.backup.replaces}</p>` : ''}
+    <div class="row"><button class="btn quiet" data-do="${state ? 'menu' : 'title'}">${T.backup.back}</button><button class="btn" data-do="open">${T.backup.open}</button></div>`);
+  sheet.querySelector('[data-do="open"]').focus({ focusVisible: false });
 }
 
 function showComplete() {
@@ -322,7 +378,7 @@ sheet.addEventListener('click', e => {
   const { ask, choice, band, reband, lang } = button.dataset;
   if (ask) return askFor(ask);
   if (choice) return choose(+choice);
-  if (band) return start(band);
+  if (band) return start(E.newGame(band, Date.now()));
   if (lang) return changeLanguage(lang);
   if (reband) {
     if (reband === state.band) return;
@@ -336,13 +392,19 @@ sheet.addEventListener('click', e => {
     menu: () => showMenu(),
     confirm: () => showMenu(true),
     wipe: () => { localStorage.removeItem(SAVE); state = null; showStart(); },
+    title: () => showStart(),
+    code: () => showCode(),
+    copy: () => copyCode(button),
+    enter: () => showEnter(),
+    check: () => checkCode(),
+    open: () => { start(view.town); beat(); },
     install: async () => { const prompt = installPrompt; installPrompt = null; await prompt.prompt(); showMenu(); },
   })[button.dataset.do]?.();
 });
 sheet.addEventListener('cancel', e => { if (view?.mode === 'start') e.preventDefault(); });
 sheet.addEventListener('close', () => {
   if (sheet.open) return; // already reopened for something else
-  if (view?.mode === 'start' && !state) return showStart();
+  if (!state) return showStart(); // there is no town to go back to yet
   const id = view?.id;
   view = null;
   if (id) scene.focus(id);

@@ -3,7 +3,7 @@
 const CACHE = 'age-of-quests-v1';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/game.css',
-  'js/main.js', 'js/config.js', 'js/engine.js', 'js/scene.js', 'js/art.js',
+  'js/main.js', 'js/config.js', 'js/engine.js', 'js/scene.js', 'js/art.js', 'js/backup.js',
   'js/i18n.js', 'js/lang/en.js', 'js/lang/pt.js',
   'js/questions/index.js', 'js/questions/numbers.js',
   'js/questions/en/level1.js', 'js/questions/en/level2.js', 'js/questions/en/level3.js', 'js/questions/en/level4.js',
@@ -32,7 +32,8 @@ self.addEventListener('fetch', e => {
       .then(hit => hit || (request.mode === 'navigate' ? cache.match('./') : undefined));
     // On a very slow connection, do not keep the player waiting for files we already have.
     const slow = new Promise(resolve => setTimeout(async () => { const hit = await saved(); if (hit) resolve(hit); }, 2500));
-    const fresh = fetch(request).then(response => {
+    // no-cache: always ask whether a file changed, so an update never mixes old and new files.
+    const fresh = fetch(request, { cache: 'no-cache' }).then(response => {
       if (response.ok) cache.put(request, response.clone());
       return response;
     });

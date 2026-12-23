@@ -31,4 +31,4 @@ Run `npm test` after a change. It checks the rules, the questions, the offline f
 ## Online
 
 GitHub Pages serves the `main` branch as it is, so every push updates the live game within a few minutes.
-Progress is saved in each player's browser, tied to the web address. Moving the game to another address starts everyone from zero.
+Progress is saved in each player's browser, tied to the web address. The menu can turn a town into a code to paste on another device (`js/backup.js`); nothing is sent anywhere. Moving the game to another address starts everyone from zero.
