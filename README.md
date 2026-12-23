@@ -1,0 +1,34 @@
+# Age of Quests
+
+A calm, single-player city builder where knowledge is the only currency. Nothing to buy, no accounts, no tracking. In European Portuguese and English.
+
+**Play it: https://edualves96.github.io/age-of-quests/**
+
+## Run it on your computer
+
+```
+npm start
+```
+
+Then open http://localhost:4310. Node is the only requirement; there is nothing to install.
+
+## Change things
+
+| What | Where |
+| --- | --- |
+| Build time, bonuses, penalties, costs, output, Ages, level limits | `js/config.js` |
+| Questions (`question \| right \| wrong \| wrong \| wrong`) | `js/questions/pt/` and `js/questions/en/`, `level1.js` (easiest) to `level4.js` (hardest) |
+| Every other word on screen | `js/lang/pt.js` and `js/lang/en.js` |
+| Generated number puzzles | `js/questions/numbers.js` |
+| Artwork | `js/art.js` |
+| Colours of each Age | top of `css/game.css` |
+| Rules | `js/engine.js` |
+
+Line N of a Portuguese question file and line N of the English one are the same question, so add or remove lines in both.
+
+Run `npm test` after a change. It checks the rules, the questions, the offline file list, and that a player who is right only 30% of the time can still finish.
+
+## Online
+
+GitHub Pages serves the `main` branch as it is, so every push updates the live game within a few minutes.
+Progress is saved in each player's browser, tied to the web address. Moving the game to another address starts everyone from zero.

@@ -1,0 +1,416 @@
+import { AGES, BANDS, BUILDINGS, FINAL_BUILDING, RULES } from './config.js';
+import * as E from './engine.js';
+import { building, emptyPlot, grove } from './art.js';
+import { Scene, time } from './scene.js';
+import { LANGUAGES, T, setLanguage } from './i18n.js';
+import { exists, wording } from './questions/index.js';
+
+const SAVE = 'age-of-quests';
+const $ = selector => document.querySelector(selector);
+const sheet = $('#sheet');
+const scene = new Scene($('#town'), id => state && openBuilding(id));
+
+let state = null;
+let view = null;          // what the panel shows: { id, mode, action, question, choice, result }
+let installPrompt = null;
+let earned = {};          // produced since the last "+n" floated up, per building
+
+/* Saving */
+
+function load() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SAVE));
+    if (saved?.v !== 1) return null;
+    for (const key in saved.pending) if (!exists(saved.pending[key])) delete saved.pending[key];
+    return saved;
+  } catch { return null; }
+}
+function save() {
+  if (state) try { localStorage.setItem(SAVE, JSON.stringify(state)); } catch { /* private mode: play on, unsaved */ }
+}
+
+/* Words */
+
+const esc = text => String(text).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
+const num = n => Math.floor(n + 1e-9).toLocaleString(T.locale);
+const short = n => n < 10_000 ? num(n) : n < 1e6 ? `${(Math.floor(n / 100) / 10).toLocaleString(T.locale)}k` : `${(Math.floor(n / 1e5) / 10).toLocaleString(T.locale)}M`;
+const icon = res => `<svg aria-hidden="true"><use href="#i-${res}"/></svg>`;
+const span = ms => {
+  const s = Math.round(Math.abs(ms) / 1000), m = Math.floor(s / 60), rest = s % 60;
+  return [m && `${m} min`, rest && `${rest} s`].filter(Boolean).join(' ') || '0 s';
+};
+const wait = minutes => {
+  if (!Number.isFinite(minutes)) return null;
+  if (minutes < 1) return T.underMinute;
+  if (minutes < 90) return T.aboutMinutes(Math.ceil(minutes));
+  return T.aboutHours(Math.round(minutes / 60));
+};
+const makes = (id, lvl) => Object.entries(E.production(id, lvl))
+  .map(([r, n]) => `<span>${icon(r)}${T.aMinute(T.amount(r, n))}</span>`).join('');
+
+/* Always-visible parts */
+
+// Everything that is not redrawn as you play. Runs at the start and when the language changes.
+function drawWords() {
+  document.documentElement.lang = T.html;
+  $('meta[name="description"]').content = T.description;
+  $('#menu').setAttribute('aria-label', T.menu);
+  $('#town').setAttribute('aria-label', T.town);
+  $('#stock').setAttribute('aria-label', T.stock);
+  $('#stock').innerHTML = E.RES.map(r => `<li title="${T.resources[r]}">${icon(r)}<b data-res="${r}" aria-label="${T.resources[r]}"></b><small data-rate="${r}"></small></li>`).join('');
+}
+
+function setText(el, text) { if (el.textContent !== text) el.textContent = text; }
+
+function drawHud() {
+  const rate = E.rates(state);
+  setText($('#age'), T.ages[state.age]);
+  for (const r of E.RES) {
+    setText($(`[data-res="${r}"]`), short(state.res[r]));
+    setText($(`[data-rate="${r}"]`), rate[r] ? `+${num(rate[r])}/min` : T.noneYet);
+  }
+  const goal = E.nextGoal(state), { id } = goal;
+  setText($('#goal'), {
+    build: () => T.goal.build(id),
+    age: () => T.goal.age(state.age + 1),
+    speed: () => state.b[id].work.kind === 'age' ? T.goal.speedAge(state.age + 1) : T.goal.speed(id),
+    evolve: () => T.goal.evolve(id),
+    save: () => T.goal.save(id === 'hall' ? T.ages[state.age + 1] : T.name(id), wait(E.minutesUntil(state, goal.cost))),
+    done: () => T.goal.done,
+  }[goal.type]());
+  $('#goal').onclick = () => openBuilding(id);
+}
+
+const SKY = ['#27364f', '#86aed0', '#4fa8de', '#5d5aa3'];
+function drawAll() {
+  document.body.dataset.age = state.age;
+  $('meta[name="theme-color"]').content = SKY[state.age];
+  scene.draw(state, Date.now());
+  drawHud();
+}
+
+function toast(text) {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = text;
+  $('#toasts').append(el);
+  setTimeout(() => el.remove(), 4300);
+}
+
+function announce(finished) {
+  if (!finished.length) return;
+  save();
+  const newAge = finished.some(f => f.kind === 'age');
+  if (newAge && document.startViewTransition && !document.hidden) document.startViewTransition(drawAll);
+  else drawAll();
+  for (const f of finished) {
+    toast(f.kind === 'age' ? T.toastAge(f.age) : T.toastDone(f.id));
+    scene.celebrate(f.id);
+  }
+  if (finished.some(f => f.id === FINAL_BUILDING)) showComplete();
+}
+
+/* The panel */
+
+const closeButton = () => `<button class="square" data-do="close" aria-label="${T.close}"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button>`;
+
+function show(html) {
+  sheet.innerHTML = `<div class="body">${html}</div>`;
+  if (!sheet.open) sheet.showModal();
+  sheet.scrollTop = 0;
+}
+
+function openBuilding(id) {
+  view = { id, mode: 'info' };
+  drawPanel();
+}
+
+function heading(id, under) {
+  const { lvl, work } = state.b[id], locked = BUILDINGS[id].age > state.age;
+  const art = locked ? grove() : lvl || work ? building(id, Math.max(1, lvl), state.age) : emptyPlot();
+  return `<div class="top"><svg class="portrait" viewBox="0 0 140 128" aria-hidden="true"><g transform="translate(70 108)">${art}</g></svg>
+    <div><h2 id="sheet-title">${T.name(id)}</h2>${under}</div>${closeButton()}</div>`;
+}
+
+const needs = cost => `<ul class="need">${Object.entries(cost).map(([r, n]) => `<li><span>${icon(r)}${T.amount(r, num(n))}</span>
+  <span class="${state.res[r] >= n ? 'ok' : 'short'}" data-have="${r}" data-need="${n}">${state.res[r] >= n ? T.enough : T.have(num(state.res[r]))}</span></li>`).join('')}</ul>`;
+
+function waitLine(cost) {
+  if (E.canAfford(state, cost)) return '';
+  const eta = wait(E.minutesUntil(state, cost));
+  return `<p class="soft">${eta ? T.enoughIn(eta) : T.notProduced}</p>`;
+}
+
+function infoPanel(id) {
+  const { lvl, work } = state.b[id], info = BUILDINGS[id];
+
+  if (info.age > state.age) {
+    return heading(id, `<p class="soft">${T.blurb(id)}</p>`) + `<p>${T.locked(info.age)}</p>`;
+  }
+
+  const working = work ? `<div class="group">
+      ${work.kind === 'age' ? `<h3>${T.advancing(state.age + 1)}</h3>` : ''}
+      <div class="clockface" data-clock>${time(work.endsAt - Date.now())}</div><div class="meter"><i style="width:${E.progress(work, Date.now()) * 100}%"></i></div>
+      <button class="btn" data-ask="speed">${T.answerToSpeed}</button>
+      <p class="stakes">${stakes(id, 'speed')}</p></div>` : '';
+
+  if (work?.kind === 'build') return heading(id, `<p class="soft">${T.underConstruction}</p>`) + working;
+
+  if (lvl === 0) {
+    return heading(id, `<p class="soft">${T.blurb(id)}</p>`)
+      + `<div class="make">${makes(id, 1)}</div>${needs(info.cost)}
+        <button class="btn" data-ask="build" ${E.allowed(state, id, 'build') ? '' : 'disabled'}>${T.build}</button>${waitLine(info.cost)}
+        <p class="stakes">${T.buildNote}</p>`;
+  }
+
+  const top = heading(id, `<p class="soft">${T.level(lvl)}. ${T.blurb(id)}</p>`) + `<div class="make">${makes(id, lvl)}</div>`;
+  const evolve = E.allowed(state, id, 'evolve')
+    ? `<div class="group"><h3>${T.levelMakes(lvl + 1)}</h3><div class="make">${makes(id, lvl + 1)}</div>
+        <button class="btn ${id === 'hall' ? 'quiet' : ''}" data-ask="evolve">${T.evolve}</button>
+        <p class="stakes">${stakes(id, 'evolve')}</p></div>`
+    : `<p class="soft">${state.age < AGES.length - 1 ? T.levelLimit(lvl, state.age) : T.best}</p>`;
+
+  let advance = '';
+  if (id === 'hall' && !work && AGES[state.age].advance) {
+    const missing = E.missingForAge(state), cost = AGES[state.age].advance;
+    advance = `<div class="group"><h3>${T.advanceTo(state.age + 1)}</h3>${needs(cost)}
+      ${missing.length ? `<p>${T.finishFirst(missing)}</p>` : waitLine(cost)}
+      <button class="btn" data-ask="age" ${E.allowed(state, id, 'age') ? '' : 'disabled'}>${T.advance}</button></div>`;
+  }
+  return top + working + advance + evolve;
+}
+
+function stakes(id, action) {
+  if (action === 'speed') return T.stakes.speed(span(RULES.speedUpRight * E.FULL_TIME), span(RULES.slowDownWrong * E.FULL_TIME));
+  if (action === 'evolve') return T.stakes.evolve(RULES.evolveWrongLoss * 100, Object.keys(BUILDINGS[id].makes));
+  return T.stakes[action];
+}
+
+function verdict({ id, action, result }) {
+  const { work, lvl } = state.b[id], V = T.verdict;
+  if (result.stale) return ['even', V.stale];
+  if (action === 'speed') {
+    if (!result.right) return ['bad', V.slower(span(result.shift))];
+    return ['good', work ? V.faster(span(result.shift), time(work.endsAt - Date.now())) : V.finished];
+  }
+  if (action === 'evolve') {
+    if (result.right) return ['good', V.evolved(id, lvl)];
+    return ['bad', V.lost(Object.entries(result.lost).map(([r, n]) => T.amount(r, num(n))))];
+  }
+  if (!result.right) return ['bad', V.free];
+  return ['good', action === 'age' ? V.ageStarted(state.age + 1, span(E.FULL_TIME)) : V.started(span(E.FULL_TIME))];
+}
+
+// What to offer after an answer: the natural next question for this building.
+function followUp({ id, action, result }) {
+  if (state.b[id].work) return ['speed', action === 'speed' ? T.another : T.speedUp];
+  if (action === 'speed') return null;
+  if (E.allowed(state, id, action)) return [action, result.right ? T.evolveAgain : T.tryAnother];
+  return null;
+}
+
+function questionPanel() {
+  const { id, question, choice, result } = view;
+  const { q, opts } = wording(question, T);
+  const answers = opts.map((opt, i) => {
+    const mark = !result || result.stale ? '' : i === result.correct ? 'good' : i === choice ? 'bad' : '';
+    const note = { good: `<em>${T.correct}</em>`, bad: `<em>${T.yourAnswer}</em>` }[mark] || '';
+    return `<button class="answer ${mark}" data-choice="${i}" ${result ? 'disabled' : ''}><span>${esc(opt)}</span>${note}</button>`;
+  }).join('');
+  let foot = `<p class="stakes">${stakes(id, view.action)}</p>`;
+  if (result) {
+    const [tone, text] = verdict(view), next = followUp(view);
+    foot = `<p class="verdict ${tone}" role="status">${text}</p><div class="row"><button class="btn quiet" data-do="close">${T.back}</button>${next ? `<button class="btn" data-ask="${next[0]}">${next[1]}</button>` : ''}</div>`;
+  }
+  return `<div class="top plain"><span class="subject" data-cat="${question.cat}">${T.categories[question.cat]} <span class="soft">${T.name(id)}</span></span>${closeButton()}</div>
+    <h2 id="sheet-title">${esc(q)}</h2><div class="answers">${answers}</div>${foot}`;
+}
+
+function drawPanel() {
+  show(view.mode === 'question' ? questionPanel() : infoPanel(view.id));
+}
+
+function askFor(action) {
+  announce(E.settle(state, Date.now()));
+  const question = E.ask(state, view.id, action);
+  if (question) {
+    view = { id: view.id, mode: 'question', action, question };
+    save();
+  } else {
+    view = { id: view.id, mode: 'info' };
+  }
+  drawPanel();
+  if (question) sheet.querySelector('.answer').focus({ focusVisible: false });
+}
+
+function choose(choice) {
+  view.choice = choice;
+  view.result = E.answer(state, view.id, view.action, choice, Date.now());
+  save();
+  drawAll();
+  if (view.result.right && view.action === 'evolve') scene.celebrate(view.id);
+  drawPanel();
+  sheet.querySelector('.row .btn:last-child').focus({ focusVisible: false });
+  announce(view.result.finished);
+}
+
+/* Start, menu, finale */
+
+const languageButtons = () => Object.values(LANGUAGES).map(l =>
+  `<button class="btn" lang="${l.html}" data-lang="${l.code}" aria-pressed="${l === T}">${l.label}</button>`).join('');
+
+function changeLanguage(code) {
+  if (code === T.code) return;
+  setLanguage(code);
+  drawWords();
+  if (state) { drawAll(); showMenu(); } else showStart();
+  sheet.querySelector(`[data-lang="${code}"]`).focus({ focusVisible: false });
+}
+
+function showStart() {
+  // The title screen shows a finished city: this is where you are heading.
+  const demo = E.newGame('b1', Date.now());
+  demo.age = 3;
+  for (const id of E.IDS) demo.b[id].lvl = 10;
+  document.body.classList.add('starting');
+  document.body.dataset.age = 3;
+  scene.draw(demo, Date.now());
+  view = { mode: 'start' };
+  show(`<h2 class="title" id="sheet-title">Age of Quests</h2>
+    <div class="choices small">${languageButtons()}</div>
+    <p>${T.intro}</p>
+    <h3>${T.howOld}</h3><div class="choices">${BANDS.map(b => `<button class="btn" data-band="${b.id}">${T.bands[b.id]}</button>`).join('')}</div>
+    <p class="stakes">${T.howOldNote}</p>`);
+}
+
+function start(band) {
+  state = E.newGame(band, Date.now());
+  earned = {};
+  save();
+  document.body.classList.remove('starting');
+  sheet.close();
+  if (document.startViewTransition) document.startViewTransition(drawAll); else drawAll();
+}
+
+function showMenu(confirming = false) {
+  view = { mode: 'menu' };
+  const total = state.right + state.wrong;
+  show(`<div class="top plain"><h2 id="sheet-title">Age of Quests</h2>${closeButton()}</div>
+    <p>${T.how(RULES.buildMinutes)}</p>
+    ${total ? `<p>${T.answered(state.right, total)}</p>` : ''}
+    <div class="group"><h3>${T.difficulty}</h3><div class="choices">${BANDS.map(b => `<button class="btn" data-reband="${b.id}" aria-pressed="${b.id === state.band}">${T.bands[b.id]}</button>`).join('')}</div></div>
+    <div class="group"><h3>${T.language}</h3><div class="choices">${languageButtons()}</div></div>
+    ${installPrompt ? `<div class="group"><button class="btn quiet" data-do="install">${T.install}</button></div>` : ''}
+    <div class="group">${confirming
+      ? `<p>${T.startOverAsk}</p><div class="row"><button class="btn quiet" data-do="menu">${T.keepTown}</button><button class="btn danger" data-do="wipe">${T.startOver}</button></div>`
+      : `<button class="btn quiet" data-do="confirm">${T.startOver}</button>`}</div>`);
+}
+
+function showComplete() {
+  view = { mode: 'complete' };
+  const total = state.right + state.wrong;
+  show(`<h2 class="title" id="sheet-title">${T.completeTitle}</h2>
+    <p>${T.completeBody(state.right, total)}</p>
+    <p>${T.completeNext}</p>
+    <button class="btn" data-do="close">${T.back}</button>`);
+}
+
+sheet.addEventListener('click', e => {
+  if (e.target === sheet) { if (view?.mode !== 'start') sheet.close(); return; }
+  const button = e.target.closest('button');
+  if (!button || button.disabled) return;
+  const { ask, choice, band, reband, lang } = button.dataset;
+  if (ask) return askFor(ask);
+  if (choice) return choose(+choice);
+  if (band) return start(band);
+  if (lang) return changeLanguage(lang);
+  if (reband) {
+    if (reband === state.band) return;
+    state.band = reband;
+    state.pending = {};
+    save();
+    return showMenu();
+  }
+  ({
+    close: () => sheet.close(),
+    menu: () => showMenu(),
+    confirm: () => showMenu(true),
+    wipe: () => { localStorage.removeItem(SAVE); state = null; showStart(); },
+    install: async () => { const prompt = installPrompt; installPrompt = null; await prompt.prompt(); showMenu(); },
+  })[button.dataset.do]?.();
+});
+sheet.addEventListener('cancel', e => { if (view?.mode === 'start') e.preventDefault(); });
+sheet.addEventListener('close', () => {
+  if (sheet.open) return; // already reopened for something else
+  if (view?.mode === 'start' && !state) return showStart();
+  const id = view?.id;
+  view = null;
+  if (id) scene.focus(id);
+});
+$('#menu').addEventListener('click', () => showMenu());
+
+/* Time passing */
+
+function collectPops(before) {
+  const minutes = Math.min(state.t - before, 5000) / 60_000;
+  if (minutes <= 0) return;
+  E.IDS.forEach((id, i) => {
+    if (!state.b[id].lvl) return;
+    const bag = earned[id] ??= { n: {}, next: Date.now() + 1500 + i * 700 };
+    for (const [r, n] of Object.entries(E.production(id, state.b[id].lvl))) bag.n[r] = (bag.n[r] || 0) + n * minutes;
+    if (Date.now() < bag.next) return;
+    const whole = Object.entries(bag.n).filter(([, n]) => n >= 1).map(([r, n]) => [r, Math.floor(n)]);
+    if (!whole.length) return;
+    scene.pop(id, whole.slice(0, 2));
+    earned[id] = { n: {}, next: Date.now() + 9000 };
+  });
+}
+
+function beat() {
+  if (!state || document.hidden) return; // coming back to the tab catches everything up
+  const before = state.t;
+  const finished = E.settle(state, Date.now());
+  announce(finished);
+  collectPops(before);
+  scene.tick(Date.now());
+  drawHud();
+  if (view?.mode === 'info') {
+    const { work } = state.b[view.id], clock = sheet.querySelector('[data-clock]');
+    if (finished.length) drawPanel();
+    else if (work && clock) {
+      setText(clock, time(work.endsAt - Date.now()));
+      sheet.querySelector('.meter i').style.width = `${E.progress(work, Date.now()) * 100}%`;
+    }
+    // Redraw only when something you were waiting for becomes affordable.
+    const before = [...sheet.querySelectorAll('[data-have].short')];
+    if (before.some(el => state.res[el.dataset.have] >= +el.dataset.need)) drawPanel();
+    else for (const el of before) setText(el, T.have(num(state.res[el.dataset.have])));
+  }
+}
+setInterval(beat, 500);
+
+// No timed saving: every answer saves at once, and settle() works out the rest from the clock.
+document.addEventListener('visibilitychange', beat);
+// Open in two tabs? Follow whichever one was played last.
+addEventListener('storage', e => {
+  if (e.key !== SAVE || !e.newValue) return;
+  state = load();
+  if (sheet.open) sheet.close();
+  document.body.classList.remove('starting');
+  drawAll();
+});
+
+/* Install and offline */
+
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; });
+navigator.serviceWorker?.register('sw.js').catch(() => { /* the game works without it, just not offline */ });
+
+drawWords();
+state = load();
+if (state) {
+  const away = E.settle(state, Date.now());
+  drawAll();
+  announce(away);
+} else {
+  showStart();
+}

@@ -1,0 +1,131 @@
+// Every word the player sees in English, except the questions.
+
+const ages = ['Dark Age', 'Feudal Age', 'Castle Age', 'Imperial Age'];
+const resources = { grain: 'Grain', timber: 'Timber', stone: 'Stone', coin: 'Coin' };
+const buildings = {
+  hall: ['Hearth Hall', 'The heart of your town. Advance to the next Age from here.'],
+  farm: ['Barley Field', 'Slow, golden and dependable.'],
+  woodcutter: ["Woodcutter's Camp", 'Chop, stack, repeat.'],
+  fishing: ['Fishing Hut', 'The catch is traded for grain.'],
+  quarry: ['Quarry', 'Your first source of stone.'],
+  windmill: ['Windmill', 'Turns a breeze into bread.'],
+  market: ['Market', 'Your first source of coin.'],
+  sawmill: ['Water Sawmill', 'The river does the hard part.'],
+  mason: ["Masons' Lodge", 'Rough rock in, neat blocks out.'],
+  keep: ['Round Keep', 'Safe roads bring paying travellers.'],
+  harbour: ['Harbour', 'Ships from everywhere, all paying to dock.'],
+  library: ['Great Library', 'Everything you learned, under one roof. Finish it to complete your city.'],
+};
+
+const name = id => buildings[id][0];
+const and = parts => parts.length < 2 ? parts.join('') : `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}`;
+const amount = (r, n) => `${n} ${resources[r].toLowerCase()}`;
+
+export default {
+  code: 'en', label: 'English', html: 'en', locale: 'en-US',
+  description: 'A calm city-building game where every building starts with a trivia question.',
+  ages, resources, name, and, amount,
+  blurb: id => buildings[id][1],
+  bands: { b1: '6 to 9', b2: '10 to 13', b3: '14 to 17', b4: '18 and up' },
+  categories: { geo: 'Geography', hist: 'History', sci: 'Science', art: 'Art and music', sport: 'Sports', nature: 'Nature', num: 'Numbers' },
+
+  menu: 'Menu', close: 'Close', stock: 'Resources', town: 'Your town',
+  plot: {
+    locked: id => `${name(id)}, not open yet`,
+    working: id => `${name(id)}, being built`,
+    empty: id => `${name(id)}, empty plot`,
+    level: (id, n) => `${name(id)}, level ${n}`,
+  },
+
+  noneYet: 'none yet',
+  aMinute: text => `${text} a minute`,
+  underMinute: 'less than a minute',
+  aboutMinutes: n => `about ${n} min`,
+  aboutHours: n => `about ${n} hours`,
+
+  goal: {
+    build: id => `Build the ${name(id)}`,
+    age: i => `Advance to the ${ages[i]}`,
+    speed: id => `Speed up the ${name(id)}`,
+    speedAge: i => `Speed up the ${ages[i]}`,
+    evolve: id => `Evolve the ${name(id)}`,
+    save: (what, eta) => `${what}: ready ${eta ? `in ${eta}` : 'once you have the resources'}`,
+    done: 'Your city is complete',
+  },
+  toastAge: i => `Welcome to the ${ages[i]}`,
+  toastDone: id => `${name(id)} is finished`,
+
+  enough: 'Ready',
+  have: n => `You have ${n}`,
+  enoughIn: eta => `You will have enough in ${eta}.`,
+  notProduced: 'You do not produce everything you need yet.',
+  locked: i => `These woods can be cleared once you reach the <b>${ages[i]}</b>.`,
+  underConstruction: 'Under construction',
+  advancing: i => `Advancing to the ${ages[i]}`,
+  answerToSpeed: 'Answer to speed it up',
+  build: 'Build',
+  buildNote: 'Answer a question to start. A wrong answer costs nothing.',
+  level: n => `Level ${n}`,
+  levelMakes: n => `Level ${n} makes`,
+  evolve: 'Evolve',
+  levelLimit: (n, i) => `Level ${n} is the limit in the ${ages[i]}. Advance to go higher.`,
+  best: 'This is as good as it gets.',
+  advanceTo: i => `Advance to the ${ages[i]}`,
+  finishFirst: ids => `Finish these first: ${and(ids.map(name))}.`,
+  advance: 'Advance',
+
+  stakes: {
+    build: 'Right: building starts. Wrong: nothing is spent.',
+    age: 'Right: your town starts to advance. Wrong: nothing is spent.',
+    speed: (faster, slower) => `Right: ${faster} faster. Wrong: ${slower} slower.`,
+    evolve: (percent, res) => `Right: evolves at once. Wrong: you lose ${percent}% of your ${and(res.map(r => resources[r].toLowerCase()))}.`,
+  },
+  verdict: {
+    stale: 'That finished while you were thinking. Nothing won, nothing lost.',
+    started: span => `Right! Work has started and takes ${span}.`,
+    ageStarted: (i, span) => `Right! The ${ages[i]} is ${span} away.`,
+    free: 'Not this time. Nothing was spent.',
+    slower: span => `Not quite. That adds ${span}.`,
+    faster: (span, left) => `Right! ${span} faster. ${left} to go.`,
+    finished: 'Right! That finished it.',
+    evolved: (id, n) => `Right! ${name(id)} is now level ${n}.`,
+    lost: amounts => `Not quite. You lost ${and(amounts)}.`,
+  },
+  correct: 'Correct', yourAnswer: 'Your answer', back: 'Back to town',
+  another: 'Another question', speedUp: 'Speed it up', evolveAgain: 'Evolve again', tryAnother: 'Try another question',
+
+  intro: 'Build a town from the Dark Age to the Imperial Age. Every building starts with a question.',
+  howOld: 'How old are you?',
+  howOldNote: 'This only sets how hard the questions are. You can change it later.',
+  how: minutes => `Tap a plot, choose Build and answer a question. Building takes ${minutes} minutes, and more right answers make it faster. Your town keeps working while you are away.`,
+  answered: (right, total) => `<b>${right} of ${total}</b> questions answered right so far.`,
+  difficulty: 'Question difficulty, by age',
+  language: 'Language',
+  install: 'Install on this device',
+  startOver: 'Start over',
+  startOverAsk: '<b>Start over?</b> Your town will be gone for good.',
+  keepTown: 'Keep my town',
+  completeTitle: 'Your city is complete',
+  completeBody: (right, total) => `The Great Library is open. You answered <b>${right} of ${total}</b> questions right to get here.`,
+  completeNext: 'Your town is still yours. Keep evolving it as long as you like.',
+
+  numbers: {
+    add: (a, b) => `What is ${a} + ${b}?`,
+    subtract: (a, b) => `What is ${a} − ${b}?`,
+    multiply: (a, b) => `What is ${a} × ${b}?`,
+    divide: (a, b) => `What is ${a} ÷ ${b}?`,
+    double: a => `What is double ${a}?`,
+    half: a => `What is half of ${a}?`,
+    next: (a, b, c) => `What comes next: ${a}, ${b}, ${c}?`,
+    share: (n, a) => `What is one ${{ 4: 'quarter', 5: 'fifth', 10: 'tenth' }[n]} of ${a}?`,
+    area: (w, h) => `A field is ${w} m by ${h} m. What is its area in square metres?`,
+    percent: (p, n) => `What is ${p}% of ${n}?`,
+    square: a => `What is ${a} squared?`,
+    solve: (m, c, total) => `If ${m}x + ${c} = ${total}, what is x?`,
+    triangle: (a, b) => `Two angles of a triangle are ${a}° and ${b}°. What is the third?`,
+    root: a => `What is the square root of ${a}?`,
+    power: n => `What is 2 to the power of ${n}?`,
+    series: n => `What do the whole numbers from 1 to ${n} add up to?`,
+    travel: (speed, minutes) => `At ${speed} km/h, how many kilometres do you cover in ${minutes} minutes?`,
+  },
+};
