@@ -13,6 +13,11 @@ export const RULES = {
   speedUpRight: 0.25,      // right answer: minus 25% of the full build time
   slowDownWrong: 0.10,     // wrong answer: plus 10% of the full build time
   evolveWrongLoss: 0.15,   // wrong answer when evolving: lose 15% of that building's resource
+  recruits: 2,             // soldiers who join for one right answer
+  recruitCost: { grain: 40 },
+  soldiersPerLevel: 2,     // room for soldiers at each level of the barracks
+  huntGrain: 15,           // grain each soldier brings back from a hunt (twice as much in the 2nd Age, and so on)
+  raidRounds: 3,           // questions in a raid: a right one brings more back, a wrong one sends a soldier home
   startResources: { grain: 60, timber: 60, stone: 0, coin: 0 },
 };
 
@@ -33,6 +38,7 @@ export const BUILDINGS = {
   farm: { age: 0, cost: { timber: 40 }, makes: { grain: 6 } },
   woodcutter: { age: 0, cost: { grain: 40 }, makes: { timber: 6 } },
   fishing: { age: 0, cost: { grain: 50, timber: 90 }, makes: { grain: 8 } },
+  barracks: { age: 0, cost: { grain: 60, timber: 60 }, makes: {} }, // makes soldiers, see RULES
   quarry: { age: 1, cost: { grain: 200, timber: 220 }, makes: { stone: 6 } },
   windmill: { age: 1, cost: { timber: 320, stone: 70 }, makes: { grain: 14 } },
   market: { age: 1, cost: { timber: 300, stone: 110 }, makes: { coin: 6 } },
@@ -48,12 +54,20 @@ export const BUILDINGS = {
 
 export const FINAL_BUILDING = 'library';
 
+// Who can be raided. soldiers: how many you need. loot: what each soldier brings back when every round is won.
+// More soldiers than rounds, so that somebody always makes it back.
+export const ENEMIES = {
+  bandits: { age: 1, soldiers: 4, loot: { timber: 20, coin: 10 } },
+  pirates: { age: 2, soldiers: 8, loot: { stone: 30, coin: 40 } },
+  fortress: { age: 3, soldiers: 12, loot: { stone: 60, coin: 60 } },
+};
+
 // levels: chance of drawing from each question level (1 easiest, 4 hardest).
 export const BANDS = [
   { id: 'b1', levels: { 1: 1 } },
   { id: 'b2', levels: { 2: 0.8, 1: 0.2 } },
-  { id: 'b3', levels: { 3: 0.8, 2: 0.2 } },
-  { id: 'b4', levels: { 4: 0.7, 3: 0.3 } },
+  { id: 'b3', levels: { 3: 0.75, 2: 0.2, 4: 0.05 } },
+  { id: 'b4', levels: { 4: 0.7, 3: 0.25, 2: 0.05 } },
 ];
 
 export const CATEGORIES = ['geo', 'hist', 'sci', 'art', 'sport', 'nature', 'num'];

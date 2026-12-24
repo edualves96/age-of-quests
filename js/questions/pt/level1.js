@@ -41,6 +41,16 @@ Como se chama a linha onde o céu parece tocar na terra?|Horizonte|Fronteira|Cos
 Qual destes lugares é o mais frio?|O Polo Norte|O Sara|O Havai|Roma
 Em que país fica Nova Iorque?|Estados Unidos|Egito|China|Brasil
 Em que cidade fica o Big Ben?|Londres|Paris|Roma|Lisboa
+Em que país fica Barcelona?|Espanha|Itália|Brasil|Alemanha
+Que país tem um círculo vermelho no meio de uma bandeira branca?|Japão|Canadá|Brasil|Itália
+Qual destes é o mais pequeno?|Uma aldeia|Um país|Um continente|Uma cidade
+O que chamamos à terra mesmo junto ao mar?|A costa|O cume|O deserto|A cratera
+Que país é famoso pelos moinhos de vento e pelas tulipas?|Países Baixos|Egito|Austrália|México
+O que chamamos à água de um rio que cai de um penhasco?|Uma cascata|Uma lagoa|Um glaciar|Uma maré
+Em que continente fica Portugal?|Europa|África|Ásia|América do Sul
+Qual destes é um continente?|África|Portugal|Londres|O rio Nilo
+Como se chama um modelo redondo da Terra?|Um globo|Uma bússola|Um telescópio|Um postal
+Em que país se diz «bonjour» para cumprimentar?|França|Japão|Espanha|Rússia
 `,
   hist: `
 O que usavam os cavaleiros para se protegerem nas batalhas?|Armadura|Gabardina|Pijama|Penas
@@ -80,6 +90,16 @@ Quem escava coisas antigas para conhecer o passado?|O arqueólogo|O dentista|O a
 Para onde olhavam os marinheiros para se orientarem à noite?|Para as estrelas|Para os semáforos|Para as placas de trânsito|Para os candeeiros
 O que fazia andar os primeiros comboios?|Vapor|Luz do sol|Pilhas|Gasolina
 Onde pintavam animais algumas pessoas da Idade da Pedra?|Nas paredes das grutas|Nos frigoríficos|Nas janelas|Em pratos de papel
+O que usavam os cavaleiros para se enfrentarem nos torneios?|Lanças|Almofadas|Guarda-chuvas|Canas de pesca
+Quem governava um reino?|Um rei ou uma rainha|Um padeiro|Um capitão|Um professor
+Onde ficavam presos os prisioneiros num castelo?|Na masmorra|Na cozinha|No jardim|Na capela
+O que usavam os romanos para levar água às cidades?|Aquedutos|Camiões|Garrafas de plástico|Submarinos
+O que chamamos ao tempo antes de as pessoas saberem escrever?|Pré-História|Idade Média|Futuro|Renascimento
+O que se usava para ver as horas com o Sol?|Um relógio de sol|Uma calculadora|Um rádio|Um telefone
+O que usavam os exploradores para saber onde ficava o norte?|Uma bússola|Um termómetro|Um martelo|Um tambor
+Que animal puxava os barcos ao longo dos canais antes dos motores?|O cavalo|O leão|O coelho|O pinguim
+O que se esconde nos baús das histórias de piratas?|Um tesouro|Trabalhos de casa|Gelado|Neve
+O que foi inventado primeiro?|A roda|O carro|O avião|O computador
 `,
   sci: `
 De que precisam as plantas que vem do Sol?|Luz|Areia|Sal|Barulho
@@ -119,6 +139,16 @@ O que acontece ao gelo quando aquece?|Derrete|Cresce|Arde|Vira pedra
 Qual destas coisas é um gás?|Ar|Sumo|Madeira|Manteiga
 Onde ligamos um candeeiro para ter eletricidade?|A uma tomada|A uma torneira|A um balde|A uma gaveta
 Quantos minutos tem uma hora?|60|100|30|24
+Com que parte do corpo sentes o sabor?|A língua|A orelha|O joelho|O cabelo
+Quantos segundos tem um minuto?|60|100|24|12
+O que se usa para pesar a fruta na loja?|Uma balança|Uma régua|Um relógio|Uma bússola
+O que usamos para nos vermos a nós próprios?|Um espelho|Um íman|Uma régua|Um termómetro
+Qual destes é um sólido?|Uma pedra|O leite|O ar|O sumo de laranja
+Que instrumento usamos para medir o comprimento?|Uma régua|Uma balança|Um relógio|Um termómetro
+Quantos dias tem uma semana?|Sete|Cinco|Dez|Doze
+Como se chama o clarão no céu durante uma trovoada?|Relâmpago|Arco-íris|Nevoeiro|Orvalho
+Que estação vem logo a seguir ao inverno?|Primavera|Outono|Verão|Natal
+O que te ajudam os músculos a fazer?|Mexer|Ouvir|Cheirar|Pensar
 `,
   art: `
 Que cor obténs ao misturar tinta azul e amarela?|Verde|Roxo|Laranja|Cor-de-rosa
@@ -158,6 +188,16 @@ Onde representam os atores uma peça?|Num palco|Num telhado|Num elevador|Num arm
 Que instrumento tem grandes tubos e é comum nas igrejas?|Órgão|Guitarra|Ferrinhos|Flauta de bisel
 Como se chama um boneco que se mexe com fios?|Marioneta|Estátua|Máscara|Robô
 Como se chamam os pauzinhos de cera coloridos para desenhar?|Lápis de cera|Réguas|Colheres|Borrachas
+Que forma é perfeitamente redonda?|Círculo|Quadrado|Triângulo|Retângulo
+Como se chama o sítio onde se veem filmes num ecrã grande?|Cinema|Biblioteca|Padaria|Estádio
+O que usam os pintores para pôr tinta na tela?|Um pincel|Um garfo|Um martelo|Um pente
+A que boneco de madeira crescia o nariz quando mentia?|Pinóquio|Peter Pan|Aladino|Robin dos Bosques
+Quantos lados tem um retângulo?|Quatro|Três|Cinco|Seis
+O que chamamos a uma pessoa que escreve livros?|Escritor|Bailarino|Piloto|Cantor
+O que veste um ator para parecer uma personagem?|Um fato de personagem|Um paraquedas|Um cinto de segurança|Uma mochila
+Quem perdeu um sapatinho de cristal no conto?|Cinderela|Branca de Neve|Capuchinho Vermelho|Rapunzel
+Qual destes instrumentos tem cordas?|Guitarra|Tambor|Trompete|Flauta
+De quem se disfarça o lobo no Capuchinho Vermelho?|Da avó|Do carteiro|Do padeiro|Da professora
 `,
   sport: `
 Quantos jogadores tem cada equipa de futebol em campo?|11|5|7|20
@@ -197,6 +237,16 @@ Que desporto usa uma trave de equilíbrio?|Ginástica|Futebol|Golfe|Vela
 O que ganha o segundo lugar nos Jogos Olímpicos?|A medalha de prata|A medalha de ouro|A medalha de bronze|Uma coroa
 De onde se salta para mergulhar na piscina?|De uma prancha|De um trampolim de circo|De um balancé|De um baloiço
 O que está esticado a meio de um campo de ténis?|Uma rede|Uma ponte de corda|Um rio|Uma vedação
+O que apertam os jogadores uns aos outros no fim do jogo, em sinal de respeito?|A mão|O cinto|Os atacadores|A camisola
+Que parte do corpo usam mais os futebolistas para levar a bola?|Os pés|Os cotovelos|As orelhas|As mãos
+O que ganha o terceiro lugar nos Jogos Olímpicos?|Uma medalha de bronze|Uma medalha de ouro|Uma medalha de prata|Uma taça de madeira
+Em que desporto se bate numa bolinha branca com um taco, até a meter num buraco?|Golfe|Basquetebol|Judo|Voleibol
+Que cartão mostra o árbitro de futebol para avisar um jogador?|Amarelo|Cor-de-rosa|Verde|Preto
+Em que jogo se ganha a dizer «xeque-mate»?|Xadrez|Escondidas|Bowling|Dominó
+O que se salta muitas vezes enquanto alguém a faz girar?|Uma corda|Uma baliza|Uma piscina|Uma bicicleta
+O que levam os esquiadores nas mãos?|Bastões|Raquetes|Remos|Apitos
+Em que desporto se usa um fato branco e um cinto colorido?|Judo|Natação|Ciclismo|Futebol
+Quem defende a baliza?|O guarda-redes|O árbitro|O treinador|O adepto
 `,
   nature: `
 Quantas patas tem uma aranha?|Oito|Seis|Quatro|Dez
@@ -236,5 +286,15 @@ O que cobre o tronco de uma árvore?|Casca|Pelo|Escamas|Penas
 Que animal tem uma carapaça dura e anda devagar?|Tartaruga|Coelho|Cavalo|Raposa
 O que cobre o corpo de uma ave?|Penas|Escamas|Pelo|Lã
 Que animal nos dá lã?|Ovelha|Porco|Galinha|Rã
+Como se chama a cria da galinha?|Pintainho|Vitelo|Gatinho|Girino
+Que animal tem uma bolsa para levar a cria?|Canguru|Leão|Cavalo|Golfinho
+Qual destes animais vive no mar?|Golfinho|Camelo|Esquilo|Cabra
+De que cor é a maioria das folhas na primavera?|Verde|Azul|Cor-de-rosa|Preto
+Que animal faz «muu»?|Vaca|Ovelha|Gato|Pato
+O que têm os coelhos de muito comprido?|As orelhas|Os chifres|As asas|As trombas
+Qual destas frutas é amarela e curva?|Banana|Morango|Cereja|Uva
+O que põem as galinhas?|Ovos|Nozes|Conchas|Sementes
+Que animal está coberto de picos?|Ouriço|Coelho|Vaca|Cisne
+Que inseto é vermelho com pintas pretas?|Joaninha|Abelha|Formiga|Mosca
 `,
 };

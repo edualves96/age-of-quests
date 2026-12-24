@@ -5,11 +5,14 @@
 // worked out from all the others, so a missing or mistyped character is noticed.
 
 import { AGES, BANDS, BUILDINGS } from './config.js';
-import { IDS, RES, newGame } from './engine.js';
+import { IDS, RES, newGame, room } from './engine.js';
 import { BANK } from './questions/index.js';
 
 // Changing the layout below, or adding a building, needs a new version. Old codes must keep working.
-const VERSION = 1;
+// Version 1 had no barracks. A battle that is still going on is left out, like an open question.
+const VERSION = 2;
+const FIRST = IDS.filter(id => id !== 'barracks'); // the buildings of version 1, in its order
+const KINDS = ['build', 'hunt', 'raid'];           // what can be going on at the barracks
 const LETTERS = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'; // no I, L, O or U: too easy to misread
 
 const toBits = (n, size) => Math.max(0, Math.min(Math.floor(n), 2 ** size - 1)).toString(2).padStart(size, '0');
@@ -25,6 +28,14 @@ const check = body => toLetters(toBits(sum20(body), 20));
 // Seen questions are one zero or one each, in file order, so they only make sense with the same question files.
 const bankMark = sum20(BANK.map(q => q.id).join());
 
+function barracksBits(state) {
+  const { lvl, work } = state.b.barracks;
+  const bits = [toBits(lvl, 4), toBits(state.soldiers, 6), work ? '1' : '0'];
+  if (work) bits.push(toBits(KINDS.indexOf(work.kind), 2), toBits(work.endsAt - state.t, 32));
+  if (work?.loot) bits.push(...RES.map(r => toBits(work.loot[r] || 0, 16)));
+  return bits;
+}
+
 export function codeFromTown(state) {
   const seen = new Set(state.seen);
   const bits = [
@@ -34,12 +45,13 @@ export function codeFromTown(state) {
     toBits(state.complete ? 1 : 0, 1),
     toBits(state.t, 42),
     ...RES.map(r => toBits(state.res[r], 40)),
-    ...IDS.map(id => {
+    ...FIRST.map(id => {
       const { lvl, work } = state.b[id];
       return toBits(lvl, 4) + (work ? '1' + toBits(work.endsAt - state.t, 32) : '0');
     }),
     toBits(state.right, 20),
     toBits(state.wrong, 20),
+    ...barracksBits(state),
     toBits(bankMark, 20),
     ...BANK.map(q => seen.has(q.id) ? '1' : '0'),
   ].join('');
@@ -57,19 +69,30 @@ export function townFromCode(text) {
   let at = 0;
   const read = size => parseInt(bits.slice(at, at += size).padEnd(size, '0'), 2);
 
-  if (read(5) !== VERSION) return null;
+  const version = read(5);
+  if (version < 1 || version > VERSION) return null;
   const town = newGame(BANDS[read(2)].id, 0);
   town.age = read(2);
   town.complete = read(1) === 1;
   town.t = read(42);
   for (const r of RES) town.res[r] = read(40);
-  for (const id of IDS) {
+  for (const id of FIRST) {
     const lvl = read(4), work = read(1) ? { kind: id === 'hall' ? 'age' : 'build', endsAt: town.t + read(32) } : null;
     if (lvl > AGES[town.age].maxLevel || (BUILDINGS[id].age > town.age && (lvl || work))) return null;
     town.b[id] = { lvl, work };
   }
   town.right = read(20);
   town.wrong = read(20);
+  if (version >= 2) {
+    const lvl = read(4);
+    town.b.barracks = { lvl, work: null };
+    town.soldiers = read(6);
+    if (lvl > AGES[town.age].maxLevel || town.soldiers > room(town)) return null;
+    if (read(1)) {
+      const work = town.b.barracks.work = { kind: KINDS[read(2)], endsAt: town.t + read(32) };
+      if (work.kind !== 'build') work.loot = Object.fromEntries(RES.map(r => [r, read(16)]).filter(([, n]) => n));
+    }
+  }
   if (read(20) === bankMark) town.seen = BANK.filter(() => read(1)).map(q => q.id);
   return town;
 }

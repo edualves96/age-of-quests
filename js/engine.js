@@ -1,7 +1,7 @@
 // The rules of the game. No page, no clock: the current time is always passed in,
 // so everything here can be tested without waiting ten minutes.
 
-import { RULES, RESOURCES, AGES, BUILDINGS, FINAL_BUILDING } from './config.js';
+import { RULES, RESOURCES, AGES, BUILDINGS, ENEMIES, FINAL_BUILDING } from './config.js';
 import { drawQuestion } from './questions/index.js';
 
 export const FULL_TIME = RULES.buildMinutes * 60_000;
@@ -14,9 +14,18 @@ export function newGame(band, now) {
   return {
     v: 1, band, t: now, age: 0, b,
     res: { ...RULES.startResources },
+    soldiers: 0, raid: null, // raid: the battle going on, { enemy, round, won }
     pending: {}, seen: [], lastCat: null,
     right: 0, wrong: 0, complete: false,
   };
+}
+
+// Towns saved before something was added to the game get it here, still to be built.
+export function upgrade(state) {
+  for (const id of IDS) state.b[id] ??= { lvl: 0, work: null };
+  state.soldiers ??= 0;
+  state.raid ??= null;
+  return state;
 }
 
 export function production(id, lvl) {
@@ -52,14 +61,15 @@ export function settle(state, now) {
     const next = IDS.filter(id => state.b[id].work && state.b[id].work.endsAt <= now)
       .sort((x, y) => state.b[x].work.endsAt - state.b[y].work.endsAt)[0];
     if (!next) break;
-    const { endsAt, kind } = state.b[next].work;
+    const { endsAt, kind, loot } = state.b[next].work;
     accrue(state, endsAt);
     state.b[next].work = null;
     delete state.pending[`${next}:speed`];
     if (kind === 'age') state.age += 1;
-    else state.b[next].lvl = 1;
+    else if (kind === 'build') state.b[next].lvl = 1;
+    else for (const r in loot) state.res[r] += loot[r]; // the soldiers are back
     if (next === FINAL_BUILDING) state.complete = true;
-    finished.push({ id: next, kind, age: state.age });
+    finished.push({ id: next, kind, age: state.age, loot });
   }
   accrue(state, now);
   return finished;
@@ -80,10 +90,25 @@ export const maxLevel = state => AGES[state.age].maxLevel;
 export const missingForAge = state =>
   IDS.filter(id => BUILDINGS[id].age === state.age && state.b[id].lvl === 0);
 
-// Is this action open right now? Actions: build, speed, evolve, age.
+/* Soldiers */
+
+export const room = (state, lvl = state.b.barracks.lvl) => lvl * RULES.soldiersPerLevel;
+export const huntLoot = state => ({ grain: state.soldiers * RULES.huntGrain * (state.age + 1) });
+export const raidLoot = (state, enemy, won = RULES.raidRounds) => Object.fromEntries(
+  Object.entries(ENEMIES[enemy].loot).map(([r, n]) => [r, Math.round(n * state.soldiers * won / RULES.raidRounds)]));
+
+// Is this action open right now? Actions: build, speed, evolve, age, train, hunt, and raid:<enemy>.
 export function allowed(state, id, action) {
-  const spot = state.b[id];
-  switch (action) {
+  const spot = state.b[id], [kind, enemy] = action.split(':');
+  const inTown = id === 'barracks' && spot.lvl > 0 && !spot.work; // not on their way anywhere
+  switch (kind) {
+    case 'train':
+      return inTown && !state.raid && state.soldiers < room(state) && canAfford(state, RULES.recruitCost);
+    case 'hunt':
+      return inTown && !state.raid && state.soldiers > 0;
+    case 'raid':
+      return inTown && (state.raid ? state.raid.enemy === enemy
+        : ENEMIES[enemy]?.age <= state.age && state.soldiers >= ENEMIES[enemy].soldiers);
     case 'build':
       return spot.lvl === 0 && !spot.work && BUILDINGS[id].age <= state.age && canAfford(state, BUILDINGS[id].cost);
     case 'speed':
@@ -140,6 +165,22 @@ export function answer(state, id, action, choice, now) {
         result.lost[r] = n;
       }
     }
+  } else if (action === 'train') {
+    if (right) {
+      for (const [r, n] of Object.entries(RULES.recruitCost)) state.res[r] -= n;
+      state.soldiers = Math.min(room(state), state.soldiers + RULES.recruits);
+    }
+  } else if (action === 'hunt') {
+    if (right) spot.work = { kind: 'hunt', endsAt: now + FULL_TIME, loot: huntLoot(state) };
+  } else {
+    const raid = state.raid ??= { enemy: action.split(':')[1], round: 0, won: 0 };
+    raid.round += 1;
+    if (right) raid.won += 1; else state.soldiers -= 1;
+    Object.assign(result, raid, { over: raid.round === RULES.raidRounds });
+    if (result.over) {
+      state.raid = null;
+      if (raid.won) spot.work = { kind: 'raid', endsAt: now + FULL_TIME, loot: raidLoot(state, raid.enemy, raid.won) };
+    }
   }
   return result;
 }
@@ -147,9 +188,19 @@ export function answer(state, id, action, choice, now) {
 export const progress = (work, now) =>
   Math.min(1, Math.max(0, 1 - (work.endsAt - now) / FULL_TIME));
 
+// Something for the soldiers to do while the town saves up: fetch what is missing, if they can.
+function errand(state, cost) {
+  const short = Object.keys(cost).filter(r => state.res[r] < cost[r]);
+  const enemy = Object.keys(ENEMIES).findLast(e => ENEMIES[e].age <= state.age);
+  const enough = state.soldiers >= (enemy ? ENEMIES[enemy].soldiers : room(state));
+  const raid = enemy && !short.includes('grain') && short.some(r => ENEMIES[enemy].loot[r]) && `raid:${enemy}`;
+  return [raid, !enough && 'train', 'hunt'].find(a => a && allowed(state, 'barracks', a));
+}
+
 // One friendly suggestion for the strip at the bottom of the screen.
 export function nextGoal(state) {
-  const working = IDS.find(id => state.b[id].work);
+  if (state.raid) return { type: `raid:${state.raid.enemy}`, id: 'barracks' };
+  const working = IDS.find(id => ['build', 'age'].includes(state.b[id].work?.kind));
   const open = IDS.filter(id => BUILDINGS[id].age <= state.age && !state.b[id].lvl && !state.b[id].work);
   const ready = open.find(id => allowed(state, id, 'build'));
   if (ready) return { type: 'build', id: ready };
@@ -157,7 +208,9 @@ export function nextGoal(state) {
   if (working) return { type: 'speed', id: working };
   const evolve = IDS.filter(id => allowed(state, id, 'evolve')).sort((x, y) => state.b[x].lvl - state.b[y].lvl)[0];
   if (evolve) return { type: 'evolve', id: evolve };
-  if (open.length) return { type: 'save', id: open[0], cost: BUILDINGS[open[0]].cost };
-  if (AGES[state.age].advance) return { type: 'save', id: 'hall', cost: AGES[state.age].advance };
-  return { type: 'done', id: FINAL_BUILDING };
+  const saving = open.length ? { type: 'save', id: open[0], cost: BUILDINGS[open[0]].cost }
+    : AGES[state.age].advance && { type: 'save', id: 'hall', cost: AGES[state.age].advance };
+  if (!saving) return { type: 'done', id: FINAL_BUILDING };
+  const type = errand(state, saving.cost);
+  return type ? { type, id: 'barracks' } : saving;
 }

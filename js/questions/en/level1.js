@@ -40,6 +40,16 @@ What do we call the line where the sky seems to meet the land?|The horizon|The b
 Which of these places is the coldest?|The North Pole|The Sahara|Hawaii|Rome
 Which country is New York in?|United States|Egypt|China|Brazil
 In which city is Big Ben?|London|Paris|Rome|Lisbon
+Which country is Barcelona in?|Spain|Italy|Brazil|Germany
+Which country has a red circle in the middle of a white flag?|Japan|Canada|Brazil|Italy
+Which is the smallest of these?|A village|A country|A continent|A city
+What do we call the land right beside the sea?|The coast|The summit|The desert|The crater
+Which country is famous for its windmills and tulips?|The Netherlands|Egypt|Australia|Mexico
+What do we call water that falls over the edge of a cliff?|A waterfall|A lagoon|A glacier|A tide
+Which continent is Portugal in?|Europe|Africa|Asia|South America
+Which of these is a continent?|Africa|Portugal|London|The Nile
+What is a round model of the Earth called?|A globe|A compass|A telescope|A postcard
+In which country do people say "bonjour" to greet each other?|France|Japan|Spain|Russia
 `,
   hist: `
 What did knights wear to protect themselves in battle?|Armour|Raincoats|Pyjamas|Feathers
@@ -79,6 +89,16 @@ Who digs up old things to learn about the past?|An archaeologist|A dentist|An as
 What did sailors look at to find their way at night?|The stars|Traffic lights|Road signs|Street lamps
 What powered early trains?|Steam|Sunlight|Batteries|Petrol
 Where did some Stone Age people paint pictures of animals?|On cave walls|On fridges|On windows|On paper plates
+What did knights use to fight each other in tournaments?|Lances|Pillows|Umbrellas|Fishing rods
+What do we call the person who ruled a kingdom?|A king or queen|A baker|A captain|A teacher
+Where did a castle lock up its prisoners?|In the dungeon|In the kitchen|In the garden|In the chapel
+What did the Romans use to bring water to their cities?|Aqueducts|Lorries|Plastic bottles|Submarines
+What do we call the time before people could write?|Prehistory|The Middle Ages|The future|The Renaissance
+What did people use to tell the time with the Sun?|A sundial|A calculator|A radio|A telephone
+What did explorers use to know which way was north?|A compass|A thermometer|A hammer|A drum
+Which animal hauled barges along canals before engines?|The horse|The lion|The rabbit|The penguin
+What did people hide in chests in pirate stories?|Treasure|Homework|Ice cream|Snow
+What came first?|The wheel|The car|The aeroplane|The computer
 `,
   sci: `
 What do plants need from the Sun?|Light|Sand|Salt|Noise
@@ -118,6 +138,16 @@ What happens to ice when it gets warm?|It melts|It grows|It burns|It turns to st
 Which of these is a gas?|Air|Juice|Wood|Butter
 What do we plug a lamp into to get electricity?|A socket|A tap|A bucket|A drawer
 How many minutes are in one hour?|60|100|30|24
+Which part of your body do you taste with?|The tongue|The ear|The knee|The hair
+How many seconds are in one minute?|60|100|24|12
+What is used to weigh fruit in a shop?|A scale|A ruler|A clock|A compass
+What do we use to see ourselves?|A mirror|A magnet|A ruler|A thermometer
+Which of these is a solid?|A stone|Milk|Air|Orange juice
+What tool do we use to measure how long something is?|A ruler|A scale|A clock|A thermometer
+How many days are in a week?|Seven|Five|Ten|Twelve
+What do we call the bright flash in the sky during a storm?|Lightning|A rainbow|Fog|Dew
+Which season comes right after winter?|Spring|Autumn|Summer|Christmas
+What do your muscles help you do?|Move|Hear|Smell|Think
 `,
   art: `
 What colour do you get by mixing blue and yellow paint?|Green|Purple|Orange|Pink
@@ -157,6 +187,16 @@ Where do actors perform a play?|On a stage|On a roof|In a lift|In a cupboard
 Which instrument has big pipes and is often found in churches?|Organ|Guitar|Triangle|Recorder
 What do we call a puppet that is moved with strings?|A marionette|A statue|A mask|A robot
 What are the colourful wax sticks you draw with called?|Crayons|Rulers|Spoons|Erasers
+Which shape is perfectly round?|Circle|Square|Triangle|Rectangle
+What do we call a building where you watch films on a big screen?|A cinema|A library|A bakery|A stadium
+What do painters use to put paint on a canvas?|A brush|A fork|A hammer|A comb
+Which wooden puppet had a nose that grew when he lied?|Pinocchio|Peter Pan|Aladdin|Robin Hood
+How many sides does a rectangle have?|Four|Three|Five|Six
+What do we call a person who writes books?|A writer|A dancer|A pilot|A singer
+What does an actor wear to look like a character?|A costume|A parachute|A seat belt|A backpack
+Who had a glass slipper in the fairy tale?|Cinderella|Snow White|Little Red Riding Hood|Rapunzel
+Which of these instruments has strings?|Guitar|Drum|Trumpet|Flute
+Who does the wolf pretend to be in Little Red Riding Hood?|The grandmother|The postman|The baker|The teacher
 `,
   sport: `
 How many players does each football (soccer) team have on the pitch?|11|5|7|20
@@ -196,6 +236,16 @@ Which sport uses a balance beam?|Gymnastics|Football|Golf|Sailing
 What does second place win at the Olympics?|A silver medal|A gold medal|A bronze medal|A crown
 What do divers jump from at the pool?|A diving board|A trampoline|A see-saw|A swing
 What is stretched across the middle of a tennis court?|A net|A rope bridge|A river|A fence
+What do players shake at the end of a match to show respect?|Hands|Shoes|Flags|Bottles
+Which part of the body do footballers use most to move the ball?|Their feet|Their elbows|Their ears|Their hands
+What does third place win at the Olympics?|A bronze medal|A gold medal|A silver medal|A trophy made of wood
+In which sport do you hit a small white ball with a club?|Golf|Basketball|Judo|Volleyball
+What colour card does a referee show as a warning in football?|Yellow|Pink|Green|Black
+Which game do you win by saying "checkmate"?|Chess|Hide and seek|Bowling|Dominoes
+What do you jump over again and again while someone turns it?|A skipping rope|A football goal|A swimming pool|A bicycle
+What do skiers hold in their hands?|Poles|Rackets|Oars|Whistles
+In which sport do you wear a white suit and a coloured belt?|Judo|Swimming|Cycling|Football
+What do we call the person who saves goals?|The goalkeeper|The referee|The coach|The fan
 `,
   nature: `
 How many legs does a spider have?|Eight|Six|Four|Ten
@@ -235,5 +285,15 @@ What covers the outside of a tree trunk?|Bark|Fur|Scales|Feathers
 Which animal has a hard shell and walks slowly?|Tortoise|Rabbit|Horse|Fox
 What covers a bird's body?|Feathers|Scales|Fur|Wool
 Which animal gives us wool?|Sheep|Pig|Chicken|Frog
+What is a baby chicken called?|A chick|A calf|A kitten|A tadpole
+Which animal has a pouch to carry its baby?|Kangaroo|Lion|Horse|Dolphin
+Which of these animals lives in the sea?|Dolphin|Camel|Squirrel|Goat
+What colour are most leaves in spring?|Green|Blue|Pink|Black
+Which animal says "moo"?|Cow|Sheep|Cat|Duck
+What do rabbits have that are very long?|Ears|Horns|Wings|Trunks
+Which of these fruits is yellow and curved?|Banana|Strawberry|Cherry|Grape
+What do hens lay?|Eggs|Nuts|Shells|Seeds
+Which animal is covered in sharp spines?|Hedgehog|Rabbit|Cow|Swan
+Which insect is red with black spots?|Ladybird|Bee|Ant|Fly
 `,
 };

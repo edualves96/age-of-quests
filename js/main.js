@@ -1,4 +1,4 @@
-import { AGES, BANDS, BUILDINGS, FINAL_BUILDING, RULES } from './config.js';
+import { AGES, BANDS, BUILDINGS, ENEMIES, FINAL_BUILDING, RULES } from './config.js';
 import * as E from './engine.js';
 import { building, emptyPlot, grove } from './art.js';
 import { Scene, time } from './scene.js';
@@ -24,7 +24,7 @@ function load() {
     const saved = JSON.parse(localStorage.getItem(SAVE));
     if (saved?.v !== 1) return null;
     for (const key in saved.pending) if (!exists(saved.pending[key])) delete saved.pending[key];
-    return saved;
+    return E.upgrade(saved);
   } catch { return null; }
 }
 function save() {
@@ -47,14 +47,20 @@ const wait = minutes => {
   if (minutes < 90) return T.aboutMinutes(Math.ceil(minutes));
   return T.aboutHours(Math.round(minutes / 60));
 };
-const makes = (id, lvl) => Object.entries(E.production(id, lvl))
-  .map(([r, n]) => `<span>${icon(r)}${T.aMinute(T.amount(r, n))}</span>`).join('');
+const makes = (id, lvl) => id === 'barracks'
+  ? `<span>${icon('soldier')}${T.soldiers.room(E.room(state, lvl))}</span>`
+  : Object.entries(E.production(id, lvl)).map(([r, n]) => `<span>${icon(r)}${T.aMinute(T.amount(r, n))}</span>`).join('');
+const list = amounts => Object.entries(amounts).map(([r, n]) => T.amount(r, num(n)));
+const haul = loot => `<div class="make">${Object.entries(loot).map(([r, n]) => `<span>${icon(r)}${T.amount(r, num(n))}</span>`).join('')}</div>`;
 
 /* Always-visible parts */
 
 // Everything that is not redrawn as you play. Runs at the start and when the language changes.
 function drawWords() {
   document.documentElement.lang = T.html;
+  document.title = T.app;
+  $('meta[name="apple-mobile-web-app-title"]').content = T.app;
+  $('link[rel="manifest"]').href = T.manifest;
   $('meta[name="description"]').content = T.description;
   $('#menu').setAttribute('aria-label', T.menu);
   $('#town').setAttribute('aria-label', T.town);
@@ -71,15 +77,18 @@ function drawHud() {
     setText($(`[data-res="${r}"]`), short(state.res[r]));
     setText($(`[data-rate="${r}"]`), rate[r] ? `+${num(rate[r])}/min` : T.noneYet);
   }
-  const goal = E.nextGoal(state), { id } = goal;
+  const goal = E.nextGoal(state), { id } = goal, [type, enemy] = goal.type.split(':');
   setText($('#goal'), {
     build: () => T.goal.build(id),
     age: () => T.goal.age(state.age + 1),
     speed: () => state.b[id].work.kind === 'age' ? T.goal.speedAge(state.age + 1) : T.goal.speed(id),
     evolve: () => T.goal.evolve(id),
     save: () => T.goal.save(id === 'hall' ? T.ages[state.age + 1] : T.name(id), wait(E.minutesUntil(state, goal.cost))),
+    train: () => T.goal.train,
+    hunt: () => T.goal.hunt,
+    raid: () => state.raid ? T.goal.battle : T.goal.raid(enemy),
     done: () => T.goal.done,
-  }[goal.type]());
+  }[type]());
   $('#goal').onclick = () => openBuilding(id);
 }
 
@@ -109,7 +118,7 @@ function announce(finished) {
   if (newAge && document.startViewTransition && !document.hidden) document.startViewTransition(drawAll);
   else drawAll();
   for (const f of finished) {
-    toast(f.kind === 'age' ? T.toastAge(f.age) : T.toastDone(f.id));
+    toast(f.loot ? T.toastBack(list(f.loot)) : f.kind === 'age' ? T.toastAge(f.age) : T.toastDone(f.id));
     scene.celebrate(f.id);
   }
   if (finished.some(f => f.id === FINAL_BUILDING)) showComplete();
@@ -157,6 +166,7 @@ function infoPanel(id) {
 
   const working = work ? `<div class="group">
       ${work.kind === 'age' ? `<h3>${T.advancing(state.age + 1)}</h3>` : ''}
+      ${work.loot ? `<h3>${T.soldiers.away[work.kind]}</h3><p>${T.soldiers.bringing}</p>${haul(work.loot)}` : ''}
       <div class="clockface" data-clock>${time(work.endsAt - Date.now())}</div><div class="meter"><i style="width:${E.progress(work, Date.now()) * 100}%"></i></div>
       <button class="btn" data-ask="speed">${T.answerToSpeed}</button>
       <p class="stakes">${stakes(id, 'speed')}</p></div>` : '';
@@ -172,7 +182,7 @@ function infoPanel(id) {
 
   const top = heading(id, `<p class="soft">${T.level(lvl)}. ${T.blurb(id)}</p>`) + `<div class="make">${makes(id, lvl)}</div>`;
   const evolve = E.allowed(state, id, 'evolve')
-    ? `<div class="group"><h3>${T.levelMakes(lvl + 1)}</h3><div class="make">${makes(id, lvl + 1)}</div>
+    ? `<div class="group"><h3>${id === 'barracks' ? T.soldiers.nextLevel(lvl + 1) : T.levelMakes(lvl + 1)}</h3><div class="make">${makes(id, lvl + 1)}</div>
         <button class="btn ${id === 'hall' ? 'quiet' : ''}" data-ask="evolve">${T.evolve}</button>
         <p class="stakes">${stakes(id, 'evolve')}</p></div>`
     : `<p class="soft">${state.age < AGES.length - 1 ? T.levelLimit(lvl, state.age) : T.best}</p>`;
@@ -184,11 +194,34 @@ function infoPanel(id) {
       ${missing.length ? `<p>${T.finishFirst(missing)}</p>` : waitLine(cost)}
       <button class="btn" data-ask="age" ${E.allowed(state, id, 'age') ? '' : 'disabled'}>${T.advance}</button></div>`;
   }
-  return top + working + advance + evolve;
+  return top + working + (id === 'barracks' ? orders() : '') + advance + evolve;
+}
+
+// What the soldiers can do. Nothing while they are away, and first things first during a battle.
+function orders() {
+  const W = T.soldiers, count = state.soldiers, can = action => E.allowed(state, 'barracks', action) ? '' : 'disabled';
+  if (state.b.barracks.work) return '';
+  if (state.raid) {
+    const { enemy, round } = state.raid;
+    return `<div class="group"><h3>${W.enemies[enemy]}</h3><p>${W.round(round + 1, RULES.raidRounds)}</p>
+      <button class="btn" data-ask="raid:${enemy}">${W.fightOn}</button><p class="stakes">${stakes('barracks', 'raid')}</p></div>`;
+  }
+  const full = count >= E.room(state);
+  const enemies = Object.keys(ENEMIES).filter(e => ENEMIES[e].age <= state.age).reverse();
+  return `<div class="group"><h3>${W.count(count, E.room(state))}</h3>
+      ${full ? `<p class="soft">${W.full}</p>` : `${needs(RULES.recruitCost)}<button class="btn" data-ask="train" ${can('train')}>${W.train(RULES.recruits)}</button>${waitLine(RULES.recruitCost)}`}</div>
+    <div class="group"><h3>${W.hunt}</h3>${count ? haul(E.huntLoot(state)) : `<p class="soft">${W.needSome}</p>`}
+      <button class="btn" data-ask="hunt" ${can('hunt')}>${W.goHunt}</button></div>
+    ${enemies.length ? '' : `<p class="soft">${W.enemiesLater(ENEMIES.bandits.age)}</p>`}
+    ${enemies.map(e => `<div class="group"><h3>${W.enemies[e]}</h3>${count >= ENEMIES[e].soldiers ? haul(E.raidLoot(state, e)) : `<p class="soft">${W.needMore(ENEMIES[e].soldiers)}</p>`}
+      <button class="btn" data-ask="raid:${e}" ${can(`raid:${e}`)}>${W.attack}</button></div>`).join('')}`;
 }
 
 function stakes(id, action) {
   if (action === 'speed') return T.stakes.speed(span(RULES.speedUpRight * E.FULL_TIME), span(RULES.slowDownWrong * E.FULL_TIME));
+  if (action.startsWith('raid')) return T.stakes.raid(RULES.raidRounds);
+  if (action === 'train') return T.stakes.train(RULES.recruits);
+  if (action === 'evolve' && id === 'barracks') return T.stakes.evolveBarracks;
   if (action === 'evolve') return T.stakes.evolve(RULES.evolveWrongLoss * 100, Object.keys(BUILDINGS[id].makes));
   return T.stakes[action];
 }
@@ -198,11 +231,18 @@ function verdict({ id, action, result }) {
   if (result.stale) return ['even', V.stale];
   if (action === 'speed') {
     if (!result.right) return ['bad', V.slower(span(result.shift))];
-    return ['good', work ? V.faster(span(result.shift), time(work.endsAt - Date.now())) : V.finished];
+    return ['good', work ? V.faster(span(result.shift), time(work.endsAt - Date.now())) : result.finished.some(f => f.id === id && f.loot) ? V.back : V.finished];
   }
+  if (action.startsWith('raid')) {
+    const round = V.round(result.right, result.round, RULES.raidRounds);
+    if (!result.over) return [result.right ? 'good' : 'bad', round];
+    return [result.won ? 'good' : 'bad', `${round} ${result.won ? V.raidWon(result.won, RULES.raidRounds, span(E.FULL_TIME), list(work.loot)) : V.raidLost}`];
+  }
+  if (action === 'train' && result.right) return ['good', V.trained(state.soldiers)];
+  if (action === 'hunt') return result.right ? ['good', V.hunting(span(E.FULL_TIME), list(work.loot))] : ['bad', V.noHunt];
   if (action === 'evolve') {
     if (result.right) return ['good', V.evolved(id, lvl)];
-    return ['bad', V.lost(Object.entries(result.lost).map(([r, n]) => T.amount(r, num(n))))];
+    return ['bad', id === 'barracks' ? V.free : V.lost(list(result.lost))];
   }
   if (!result.right) return ['bad', V.free];
   return ['good', action === 'age' ? V.ageStarted(state.age + 1, span(E.FULL_TIME)) : V.started(span(E.FULL_TIME))];
@@ -211,14 +251,16 @@ function verdict({ id, action, result }) {
 // What to offer after an answer: the natural next question for this building.
 function followUp({ id, action, result }) {
   if (state.b[id].work) return ['speed', action === 'speed' ? T.another : T.speedUp];
-  if (action === 'speed') return null;
-  if (E.allowed(state, id, action)) return [action, result.right ? T.evolveAgain : T.tryAnother];
-  return null;
+  if (action === 'speed' || result.over) return null;
+  if (!E.allowed(state, id, action)) return null;
+  if (action.startsWith('raid')) return [action, T.soldiers.nextRound];
+  return [action, !result.right ? T.tryAnother : action === 'train' ? T.soldiers.trainMore : T.evolveAgain];
 }
 
 function questionPanel() {
   const { id, question, choice, result } = view;
   const { q, opts } = wording(question, T);
+  const fight = view.action.startsWith('raid') && T.soldiers.round(result?.round ?? (state.raid?.round ?? 0) + 1, RULES.raidRounds);
   const answers = opts.map((opt, i) => {
     const mark = !result || result.stale ? '' : i === result.correct ? 'good' : i === choice ? 'bad' : '';
     const note = { good: `<em>${T.correct}</em>`, bad: `<em>${T.yourAnswer}</em>` }[mark] || '';
@@ -229,7 +271,7 @@ function questionPanel() {
     const [tone, text] = verdict(view), next = followUp(view);
     foot = `<p class="verdict ${tone}" role="status">${text}</p><div class="row"><button class="btn quiet" data-do="close">${T.back}</button>${next ? `<button class="btn" data-ask="${next[0]}">${next[1]}</button>` : ''}</div>`;
   }
-  return `<div class="top plain"><span class="subject" data-cat="${question.cat}">${T.categories[question.cat]} <span class="soft">${T.name(id)}</span></span>${closeButton()}</div>
+  return `<div class="top plain"><span class="subject" data-cat="${question.cat}">${T.categories[question.cat]} <span class="soft">${fight || T.name(id)}</span></span>${closeButton()}</div>
     <h2 id="sheet-title">${esc(q)}</h2><div class="answers">${answers}</div>${foot}`;
 }
 
@@ -279,13 +321,14 @@ function showHome() {
   const from = view?.page;
   const town = state ? structuredClone(state) : E.newGame('b1', Date.now());
   if (state) E.settle(town, Date.now()); // on a copy: what finished is announced when you go back in
-  else { town.age = 3; for (const id of E.IDS) town.b[id].lvl = 10; }
+  else { town.age = 3; town.soldiers = 6; for (const id of E.IDS) town.b[id].lvl = 10; }
   playing = false;
   document.body.classList.add('starting');
   drawTown(town);
   view = { mode: 'home' };
-  show(`<h2 class="title" id="sheet-title" tabindex="-1" autofocus>Age of Quests</h2>
-    <p>${state ? T.home.town(town.age) : T.intro}</p>
+  show(`<h2 class="title" id="sheet-title" tabindex="-1" autofocus>${T.app}</h2>
+    <p>${T.home.intro}</p>
+    <section class="game"><img src="icons/icon-192.png" alt="" width="64" height="64"><div><h3>Age of Quests</h3><p>${state ? T.home.town(town.age) : T.intro}</p></div></section>
     <button class="btn" data-do="${state ? 'play' : 'title'}">${state ? T.home.resume : T.home.play}</button>
     <div class="choices">${Object.entries(T.pages).map(([id, page]) => `<button class="btn quiet" data-page="${id}">${page.label}</button>`).join('')}</div>
     <div class="group"><div class="choices small">${languageButtons()}</div></div>`);

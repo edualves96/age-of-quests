@@ -3,23 +3,24 @@
 import { BUILDINGS } from './config.js';
 import { IDS, FULL_TIME, maxLevel, progress } from './engine.js';
 import { T } from './i18n.js';
-import { building, emptyPlot, grove, peg, scaffold, tree } from './art.js';
+import { building, emptyPlot, grove, peg, scaffold, soldier, tree } from './art.js';
 
 // x, y: where a building stands. lane: the side street that leads to it from the hall.
+// exit: where the soldiers leave the map on their way to a hunt or a raid.
 const LAYOUTS = {
   portrait: {
-    w: 390, h: 640, horizon: 84, shore: 582,
+    w: 460, h: 640, horizon: 84, shore: 582, exit: -60,
     at: {
-      keep: [68, 168, 131], library: [195, 160, 131], windmill: [322, 168, 259],
-      quarry: [66, 302], hall: [195, 302], mason: [324, 302],
-      woodcutter: [68, 434, 131], market: [195, 434, 131], farm: [324, 434, 259],
-      sawmill: [70, 568, 131], fishing: [195, 568, 131], harbour: [322, 568, 259],
+      keep: [90, 168, 116], library: [230, 160, 230], windmill: [370, 168, 344],
+      quarry: [59, 302], barracks: [173, 302], hall: [287, 302], mason: [401, 302],
+      woodcutter: [90, 434, 160], market: [230, 434, 160], farm: [370, 434, 300],
+      sawmill: [90, 568, 160], fishing: [230, 568, 160], harbour: [370, 568, 300],
     },
   },
   landscape: {
-    w: 860, h: 480, horizon: 84, shore: 428,
+    w: 860, h: 480, horizon: 84, shore: 428, exit: 960,
     at: {
-      quarry: [120, 166, 171], keep: [318, 166, 343], library: [530, 160, 515], windmill: [738, 166, 686],
+      quarry: [86, 166, 171], keep: [257, 166, 343], library: [429, 160, 343], barracks: [600, 166, 515], windmill: [772, 166, 686],
       woodcutter: [86, 292], mason: [257, 292], hall: [429, 292], market: [600, 292], farm: [772, 292],
       sawmill: [190, 414, 343], fishing: [429, 414, 343], harbour: [668, 414, 515],
     },
@@ -125,7 +126,8 @@ export class Scene {
   drawPlot(id) {
     const { state } = this, { lvl, work } = state.b[id], info = BUILDINGS[id];
     const open = info.age <= state.age, canEvolve = lvl > 0 && lvl < maxLevel(state);
-    const sign = [lvl, work?.kind, open, canEvolve, state.age, T.code].join();
+    const soldiers = id === 'barracks' && !work ? state.soldiers : 0;
+    const sign = [lvl, work?.kind, open, canEvolve, state.age, T.code, soldiers].join();
     if (this.signs[id] === sign) return;
     this.signs[id] = sign;
 
@@ -142,7 +144,8 @@ export class Scene {
       art = emptyPlot();
       label = T.plot.empty(id);
     } else {
-      art = building(id, lvl, state.age) + (work ? scaffold(1) : '');
+      art = building(id, lvl, state.age) + (work?.kind === 'age' ? scaffold(1) : '')
+        + [-46, 46, -34, 34, -22, 22].slice(0, soldiers).map((x, i) => `<g transform="translate(${x} ${8 + i % 4})">${soldier(i)}</g>`).join('');
       label = T.plot.level(id, lvl);
     }
 
@@ -161,7 +164,8 @@ export class Scene {
   drawStreets() {
     const { at } = this.layout;
     const built = IDS.filter(id => id !== 'hall' && (this.state.b[id].lvl || this.state.b[id].work));
-    const sign = built.join() + calm.matches;
+    const away = this.state.b.barracks.work?.loot ? Math.min(5, this.state.soldiers) : 0;
+    const sign = built.join() + calm.matches + away;
     if (this.signs.streets === sign) return;
     this.signs.streets = sign;
     const paths = built.map(id => road(at.hall, at[id]));
@@ -170,7 +174,14 @@ export class Scene {
     this.svg.querySelector('.folk').innerHTML = calm.matches ? '' : paths.map((d, i) => {
       const seconds = 16 + (i * 5) % 11;
       return `<g><g class="step" style="animation-delay:${-i * 0.13}s">${peg(i)}</g><animateMotion path="${d}" dur="${seconds}s" begin="${-i * 3}s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1;0;0" keyTimes="0;.42;.5;.92;1"/></g>`;
-    }).join('');
+    }).join('') + this.march(away);
+  }
+
+  // Soldiers on their way: in a line along the street, off the map, and back again.
+  march(count) {
+    const [x, y] = this.layout.at.barracks;
+    return Array.from({ length: count }, (_, i) =>
+      `<g transform="translate(0 6)"><g class="step" style="animation-delay:${-i * 0.2}s">${soldier(i)}</g><animateMotion path="M${x} ${y + STREET}H${this.layout.exit}" dur="16s" begin="${(-1.5 - (count - i) * 0.6).toFixed(1)}s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1;0" keyTimes="0;.45;.55;1"/></g>`).join('');
   }
 
   // Called twice a second: only countdowns and rising walls move here.

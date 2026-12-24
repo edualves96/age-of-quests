@@ -1,6 +1,8 @@
-# Age of Quests
+# Game With Knowledge / Joga com o Conhecimento
 
-A calm, single-player city builder where knowledge is the only currency. Nothing to buy, no accounts, no tracking. In European Portuguese and English.
+Calm, single-player games where knowledge is the only currency. Nothing to buy, no accounts, no tracking. In European Portuguese and English.
+
+The first game is **Age of Quests**: build a town through four Ages, train soldiers, and send them hunting or raiding, all by answering trivia.
 
 **Play it: https://edualves96.github.io/age-of-quests/**
 
@@ -16,7 +18,8 @@ Then open http://localhost:4310. Node is the only requirement; there is nothing 
 
 | What | Where |
 | --- | --- |
-| Build time, bonuses, penalties, costs, output, Ages, level limits | `js/config.js` |
+| Build time, bonuses, penalties, costs, output, Ages, level limits, soldiers, enemies and what they are worth | `js/config.js` |
+| Name of the installed app | `manifest.pt.webmanifest` and `manifest.webmanifest` (and `app` in `js/lang/`) |
 | Questions (`question \| right \| wrong \| wrong \| wrong`) | `js/questions/pt/` and `js/questions/en/`, `level1.js` (easiest) to `level4.js` (hardest) |
 | Every other word on screen, including the About us, FAQ, Privacy and Other games pages | `js/lang/pt.js` and `js/lang/en.js` |
 | A new game on the Other games page | `pages.games` in both of those files |

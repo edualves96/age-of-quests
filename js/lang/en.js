@@ -9,6 +9,7 @@ const buildings = {
   farm: ['Barley Field', 'Slow, golden and dependable.'],
   woodcutter: ["Woodcutter's Camp", 'Chop, stack, repeat.'],
   fishing: ['Fishing Hut', 'The catch is traded for grain.'],
+  barracks: ['Barracks', 'Train soldiers here, then send them hunting or on a raid.'],
   quarry: ['Quarry', 'Your first source of stone.'],
   windmill: ['Windmill', 'Turns a breeze into bread.'],
   market: ['Market', 'Your first source of coin.'],
@@ -19,6 +20,9 @@ const buildings = {
   library: ['Great Library', 'Everything you learned, under one roof. Finish it to complete your city.'],
 };
 
+const enemies = { bandits: 'Bandit camp', pirates: "Pirates' den", fortress: 'Rival fortress' };
+const soldiers = n => `${n} ${n === 1 ? 'soldier' : 'soldiers'}`;
+
 const name = id => buildings[id][0];
 const and = parts => parts.length < 2 ? parts.join('') : `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}`;
 const link = (url, text) => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`;
@@ -26,7 +30,8 @@ const amount = (r, n) => `${n} ${resources[r].toLowerCase()}`;
 
 export default {
   code: 'en', label: 'English', html: 'en', locale: 'en-US',
-  description: 'A calm city-building game where every building starts with a trivia question.',
+  app: 'Game With Knowledge', manifest: 'manifest.webmanifest',
+  description: 'Calm games where you get ahead by answering questions.',
   ages, resources, name, and, amount,
   blurb: id => buildings[id][1],
   bands: { b1: '6 to 9', b2: '10 to 13', b3: '14 to 17', b4: '18 and up' },
@@ -53,9 +58,14 @@ export default {
     speedAge: i => `Speed up the ${ages[i]}`,
     evolve: id => `Evolve the ${name(id)}`,
     save: (what, eta) => `${what}: ready ${eta ? `in ${eta}` : 'once you have the resources'}`,
+    train: 'Train soldiers at the Barracks',
+    hunt: 'Send the soldiers hunting',
+    raid: enemy => `Raid the ${enemies[enemy].toLowerCase()}`,
+    battle: 'Carry on with the battle',
     done: 'Your city is complete',
   },
   toastAge: i => `Welcome to the ${ages[i]}`,
+  toastBack: amounts => `Your soldiers are back with ${and(amounts)}`,
   toastDone: id => `${name(id)} is finished`,
 
   enough: 'Ready',
@@ -77,7 +87,27 @@ export default {
   finishFirst: ids => `Finish these first: ${and(ids.map(name))}.`,
   advance: 'Advance',
 
+  soldiers: {
+    enemies,
+    room: n => `Room for ${soldiers(n)}`,
+    count: (n, room) => `Soldiers: ${n} of ${room}`,
+    nextLevel: n => `At level ${n}`,
+    full: 'There is no more room. Evolve the Barracks to train more.',
+    train: n => `Train ${soldiers(n)}`, trainMore: 'Train more',
+    hunt: 'Hunting', goHunt: 'Go hunting',
+    needSome: 'Train soldiers first.',
+    needMore: n => `You need ${soldiers(n)} for this one.`,
+    enemiesLater: i => `In the ${ages[i]} you can also raid enemies.`,
+    attack: 'Attack', fightOn: 'Carry on', nextRound: 'Next round',
+    round: (n, all) => `Round ${n} of ${all}`,
+    away: { hunt: 'Out hunting', raid: 'On the way back from the raid' },
+    bringing: 'They are bringing:',
+  },
   stakes: {
+    train: n => `Right: ${soldiers(n)} join. Wrong: nothing is spent.`,
+    hunt: 'Right: they set off. Wrong: just try again.',
+    raid: rounds => `A raid has ${rounds} rounds. Right: they bring more back. Wrong: one soldier goes home.`,
+    evolveBarracks: 'Right: evolves at once. Wrong: you lose nothing.',
     build: 'Right: building starts. Wrong: nothing is spent.',
     age: 'Right: your town starts to advance. Wrong: nothing is spent.',
     speed: (faster, slower) => `Right: ${faster} faster. Wrong: ${slower} slower.`,
@@ -91,6 +121,13 @@ export default {
     slower: span => `Not quite. That adds ${span}.`,
     faster: (span, left) => `Right! ${span} faster. ${left} to go.`,
     finished: 'Right! That finished it.',
+    back: 'Right! They are back already.',
+    trained: n => `Right! You now have ${soldiers(n)}.`,
+    hunting: (span, amounts) => `Right! They set off and will be back in ${span} with ${and(amounts)}.`,
+    noHunt: 'Not this time. The animals got away, but you can try again.',
+    round: (right, n, all) => right ? `Right! You won round ${n} of ${all}.` : `Not quite. You lost round ${n} of ${all}, and one soldier went home.`,
+    raidWon: (won, all, span, amounts) => `The raid is over: ${won} of ${all} rounds won. The soldiers will be back in ${span} with ${and(amounts)}.`,
+    raidLost: 'The raid is over, and this time they come back with nothing.',
     evolved: (id, n) => `Right! ${name(id)} is now level ${n}.`,
     lost: amounts => `Not quite. You lost ${and(amounts)}.`,
   },
@@ -99,6 +136,7 @@ export default {
 
   intro: 'Build a town from the Dark Age to the Imperial Age. Every building starts with a question.',
   home: {
+    intro: 'Calm games where you get ahead by answering questions.',
     play: 'Play', resume: 'Continue', back: 'Home screen',
     town: i => `Your town is waiting for you in the <b>${ages[i]}</b>.`,
   },
@@ -106,10 +144,10 @@ export default {
   pages: {
     games: {
       label: 'Other games', title: 'Other games',
-      parts: [['', 'For now there is one game here: this one. New games will show up on this page when they are ready to play.']],
+      parts: [['', 'For now there is one game here. New ones will show up when they are ready to play.']],
       // To add a game: { name, about, icon: 'icons/file.png', url: 'https://...' }
       games: [
-        { name: 'Age of Quests', about: 'Build a town by answering questions. You are here.', icon: 'icons/icon-192.png' },
+        { name: 'Age of Quests', about: 'Build a town by answering questions. Ready to play.', icon: 'icons/icon-192.png' },
         { name: 'Next game', about: 'Still a secret.' },
       ],
     },
@@ -117,8 +155,9 @@ export default {
       label: 'FAQ', title: 'Frequently asked questions',
       parts: [
         ['How do I play?', 'Tap a plot, choose Build and answer a question. Get it right and the work starts. Buildings make resources, and with those you build more, evolve what you have and advance to the next Age.'],
+        ['What are the soldiers for?', 'For fetching more resources. In the Barracks, each right answer trains more soldiers. Send them hunting for grain, or, from the Feudal Age on, raiding enemies. Nobody ever attacks your town.'],
         ['How long does a building take?', `${RULES.buildMinutes} minutes. While you wait you can answer more questions: a right answer takes ${RULES.speedUpRight * 100}% off that time, and a wrong one adds ${RULES.slowDownWrong * 100}%.`],
-        ['What happens if I get it wrong?', `When you start a building, nothing: just try another question. When you speed one up, it takes a little longer. When you evolve one, you lose ${RULES.evolveWrongLoss * 100}% of the resource it makes. You never lose buildings.`],
+        ['What happens if I get it wrong?', `When you start a building, nothing: just try another question. When you speed one up, it takes a little longer. When you evolve one, you lose ${RULES.evolveWrongLoss * 100}% of the resource it makes. In a raid, one soldier goes home. You never lose buildings.`],
         ['Does my town keep going when I close the game?', 'Yes. Work carries on and your buildings keep making resources. Come back whenever you like.'],
         ['How long is the whole game?', 'About 2 hours and 40 minutes if you get every answer right, and longer with mistakes. You do not have to do it in one go.'],
         ['Is it really free?', 'Yes. There is nothing to buy and there are no ads.'],
@@ -133,11 +172,11 @@ export default {
     about: {
       label: 'About us', title: 'About us',
       parts: [
-        ['', 'Age of Quests is a small, calm game where you build a town with what you know, and with what you learn along the way.'],
+        ['', 'Game With Knowledge is a place for small, calm games where you get ahead with what you know, and with what you learn along the way. The first one is Age of Quests, where you build a town.'],
         ['Just for fun', 'There is nothing to buy, there are no ads and nobody can pay to win. There is no rush either: the town waits for you.'],
         ['You can make things like this', `We also want to show kids that it is possible to make a game like this one. All of its code is there to see ${link(LINKS.code, 'on GitHub')}.`],
         ['Talk to us', `Found a mistake or have an idea? Write to us ${link(LINKS.report, 'on GitHub')}. That page is public and needs an account, so leave personal details out. If you are a child, ask an adult.`],
-        ['', '<small>Age of Quests is an independent project. It is not connected to the Age of Empires series or to Microsoft.</small>'],
+        ['', '<small>This is an independent project. It is not connected to the Age of Empires series or to Microsoft.</small>'],
       ],
     },
     privacy: {

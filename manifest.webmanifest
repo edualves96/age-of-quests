@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Age of Quests",
-  "short_name": "Age of Quests",
-  "description": "A calm city-building game where every building starts with a trivia question.",
+  "name": "Game With Knowledge",
+  "short_name": "Knowledge",
+  "description": "Calm games where you get ahead by answering questions.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

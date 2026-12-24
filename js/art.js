@@ -35,6 +35,11 @@ export const peg = (i = 0) =>
   `<path d="M-4.2 0L-3 -9Q0 -11 3 -9L4.2 0Z" fill="${PAINT[i % PAINT.length]}"/>`
   + c(0, -12, 3.7, HEADS[i % HEADS.length]) + r(-3.6, -4.2, 7.2, 1.6, 'rgba(255,255,255,.4)', .5);
 
+// A villager with a helmet, a shield and a spear.
+export const soldier = i => line(5.5, 1, 5.5, -22, WOOD, 1.6) + p('5.5,-27 3.4,-21.5 7.6,-21.5', '#d3d8dc')
+  + peg(i) + '<path d="M-4.4 -12.4a4.4 4.4 0 0 1 8.8 0z" fill="#aab3bb"/>' + r(-5, -13, 10, 1.6, ROCK2, .6)
+  + `<path d="M-7 -9.5h6.4v4q0 3.2 -3.2 4.6q-3.2 -1.4 -3.2 -4.6z" fill="${PAINT[(i + 1) % PAINT.length]}" stroke="#fff" stroke-width=".9"/>`;
+
 // A villager swinging a tool.
 const worker = (x, y, i, tip = ROCK2) => at(x, y, peg(i)
   + at(3, -8, `<g class="swing">${line(0, 0, 8, -6, WOOD, 1.8)}${r(6, -10, 5, 4, tip, 1)}</g>`));
@@ -121,6 +126,17 @@ const DRAW = {
       + boat(-42, 12, '#f4efe4')
       + (g >= 2 ? boat(38, 16, PAINT[2], -1.2) : '')
       + (g >= 3 ? crate(-52, -2, 10, PAINT[1]) : '') + (g >= 4 ? flag(-13, -52, PAINT[1], 14) : '');
+  },
+
+  barracks(g) {
+    const shield = (x, y, fill) => c(x, y, 5, DARKWOOD) + c(x, y, 3.9, fill) + c(x, y, 1.3, GOLD);
+    return (g >= 3 ? block(24, -64, 20, 64, WALL) + battlements(23, -63, 22, 3) + windowAt(31, -52, 6, 9) : '')
+      + block(-40, -30, 70, 30, WALL) + r(-40, -31, 70, 3, TRIM) + gable(-47, -30, 84, 24)
+      + line(-9, -39, 0, -49, '#d3d8dc', 2) + line(0, -39, -9, -49, '#d3d8dc', 2) // crossed swords
+      + door(-13, 16, 21) + shield(-28, -17, PAINT[0]) + shield(16, -17, PAINT[1])
+      + (g >= 1 ? at(-50, 0, line(0, 0, 0, -20, DARKWOOD, 2.4) + line(-7, -14, 7, -14, DARKWOOD, 2.2) + `<ellipse cx="0" cy="-12" rx="4.6" ry="6" fill="#dcc393"/>` + c(0, -22, 3.8, '#dcc393')) : '')
+      + (g >= 2 ? [39, 45, 51].map(x => line(x, 0, x + 1.5, -21, WOOD, 1.6) + p(`${x + 1.6},-26 ${x - .4},-21 ${x + 3.6},-21`, '#d3d8dc')).join('') + r(36, -10, 19, 2.6, DARKWOOD) : '')
+      + flag(-5, -53, PAINT[0], 14) + (g >= 4 ? flag(34, -69, PAINT[2], 13) : '');
   },
 
   quarry(g) {

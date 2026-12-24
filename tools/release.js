@@ -13,7 +13,7 @@ const hash = data => createHash('sha256').update(data).digest('hex').slice(0, 16
 export function gameFiles() {
   const inside = ['css', 'js', 'icons'].flatMap(dir => readdirSync(join(root, dir), { recursive: true, withFileTypes: true })
     .filter(f => f.isFile()).map(f => relative(root, join(f.parentPath, f.name)).replaceAll('\\', '/')));
-  return ['index.html', 'manifest.webmanifest', ...inside.sort()];
+  return ['index.html', 'manifest.webmanifest', 'manifest.pt.webmanifest', ...inside.sort()];
 }
 
 // What sw.js should say for the files as they are now.

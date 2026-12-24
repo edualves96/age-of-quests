@@ -3,35 +3,36 @@
 // While you work on the game at http://localhost, this steps aside, so every reload shows your changes.
 
 /* Written by "npm run release". Do not edit by hand. */
-const RELEASE = '6c92d09d91d4a160';
+const RELEASE = '9399c98fb3fb8915';
 const FILES = {
-  './': '151a5bd74b805335',
-  'index.html': '151a5bd74b805335',
-  'manifest.webmanifest': '6eef0ca9b9793273',
-  'css/game.css': '70b8b6006b4fca80',
+  './': '97d9e86009da1008',
+  'index.html': '97d9e86009da1008',
+  'manifest.webmanifest': '3185c488f2cfc238',
+  'manifest.pt.webmanifest': 'd662b690a25af19e',
+  'css/game.css': '5ca1438e6714839d',
   'icons/apple-touch-icon.png': '24a23d90581cbe0c',
   'icons/icon-192.png': '55e17dd01157a2ba',
   'icons/icon-512.png': 'f4caf96b481420a3',
   'icons/maskable-512.png': 'f4caf96b481420a3',
-  'js/art.js': '2185275c9d698ea6',
-  'js/backup.js': '7018df989c0799b0',
-  'js/config.js': 'cfb752859e30610f',
-  'js/engine.js': '9de5c19858af04af',
+  'js/art.js': 'd98089b38d69dd8a',
+  'js/backup.js': 'd62cd3d7dd4ef6de',
+  'js/config.js': '8f54b052e35d4dd8',
+  'js/engine.js': '1cc5dc70055d7680',
   'js/i18n.js': '5dea85bf63f42b3c',
-  'js/lang/en.js': '3f38684a341883e6',
-  'js/lang/pt.js': 'e64a71766bd74c9d',
-  'js/main.js': '9090ec485ab07531',
-  'js/questions/en/level1.js': '4ae5a96c6fc61d48',
+  'js/lang/en.js': '8849576217b165c4',
+  'js/lang/pt.js': '3805128682ed368e',
+  'js/main.js': 'cb28ef9db54bf7fd',
+  'js/questions/en/level1.js': '924e6b4f4bf992d0',
   'js/questions/en/level2.js': '5020da4bff4f2983',
   'js/questions/en/level3.js': 'f2fe0d5853b077a7',
   'js/questions/en/level4.js': 'd79c522d2eeea1eb',
   'js/questions/index.js': '430d941aaa9d3c16',
   'js/questions/numbers.js': '6acee3244312a7be',
-  'js/questions/pt/level1.js': 'c77e5eac43f190c4',
+  'js/questions/pt/level1.js': '6aaa99a81515f0b9',
   'js/questions/pt/level2.js': '2b47c33392f19491',
   'js/questions/pt/level3.js': '78d53ed4730df3b6',
   'js/questions/pt/level4.js': 'd9bac11e665020aa',
-  'js/scene.js': '46cc524572a85ac0',
+  'js/scene.js': '373a264a292189df',
 };
 /* End of the written part. */
 

@@ -118,7 +118,7 @@ p { line-height: 1.45; text-wrap: pretty; }
 
 /* Question */
 .subject { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; }
-.subject::before { content: ""; width: 14px; height: 14px; border-radius: 4px; background: var(--cat); }
+.subject::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 4px; background: var(--cat); }
 [data-cat="geo"] { --cat: #2f7fc1; } [data-cat="hist"] { --cat: #a8642f; } [data-cat="sci"] { --cat: #3f9b62; }
 [data-cat="art"] { --cat: #8a5bb0; } [data-cat="sport"] { --cat: #d9483b; } [data-cat="nature"] { --cat: #7da32f; } [data-cat="num"] { --cat: #f2b632; }
 .answers { display: grid; gap: 8px; }
@@ -154,7 +154,7 @@ h2:focus-visible { outline: none; box-shadow: none; } /* focused only so screen 
 .game { grid-template-columns: 64px 1fr; gap: 14px; align-items: center; background: var(--well); border-radius: 12px; padding: 12px; }
 .game img, .game > span { width: 64px; height: 64px; border-radius: 12px; }
 .game > span { display: grid; place-items: center; border: 3px dashed #b3bfca; color: var(--soft); font-size: 1.7rem; font-weight: 800; }
-.title { font-size: clamp(2.2rem, 11vw, 3rem); line-height: 1; letter-spacing: -.035em; }
+.title { font-size: clamp(1.9rem, 9vw, 2.5rem); line-height: 1; letter-spacing: -.035em; }
 
 #toasts { position: fixed; z-index: 5; inset: auto 0 calc(84px + env(safe-area-inset-bottom)); display: grid; justify-items: center; gap: 8px; pointer-events: none; padding: 0 16px; }
 .toast { background: var(--ink); color: #fff; font-weight: 700; padding: 11px 16px; border-radius: 12px; animation: rise .25s, leave .4s 3.8s forwards; }

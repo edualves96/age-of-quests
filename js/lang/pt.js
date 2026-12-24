@@ -10,6 +10,7 @@ const buildings = {
   farm: ['o', 'Campo de Cevada', 'Lento, dourado e de confiança.'],
   woodcutter: ['a', 'Casa do Lenhador', 'Cortar, empilhar, repetir.'],
   fishing: ['a', 'Cabana de Pesca', 'O peixe é trocado por cereal.'],
+  barracks: ['o', 'Quartel', 'Treina aqui soldados e envia-os à caça ou ao ataque.'],
   quarry: ['a', 'Pedreira', 'A tua primeira fonte de pedra.'],
   windmill: ['o', 'Moinho de Vento', 'Transforma a brisa em pão.'],
   market: ['o', 'Mercado', 'A tua primeira fonte de moedas.'],
@@ -20,6 +21,9 @@ const buildings = {
   library: ['a', 'Grande Biblioteca', 'Tudo o que aprendeste, debaixo do mesmo teto. Acaba-a para completar a tua cidade.'],
 };
 
+const enemies = { bandits: 'Acampamento de bandidos', pirates: 'Covil dos piratas', fortress: 'Fortaleza rival' };
+const soldiers = n => `${n} ${n === 1 ? 'soldado' : 'soldados'}`;
+
 const name = id => buildings[id][1];
 const the = id => `${buildings[id][0]} ${name(id)}`;
 const The = id => `${buildings[id][0].toUpperCase()} ${name(id)}`;
@@ -29,7 +33,8 @@ const amount = (r, n) => r === 'coin' ? `${n} ${String(n) === '1' ? 'moeda' : 'm
 
 export default {
   code: 'pt', label: 'Português', html: 'pt-PT', locale: 'pt-PT',
-  description: 'Um jogo tranquilo de construir uma cidade, em que cada edifício começa com uma pergunta de cultura geral.',
+  app: 'Joga com o Conhecimento', manifest: 'manifest.pt.webmanifest',
+  description: 'Jogos calmos em que avanças a responder a perguntas.',
   ages, resources, name, and, amount,
   blurb: id => buildings[id][2],
   bands: { b1: '6 a 9', b2: '10 a 13', b3: '14 a 17', b4: '18 ou mais' },
@@ -56,9 +61,14 @@ export default {
     speedAge: i => `Acelerar a chegada à ${ages[i]}`,
     evolve: id => `Melhorar ${the(id)}`,
     save: (what, eta) => `${what}: ${eta ? `daqui a ${eta}` : 'ainda faltam recursos'}`,
+    train: 'Treinar soldados no Quartel',
+    hunt: 'Enviar os soldados à caça',
+    raid: enemy => `Atacar: ${enemies[enemy]}`,
+    battle: 'Continuar a batalha',
     done: 'A tua cidade está completa',
   },
   toastAge: i => `Chegaste à ${ages[i]}`,
+  toastBack: amounts => `Os soldados voltaram com ${and(amounts)}`,
   toastDone: id => `${The(id)} está pront${buildings[id][0]}`,
 
   enough: 'Já tens',
@@ -80,7 +90,27 @@ export default {
   finishFirst: ids => `Acaba primeiro ${and(ids.map(the))}.`,
   advance: 'Avançar',
 
+  soldiers: {
+    enemies,
+    room: n => `Lugar para ${soldiers(n)}`,
+    count: (n, room) => `Soldados: ${n} de ${room}`,
+    nextLevel: n => `No nível ${n}`,
+    full: 'Já não há lugar. Melhora o Quartel para treinares mais.',
+    train: n => `Treinar ${soldiers(n)}`, trainMore: 'Treinar mais',
+    hunt: 'Caça', goHunt: 'Ir à caça',
+    needSome: 'Primeiro, treina soldados.',
+    needMore: n => `Precisas de ${soldiers(n)} para este ataque.`,
+    enemiesLater: i => `Na ${ages[i]} também podes atacar inimigos.`,
+    attack: 'Atacar', fightOn: 'Continuar', nextRound: 'Próxima ronda',
+    round: (n, all) => `Ronda ${n} de ${all}`,
+    away: { hunt: 'Foram à caça', raid: 'De volta do ataque' },
+    bringing: 'Trazem consigo:',
+  },
   stakes: {
+    train: n => `Se acertares, juntam-se ${soldiers(n)}. Se errares, não gastas nada.`,
+    hunt: 'Se acertares, partem à caça. Se errares, podes tentar outra vez.',
+    raid: rounds => `Um ataque tem ${rounds} rondas. Se acertares, trazem mais. Se errares, um soldado volta para casa.`,
+    evolveBarracks: 'Se acertares, sobe logo de nível. Se errares, não perdes nada.',
     build: 'Se acertares, a obra começa. Se errares, não gastas nada.',
     age: 'Se acertares, a tua vila começa a avançar. Se errares, não gastas nada.',
     speed: (faster, slower) => `Se acertares: menos ${faster}. Se errares: mais ${slower}.`,
@@ -94,6 +124,13 @@ export default {
     slower: span => `Não foi desta. São mais ${span}.`,
     faster: (span, left) => `Certo! Menos ${span}. Faltam ${left}.`,
     finished: 'Certo! A obra está concluída.',
+    back: 'Certo! Já estão de volta.',
+    trained: n => `Certo! Tens agora ${soldiers(n)}.`,
+    hunting: (span, amounts) => `Certo! Partiram à caça e voltam daqui a ${span} com ${and(amounts)}.`,
+    noHunt: 'Não foi desta. Os animais fugiram, mas podes tentar outra vez.',
+    round: (right, n, all) => right ? `Certo! Ganhaste a ronda ${n} de ${all}.` : `Não foi desta. Perdeste a ronda ${n} de ${all} e um soldado voltou para casa.`,
+    raidWon: (won, all, span, amounts) => `O ataque acabou: ${won} de ${all} rondas ganhas. Os soldados voltam daqui a ${span} com ${and(amounts)}.`,
+    raidLost: 'O ataque acabou e, desta vez, voltam de mãos vazias.',
     evolved: (id, n) => `Certo! ${The(id)} está agora no nível ${n}.`,
     lost: amounts => `Não foi desta. Perdeste ${and(amounts)}.`,
   },
@@ -102,6 +139,7 @@ export default {
 
   intro: 'Constrói uma vila, da Idade das Trevas à Idade Imperial. Cada edifício começa com uma pergunta.',
   home: {
+    intro: 'Jogos calmos em que avanças a responder a perguntas.',
     play: 'Jogar', resume: 'Continuar', back: 'Ecrã inicial',
     town: i => `A tua vila está à tua espera na <b>${ages[i]}</b>.`,
   },
@@ -109,10 +147,10 @@ export default {
   pages: {
     games: {
       label: 'Outros jogos', title: 'Outros jogos',
-      parts: [['', 'Para já, há um jogo aqui: este. Os próximos aparecem nesta página quando estiverem prontos a jogar.']],
+      parts: [['', 'Para já, há um jogo aqui. Os próximos aparecem quando estiverem prontos a jogar.']],
       // Para juntar um jogo: { name, about, icon: 'icons/ficheiro.png', url: 'https://...' }
       games: [
-        { name: 'Age of Quests', about: 'Constrói uma vila a responder a perguntas. Estás aqui.', icon: 'icons/icon-192.png' },
+        { name: 'Age of Quests', about: 'Constrói uma vila a responder a perguntas. Já podes jogar.', icon: 'icons/icon-192.png' },
         { name: 'Próximo jogo', about: 'Ainda é segredo.' },
       ],
     },
@@ -120,8 +158,9 @@ export default {
       label: 'Perguntas frequentes', title: 'Perguntas frequentes',
       parts: [
         ['Como se joga?', 'Toca num terreno, escolhe Construir e responde a uma pergunta. Se acertares, a obra começa. Os edifícios produzem recursos, e com eles constróis mais, melhoras o que já tens e avanças de Idade.'],
+        ['Para que servem os soldados?', 'Para trazerem mais recursos. No Quartel, cada resposta certa treina mais soldados. Envia-os à caça, para trazerem cereal, ou, a partir da Idade Feudal, ao ataque a inimigos. Ninguém ataca a tua vila.'],
         ['Quanto tempo demora uma obra?', `${RULES.buildMinutes} minutos. Enquanto esperas, podes responder a mais perguntas: uma resposta certa tira ${RULES.speedUpRight * 100}% desse tempo e uma errada acrescenta ${RULES.slowDownWrong * 100}%.`],
-        ['O que acontece se eu errar?', `Ao começar uma obra, nada: tentas outra pergunta. Ao acelerar, a obra demora um pouco mais. Ao melhorar um edifício, perdes ${RULES.evolveWrongLoss * 100}% do recurso que ele produz. Nunca perdes edifícios.`],
+        ['O que acontece se eu errar?', `Ao começar uma obra, nada: tentas outra pergunta. Ao acelerar, a obra demora um pouco mais. Ao melhorar um edifício, perdes ${RULES.evolveWrongLoss * 100}% do recurso que ele produz. Num ataque, um soldado volta para casa. Nunca perdes edifícios.`],
         ['A vila continua quando fecho o jogo?', 'Sim. As obras avançam e os edifícios continuam a produzir. Volta quando quiseres.'],
         ['Quanto tempo demora o jogo todo?', 'Cerca de 2 horas e 40 minutos se acertares em tudo, e mais se fores errando. Não tens de o fazer de uma só vez.'],
         ['É mesmo grátis?', 'Sim. Não há nada para comprar e não há anúncios.'],
@@ -136,11 +175,11 @@ export default {
     about: {
       label: 'Sobre nós', title: 'Sobre nós',
       parts: [
-        ['', 'O Age of Quests é um jogo pequeno e calmo, em que constróis uma vila com o que sabes e com o que vais aprendendo.'],
+        ['', 'Joga com o Conhecimento é um sítio com jogos pequenos e calmos, em que avanças com o que sabes e com o que vais aprendendo. O primeiro é o Age of Quests, em que constróis uma vila.'],
         ['Só para divertir', 'Não há nada para comprar, não há anúncios e ninguém ganha por pagar. Também não há pressa: a vila espera por ti.'],
         ['Também podes fazer coisas destas', `Queremos mostrar aos mais novos que é possível fazer um jogo como este. O código está todo à vista ${link(LINKS.code, 'no GitHub')}.`],
         ['Fala connosco', `Encontraste um erro ou tens uma ideia? Escreve-nos ${link(LINKS.report, 'no GitHub')}. Essa página é pública e precisa de conta, por isso não deixes lá dados pessoais. Se fores criança, pede ajuda a um adulto.`],
-        ['', '<small>O Age of Quests é um projeto independente. Não tem ligação à série Age of Empires nem à Microsoft.</small>'],
+        ['', '<small>Este é um projeto independente. Não tem ligação à série Age of Empires nem à Microsoft.</small>'],
       ],
     },
     privacy: {

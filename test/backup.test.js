@@ -11,21 +11,23 @@ function played(band, minutes) {
   let now = START;
   for (let i = 0; i < minutes; i++) {
     settle(s, now += 60_000);
-    for (const id of IDS) for (const action of ['age', 'build', 'speed', 'evolve']) {
+    for (const id of IDS) for (const action of ['age', 'build', 'speed', 'evolve', 'train', 'raid:fortress', 'raid:pirates', 'raid:bandits', 'hunt']) {
       if (!allowed(s, id, action)) continue;
       const q = ask(s, id, action);
       if (q) answer(s, id, action, Math.random() < 0.75 ? q.right : (q.right + 1) % 4, now);
     }
   }
+  while (s.raid) { const q = ask(s, 'barracks', `raid:${s.raid.enemy}`); answer(s, 'barracks', `raid:${s.raid.enemy}`, q.right, now); } // codes leave out open battles
   return s;
 }
 const towns = ['b1', 'b2', 'b3', 'b4'].flatMap(band => [0, 3, 25, 120, 400].map(m => played(band, m)));
 
 test('a town comes back from its code as it was', () => {
   assert.ok(towns.some(s => s.age === 3) && towns.some(s => IDS.some(id => s.b[id].work)), 'the sample covers late and busy towns');
+  assert.ok(towns.some(s => s.b.barracks.work?.kind === 'raid') && towns.some(s => s.b.barracks.work?.kind === 'hunt') && towns.some(s => s.soldiers), 'and soldiers on their way');
   for (const s of towns) {
     const back = townFromCode(codeFromTown(s));
-    for (const key of ['v', 'band', 't', 'age', 'b', 'right', 'wrong', 'complete']) assert.deepEqual(back[key], s[key], key);
+    for (const key of ['v', 'band', 't', 'age', 'b', 'soldiers', 'raid', 'right', 'wrong', 'complete']) assert.deepEqual(back[key], s[key], key);
     for (const r of RES) assert.equal(back.res[r], Math.floor(s.res[r]));
     assert.deepEqual([...back.seen].sort(), [...new Set(s.seen)].sort());
   }
@@ -72,4 +74,5 @@ test('a code saved in December 2026 still opens', () => {
   assert.equal(town.b.hall.lvl, 1);
   assert.deepEqual(town.b.farm, { lvl: 0, work: { kind: 'build', endsAt: 1_798_024_600_000 } });
   assert.equal(town.right, 1);
+  assert.deepEqual(town.b.barracks, { lvl: 0, work: null }, 'the barracks came later');
 });

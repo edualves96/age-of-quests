@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as E from '../js/engine.js';
-import { RULES, BUILDINGS, AGES } from '../js/config.js';
+import { RULES, BUILDINGS, AGES, ENEMIES } from '../js/config.js';
 
 const MIN = 60_000;
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} is not ${b}`);
@@ -103,6 +103,96 @@ test('advancing needs every building of the Age', () => {
   reply(s, 'hall', 'age', true, 0);
   E.settle(s, 10 * MIN);
   assert.equal(s.age, 1);
+});
+
+/* Soldiers */
+
+const garrison = (age, soldiers, lvl = 10) => {
+  const s = E.newGame('b4', 0);
+  Object.assign(s, { age, soldiers });
+  s.b.barracks.lvl = lvl;
+  s.res = { grain: 100, timber: 100, stone: 100, coin: 100 };
+  return s;
+};
+
+test('training: right adds soldiers for grain, up to the room there is, and wrong costs nothing', () => {
+  const s = garrison(0, 0, 1);
+  reply(s, 'barracks', 'train', false, 0);
+  assert.equal(s.soldiers, 0);
+  near(s.res.grain, 100);
+  reply(s, 'barracks', 'train', true, 0);
+  assert.equal(s.soldiers, RULES.recruits);
+  near(s.res.grain, 100 - RULES.recruitCost.grain);
+  assert.equal(E.ask(s, 'barracks', 'train'), null, 'level 1 is full');
+});
+
+test('a hunt brings grain back when it ends, and speeding it up works', () => {
+  const s = garrison(1, 4);
+  reply(s, 'barracks', 'hunt', false, 0);
+  assert.equal(s.b.barracks.work, null);
+  reply(s, 'barracks', 'hunt', true, 0);
+  assert.equal(s.b.barracks.work.endsAt, 10 * MIN);
+  for (const action of ['hunt', 'train', 'raid:bandits']) assert.equal(E.ask(s, 'barracks', action), null, `${action}: they are away`);
+  reply(s, 'barracks', 'speed', true, 0);
+  s.b.hall.lvl = 0; // so that only the hunt brings anything
+  const [back] = E.settle(s, 7.5 * MIN);
+  assert.deepEqual(back.loot, { grain: 4 * RULES.huntGrain * 2 });
+  near(s.res.grain, 100 + 4 * RULES.huntGrain * 2);
+  assert.equal(s.b.barracks.lvl, 10, 'coming back does not rebuild the barracks');
+  assert.equal(s.soldiers, 4);
+});
+
+test('a raid won in every round brings everything back', () => {
+  const s = garrison(1, 6);
+  s.b.hall.lvl = 0;
+  for (let i = 1; i <= 3; i++) {
+    const r = reply(s, 'barracks', 'raid:bandits', true, 0);
+    assert.deepEqual([r.round, r.won, r.over], [i, i, i === 3]);
+  }
+  assert.equal(s.raid, null);
+  assert.equal(s.soldiers, 6);
+  E.settle(s, 10 * MIN);
+  near(s.res.timber, 100 + 6 * 20);
+  near(s.res.coin, 100 + 6 * 10);
+});
+
+test('each lost round of a raid sends one soldier home and brings less', () => {
+  const s = garrison(1, 6);
+  reply(s, 'barracks', 'raid:bandits', false, 0);
+  assert.equal(E.ask(s, 'barracks', 'hunt'), null, 'the battle comes first');
+  assert.equal(E.nextGoal(s).type, 'raid:bandits');
+  reply(s, 'barracks', 'raid:bandits', true, 0);
+  reply(s, 'barracks', 'raid:bandits', false, 0);
+  assert.equal(s.soldiers, 4);
+  assert.deepEqual(s.b.barracks.work.loot, { timber: Math.round(4 * 20 / 3), coin: Math.round(4 * 10 / 3) });
+});
+
+test('a raid lost in every round brings nothing, and the town itself loses nothing', () => {
+  for (const [enemy, { age, soldiers }] of Object.entries(ENEMIES)) {
+    const s = garrison(age, soldiers), before = structuredClone(s);
+    for (let i = 0; i < 3; i++) reply(s, 'barracks', `raid:${enemy}`, false, 0);
+    assert.equal(s.soldiers, soldiers - 3);
+    assert.ok(s.soldiers > 0, 'somebody always makes it back');
+    assert.deepEqual([s.b, s.res, s.raid], [before.b, before.res, null]);
+  }
+});
+
+test('enemies need the right Age and enough soldiers', () => {
+  assert.equal(E.ask(garrison(0, 20), 'barracks', 'raid:bandits'), null);
+  assert.equal(E.ask(garrison(1, 3), 'barracks', 'raid:bandits'), null);
+  assert.equal(E.ask(garrison(3, 20), 'barracks', 'raid:nobody'), null);
+  assert.ok(E.ask(garrison(3, 20), 'barracks', 'raid:fortress'));
+});
+
+test('a town saved before there were barracks can go on and build them', () => {
+  const s = E.newGame('b4', 0);
+  s.age = 2;
+  delete s.b.barracks; delete s.soldiers; delete s.raid;
+  E.upgrade(s);
+  s.res.grain = s.res.timber = 500;
+  reply(s, 'barracks', 'build', true, 0);
+  E.settle(s, 10 * MIN);
+  assert.equal(s.b.barracks.lvl, 1);
 });
 
 // A player who answers on instinct: one question every 15 seconds, no planning.
