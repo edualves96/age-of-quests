@@ -18,7 +18,8 @@ Then open http://localhost:4310. Node is the only requirement; there is nothing 
 | --- | --- |
 | Build time, bonuses, penalties, costs, output, Ages, level limits | `js/config.js` |
 | Questions (`question \| right \| wrong \| wrong \| wrong`) | `js/questions/pt/` and `js/questions/en/`, `level1.js` (easiest) to `level4.js` (hardest) |
-| Every other word on screen | `js/lang/pt.js` and `js/lang/en.js` |
+| Every other word on screen, including the About us, FAQ, Privacy and Other games pages | `js/lang/pt.js` and `js/lang/en.js` |
+| A new game on the Other games page | `pages.games` in both of those files |
 | Generated number puzzles | `js/questions/numbers.js` |
 | Artwork | `js/art.js` |
 | Colours of each Age | top of `css/game.css` |
@@ -31,4 +32,4 @@ Run `npm test` after a change. It checks the rules, the questions, the offline f
 ## Online
 
 GitHub Pages serves the `main` branch as it is, so every push updates the live game within a few minutes.
-Progress is saved in each player's browser, tied to the web address. The menu can turn a town into a code to paste on another device (`js/backup.js`); nothing is sent anywhere. Moving the game to another address starts everyone from zero.
+Progress is saved in each player's browser, tied to the web address. The menu can turn a town into a code to paste on another device (`js/backup.js`); nothing is sent anywhere. If that ever changes, update the privacy page too. It can be linked to directly: https://edualves96.github.io/age-of-quests/#privacy. Moving the game to another address starts everyone from zero.

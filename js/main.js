@@ -9,9 +9,10 @@ import { codeFromTown, townFromCode } from './backup.js';
 const SAVE = 'age-of-quests';
 const $ = selector => document.querySelector(selector);
 const sheet = $('#sheet');
-const scene = new Scene($('#town'), id => state && openBuilding(id));
+const scene = new Scene($('#town'), id => playing && openBuilding(id));
 
 let state = null;
+let playing = false;      // false on the home screen and everything opened from it
 let view = null;          // what the panel shows: { id, mode, action, question, choice, result }
 let installPrompt = null;
 let earned = {};          // produced since the last "+n" floated up, per building
@@ -83,10 +84,13 @@ function drawHud() {
 }
 
 const SKY = ['#27364f', '#86aed0', '#4fa8de', '#5d5aa3'];
+function drawTown(town) {
+  document.body.dataset.age = town.age;
+  $('meta[name="theme-color"]').content = SKY[town.age];
+  scene.draw(town, Date.now());
+}
 function drawAll() {
-  document.body.dataset.age = state.age;
-  $('meta[name="theme-color"]').content = SKY[state.age];
-  scene.draw(state, Date.now());
+  drawTown(state);
   drawHud();
 }
 
@@ -117,6 +121,8 @@ const closeButton = () => `<button class="square" data-do="close" aria-label="${
 
 function show(html) {
   sheet.innerHTML = `<div class="body">${html}</div>`;
+  // Nothing is behind the home screen, so there the back button of a phone leaves the game.
+  sheet.setAttribute('closedby', view.mode === 'home' ? 'none' : 'closerequest');
   if (!sheet.open) sheet.showModal();
   sheet.scrollTop = 0;
 }
@@ -255,7 +261,7 @@ function choose(choice) {
   announce(view.result.finished);
 }
 
-/* Start, menu, finale */
+/* Home, start, menu, finale */
 
 const languageButtons = () => Object.values(LANGUAGES).map(l =>
   `<button class="btn" lang="${l.html}" data-lang="${l.code}" aria-pressed="${l === T}">${l.label}</button>`).join('');
@@ -264,35 +270,67 @@ function changeLanguage(code) {
   if (code === T.code) return;
   setLanguage(code);
   drawWords();
-  if (state) { drawAll(); showMenu(); } else showStart();
+  if (playing) { drawAll(); showMenu(); } else showHome();
   sheet.querySelector(`[data-lang="${code}"]`).focus({ focusVisible: false });
 }
 
-function showStart() {
-  // The title screen shows a finished city: this is where you are heading.
-  const demo = E.newGame('b1', Date.now());
-  demo.age = 3;
-  for (const id of E.IDS) demo.b[id].lvl = 10;
+// Your town waits behind the home screen. Without one, a finished city shows where you are heading.
+function showHome() {
+  const from = view?.page;
+  const town = state ? structuredClone(state) : E.newGame('b1', Date.now());
+  if (state) E.settle(town, Date.now()); // on a copy: what finished is announced when you go back in
+  else { town.age = 3; for (const id of E.IDS) town.b[id].lvl = 10; }
+  playing = false;
   document.body.classList.add('starting');
-  document.body.dataset.age = 3;
-  scene.draw(demo, Date.now());
+  drawTown(town);
+  view = { mode: 'home' };
+  show(`<h2 class="title" id="sheet-title" tabindex="-1" autofocus>Age of Quests</h2>
+    <p>${state ? T.home.town(town.age) : T.intro}</p>
+    <button class="btn" data-do="${state ? 'play' : 'title'}">${state ? T.home.resume : T.home.play}</button>
+    <div class="choices">${Object.entries(T.pages).map(([id, page]) => `<button class="btn quiet" data-page="${id}">${page.label}</button>`).join('')}</div>
+    <div class="group"><div class="choices small">${languageButtons()}</div></div>`);
+  sheet.querySelector(from ? `[data-page="${from}"]` : 'h2').focus({ focusVisible: false });
+}
+
+function showPage(id) {
+  view = { mode: 'page', page: id };
+  const { title, parts = [], games = [] } = T.pages[id];
+  show(`<div class="top plain"><h2 id="sheet-title" tabindex="-1">${title}</h2>${closeButton()}</div>
+    ${parts.map(([heading, text]) => id === 'faq'
+      ? `<details><summary>${heading}</summary><p>${text}</p></details>`
+      : `<section>${heading ? `<h3>${heading}</h3>` : ''}<p>${text}</p></section>`).join('')}
+    ${games.map(g => `<section class="game">${g.icon ? `<img src="${g.icon}" alt="" width="64" height="64">` : '<span aria-hidden="true">?</span>'}
+      <div><h3>${g.url ? `<a href="${g.url}">${g.name}</a>` : g.name}</h3><p>${g.about}</p></div></section>`).join('')}
+    <button class="btn quiet" data-do="close">${T.home.back}</button>`);
+  $('#sheet-title').focus({ focusVisible: false });
+}
+
+function showStart() {
   view = { mode: 'start' };
-  show(`<h2 class="title" id="sheet-title">Age of Quests</h2>
-    <div class="choices small">${languageButtons()}</div>
-    <p>${T.intro}</p>
-    <h3>${T.howOld}</h3><div class="choices">${BANDS.map(b => `<button class="btn" data-band="${b.id}">${T.bands[b.id]}</button>`).join('')}</div>
+  show(`<div class="top plain"><h2 id="sheet-title">${T.howOld}</h2>${closeButton()}</div>
+    <div class="choices">${BANDS.map(b => `<button class="btn" data-band="${b.id}">${T.bands[b.id]}</button>`).join('')}</div>
     <p class="stakes">${T.howOldNote}</p>
     <div class="group"><button class="btn quiet" data-do="enter">${T.backup.have}</button></div>`);
 }
 
 function start(town) {
   state = town;
-  earned = {};
   save();
+  play();
+}
+
+function play() {
+  playing = true;
+  earned = {};
   document.body.classList.remove('starting');
   sheet.close();
+  const away = E.settle(state, Date.now());
   if (document.startViewTransition) document.startViewTransition(drawAll); else drawAll();
+  announce(away);
 }
+
+// Closing something brings back what was behind it: the town, or the home screen.
+const leave = () => playing ? sheet.close() : showHome();
 
 // Both ways of losing a town ask first. confirming: 'wipe', or the id of the age range to change to.
 function showMenu(confirming = null) {
@@ -307,6 +345,7 @@ function showMenu(confirming = null) {
     <div class="group"><h3>${T.language}</h3><div class="choices">${languageButtons()}</div></div>
     <div class="group"><h3>${T.backup.heading}</h3><div class="row"><button class="btn quiet" data-do="code">${T.backup.get}</button><button class="btn quiet" data-do="enter">${T.backup.have}</button></div></div>
     ${installPrompt ? `<div class="group"><button class="btn quiet" data-do="install">${T.install}</button></div>` : ''}
+    <div class="group"><button class="btn quiet" data-do="home">${T.home.back}</button></div>
     <div class="group">${confirming === 'wipe'
       ? sure(T.startOverAsk, 'data-do="wipe"')
       : `<button class="btn quiet" data-do="confirm">${T.startOver}</button>`}</div>`);
@@ -376,33 +415,40 @@ function showComplete() {
 }
 
 sheet.addEventListener('click', e => {
-  if (e.target === sheet) { if (view?.mode !== 'start') sheet.close(); return; }
+  if (e.target === sheet) { if (view?.mode !== 'home') leave(); return; }
   const button = e.target.closest('button');
   if (!button || button.disabled) return;
-  const { ask, choice, band, reband, lang } = button.dataset;
+  const { ask, choice, band, reband, lang, page } = button.dataset;
   if (ask) return askFor(ask);
   if (choice) return choose(+choice);
   if (band) return start(E.newGame(band, Date.now()));
   if (lang) return changeLanguage(lang);
+  if (page) return showPage(page);
   if (reband) return showMenu(reband === state.band ? null : reband);
   ({
-    close: () => sheet.close(),
+    close: leave,
+    home: () => showHome(),
+    play: () => play(),
     menu: () => showMenu(),
     confirm: () => showMenu('wipe'),
-    wipe: () => { localStorage.removeItem(SAVE); state = null; showStart(); },
+    wipe: () => { localStorage.removeItem(SAVE); state = null; showHome(); showStart(); },
     title: () => showStart(),
     code: () => showCode(),
     copy: () => copyCode(button),
     enter: () => showEnter(),
     check: () => checkCode(),
-    open: () => { start(view.town); beat(); },
+    open: () => start(view.town),
     install: async () => { const prompt = installPrompt; installPrompt = null; await prompt.prompt(); showMenu(); },
   })[button.dataset.do]?.();
 });
-sheet.addEventListener('cancel', e => { if (view?.mode === 'start') e.preventDefault(); });
+sheet.addEventListener('cancel', e => {
+  if (playing) return;
+  e.preventDefault();
+  if (view?.mode !== 'home') showHome();
+});
 sheet.addEventListener('close', () => {
   if (sheet.open) return; // already reopened for something else
-  if (!state) return showStart(); // there is no town to go back to yet
+  if (!playing) return showHome();
   const id = view?.id;
   view = null;
   if (id) scene.focus(id);
@@ -427,7 +473,8 @@ function collectPops(before) {
 }
 
 function beat() {
-  if (!state || document.hidden) return; // coming back to the tab catches everything up
+  if (document.hidden) return; // coming back to the tab catches everything up
+  if (!playing) return scene.tick(Date.now());
   const before = state.t;
   const finished = E.settle(state, Date.now());
   announce(finished);
@@ -455,8 +502,8 @@ document.addEventListener('visibilitychange', beat);
 addEventListener('storage', e => {
   if (e.key !== SAVE || !e.newValue) return;
   state = load();
+  if (!playing) { if (view?.mode !== 'page') showHome(); return; }
   if (sheet.open) sheet.close();
-  document.body.classList.remove('starting');
   drawAll();
 });
 
@@ -467,10 +514,7 @@ navigator.serviceWorker?.register('sw.js').catch(() => { /* the game works witho
 
 drawWords();
 state = load();
-if (state) {
-  const away = E.settle(state, Date.now());
-  drawAll();
-  announce(away);
-} else {
-  showStart();
-}
+showHome();
+// A page can be linked to directly, such as .../age-of-quests/#privacy
+const linked = location.hash.slice(1);
+if (Object.hasOwn(T.pages, linked)) showPage(linked);

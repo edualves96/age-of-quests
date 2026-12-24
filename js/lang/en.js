@@ -1,5 +1,7 @@
 // Every word the player sees in English, except the questions.
 
+import { LINKS, RULES } from '../config.js';
+
 const ages = ['Dark Age', 'Feudal Age', 'Castle Age', 'Imperial Age'];
 const resources = { grain: 'Grain', timber: 'Timber', stone: 'Stone', coin: 'Coin' };
 const buildings = {
@@ -19,6 +21,7 @@ const buildings = {
 
 const name = id => buildings[id][0];
 const and = parts => parts.length < 2 ? parts.join('') : `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}`;
+const link = (url, text) => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`;
 const amount = (r, n) => `${n} ${resources[r].toLowerCase()}`;
 
 export default {
@@ -95,6 +98,62 @@ export default {
   another: 'Another question', speedUp: 'Speed it up', evolveAgain: 'Evolve again', tryAnother: 'Try another question',
 
   intro: 'Build a town from the Dark Age to the Imperial Age. Every building starts with a question.',
+  home: {
+    play: 'Play', resume: 'Continue', back: 'Home screen',
+    town: i => `Your town is waiting for you in the <b>${ages[i]}</b>.`,
+  },
+  // The pages of the home screen, in the order of their buttons.
+  pages: {
+    games: {
+      label: 'Other games', title: 'Other games',
+      parts: [['', 'For now there is one game here: this one. New games will show up on this page when they are ready to play.']],
+      // To add a game: { name, about, icon: 'icons/file.png', url: 'https://...' }
+      games: [
+        { name: 'Age of Quests', about: 'Build a town by answering questions. You are here.', icon: 'icons/icon-192.png' },
+        { name: 'Next game', about: 'Still a secret.' },
+      ],
+    },
+    faq: {
+      label: 'FAQ', title: 'Frequently asked questions',
+      parts: [
+        ['How do I play?', 'Tap a plot, choose Build and answer a question. Get it right and the work starts. Buildings make resources, and with those you build more, evolve what you have and advance to the next Age.'],
+        ['How long does a building take?', `${RULES.buildMinutes} minutes. While you wait you can answer more questions: a right answer takes ${RULES.speedUpRight * 100}% off that time, and a wrong one adds ${RULES.slowDownWrong * 100}%.`],
+        ['What happens if I get it wrong?', `When you start a building, nothing: just try another question. When you speed one up, it takes a little longer. When you evolve one, you lose ${RULES.evolveWrongLoss * 100}% of the resource it makes. You never lose buildings.`],
+        ['Does my town keep going when I close the game?', 'Yes. Work carries on and your buildings keep making resources. Come back whenever you like.'],
+        ['How long is the whole game?', 'About 2 hours and 40 minutes if you get every answer right, and longer with mistakes. You do not have to do it in one go.'],
+        ['Is it really free?', 'Yes. There is nothing to buy and there are no ads.'],
+        ['Can I change how hard the questions are?', 'Yes, in the game menu, by choosing another age. That starts a new town.'],
+        ['Can I play on another device?', 'Yes. In the game menu, “Get my code” turns your town into a code. On the other device, choose “I have a code” and paste it.'],
+        ['Can my town disappear?', 'Yes, if you clear your browser data or play in a private window, because it is only saved in this browser. Some browsers also clear sites you have not opened in a while. To be safe, keep a copy of your code.'],
+        ['Does it work without internet?', 'Yes, once you have opened the game with a connection.'],
+        ['How do I install it?', 'In your browser menu, choose “Install” or “Add to Home screen”. On an iPhone or iPad, it is under the Share button.'],
+        ['I found a mistake in a question. What now?', `Thank you for noticing! Tell us ${link(LINKS.report, 'on GitHub')}. That page is public and needs an account, so if you are a child, ask an adult.`],
+      ],
+    },
+    about: {
+      label: 'About us', title: 'About us',
+      parts: [
+        ['', 'Age of Quests is a small, calm game where you build a town with what you know, and with what you learn along the way.'],
+        ['Just for fun', 'There is nothing to buy, there are no ads and nobody can pay to win. There is no rush either: the town waits for you.'],
+        ['You can make things like this', `We also want to show kids that it is possible to make a game like this one. All of its code is there to see ${link(LINKS.code, 'on GitHub')}.`],
+        ['Talk to us', `Found a mistake or have an idea? Write to us ${link(LINKS.report, 'on GitHub')}. That page is public and needs an account, so leave personal details out. If you are a child, ask an adult.`],
+        ['', '<small>Age of Quests is an independent project. It is not connected to the Age of Empires series or to Microsoft.</small>'],
+      ],
+    },
+    privacy: {
+      label: 'Privacy', title: 'Privacy policy',
+      parts: [
+        ['', '<b>In short: we do not collect any information about you.</b> There are no accounts, no ads, no cookies and no visitor statistics.'],
+        ['What stays on your device', 'Your town, the age group and language you chose, and a copy of the game so it works offline. All of it is saved in your browser and none of it is sent to us.'],
+        ['Your town code', 'It holds your town, your age group and which questions you have seen. It has no name or contact details in it, and it only leaves your device if you share it.'],
+        ['Where the game lives', `The game is hosted on GitHub Pages. When you open it, GitHub receives your IP address, as any website does, and keeps it for security. We cannot see those records. Read ${link(LINKS.host, "GitHub's privacy statement")}.`],
+        ['Children', 'The game never asks for a name, email, photo or any other personal detail. It only asks for an age group, to choose how hard the questions are.'],
+        ['Deleting everything', '“Start over”, in the game menu, deletes your town. To delete the language and the copy of the game too, clear this site’s data in your browser.'],
+        ['Questions', `Write to us ${link(LINKS.report, 'on GitHub')}. That page is public, so leave personal details out. What you write there is covered by GitHub’s own rules.`],
+        ['Changes', 'If any of this changes, this page will say so. Last updated: 24 December 2026.'],
+      ],
+    },
+  },
   howOld: 'How old are you?',
   howOldNote: 'This only sets how hard the questions are. Changing it later starts a new town.',
   how: minutes => `Tap a plot, choose Build and answer a question. Building takes ${minutes} minutes, and more right answers make it faster. Your town keeps working while you are away.`,

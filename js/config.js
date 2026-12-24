@@ -1,6 +1,13 @@
 // Every rule and number in the game lives here. Change it, reload, done.
 // Names and texts are in js/lang.
 
+// Outside links used on the home screen's pages.
+export const LINKS = {
+  code: 'https://github.com/edualves96/age-of-quests',
+  report: 'https://github.com/edualves96/age-of-quests/issues',
+  host: 'https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement',
+};
+
 export const RULES = {
   buildMinutes: 10,        // how long any construction (or Age advance) takes
   speedUpRight: 0.25,      // right answer: minus 25% of the full build time
