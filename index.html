@@ -10,6 +10,26 @@
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="css/game.css">
+  <script>
+    // On a first visit just after an update, old and new files can arrive mixed. If the game cannot start,
+    // get them all again until they match. After that, sw.js keeps a complete set on the device.
+    var tries = +sessionStorage.getItem('age-of-quests-tries'), waiting = false;
+    addEventListener('error', function () {
+      if (window.started || waiting) return;
+      waiting = true;
+      setTimeout(function () {
+        if (window.started) return;
+        document.getElementById('goal').textContent = tries < 12 ? 'A atualizar o jogo… / Updating the game…' : 'Tenta de novo daqui a pouco. / Please try again in a few minutes.';
+        if (tries >= 12) return sessionStorage.removeItem('age-of-quests-tries');
+        sessionStorage.setItem('age-of-quests-tries', tries + 1);
+        var files = performance.getEntriesByType('resource').map(function (r) { return r.name; }).filter(function (url) { return url.indexOf(location.origin) === 0; });
+        setTimeout(function () {
+          Promise.allSettled(files.map(function (url) { return fetch(url, { cache: 'reload' }); })).then(function () { location.reload(); });
+        }, 4000);
+      }, 1000);
+    }, true);
+    addEventListener('load', function () { if (window.started) sessionStorage.removeItem('age-of-quests-tries'); });
+  </script>
   <script type="module" src="js/main.js"></script>
 </head>
 <body data-age="0">

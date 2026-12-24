@@ -1,20 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { relative, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
+import { gameFiles, stamped } from '../tools/release.js';
 
-const root = new URL('../', import.meta.url);
-const listed = [...readFileSync(new URL('sw.js', root), 'utf8').match(/const FILES = \[([\s\S]*?)\];/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]);
+const read = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 
-test('every file saved for offline play exists', () => {
-  for (const f of listed) assert.ok(existsSync(new URL(f, root)), f);
+// Without this, players would keep the old release: their devices only accept files that match the list.
+test('sw.js lists every game file as it is now', () => {
+  assert.ok(read('sw.js') === stamped(), 'The game changed since the last release. Run: npm run release');
 });
 
-test('every script, style and icon is saved for offline play', () => {
-  for (const dir of ['js', 'css', 'icons']) for (const f of readdirSync(new URL(dir, root), { recursive: true, withFileTypes: true })) {
-    if (!f.isFile()) continue;
-    const path = relative(fileURLToPath(root), join(f.parentPath, f.name)).replaceAll('\\', '/');
-    assert.ok(listed.includes(path), path);
-  }
+test('the list has the page, the scripts, the styles and the icons', () => {
+  const files = gameFiles();
+  for (const f of ['index.html', 'manifest.webmanifest', 'css/game.css', 'js/main.js', 'js/lang/pt.js', 'js/questions/en/level4.js', 'icons/icon-192.png']) assert.ok(files.includes(f), f);
+  for (const f of files) assert.ok(read('sw.js').includes(`'${f}': '`), f);
+});
+
+test('text files use the same line endings that are published', () => {
+  for (const f of gameFiles()) if (!f.endsWith('.png')) assert.ok(!read(f).includes('\r'), `${f} has Windows line endings, so its fingerprint would not match`);
 });

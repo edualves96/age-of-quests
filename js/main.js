@@ -290,6 +290,7 @@ function showHome() {
     <div class="choices">${Object.entries(T.pages).map(([id, page]) => `<button class="btn quiet" data-page="${id}">${page.label}</button>`).join('')}</div>
     <div class="group"><div class="choices small">${languageButtons()}</div></div>`);
   sheet.querySelector(from ? `[data-page="${from}"]` : 'h2').focus({ focusVisible: false });
+  useNewRelease();
 }
 
 function showPage(id) {
@@ -510,7 +511,27 @@ addEventListener('storage', e => {
 /* Install and offline */
 
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; });
-navigator.serviceWorker?.register('sw.js').catch(() => { /* the game works without it, just not offline */ });
+// sw.js keeps one complete release on the device. A newer one takes over on the home screen, never in the middle of a game.
+const worker = location.hostname === 'localhost' ? null : navigator.serviceWorker;
+let release = null;
+function useNewRelease() {
+  if (view?.mode === 'home') release?.waiting?.postMessage('use this release');
+}
+if (worker) {
+  let updating = !!worker.controller; // on a first visit there is nothing older to replace
+  worker.addEventListener('controllerchange', () => {
+    if (updating && view?.mode === 'home') location.reload();
+    updating = true;
+  });
+  worker.register('sw.js').then(registration => {
+    release = registration;
+    useNewRelease();
+    registration.addEventListener('updatefound', () => {
+      registration.installing?.addEventListener('statechange', useNewRelease);
+    });
+    return registration.update(); // look now: left alone, the browser takes its time
+  }).catch(() => { /* offline, or an update still on its way: the game runs from what is already here */ });
+}
 
 drawWords();
 state = load();
@@ -518,3 +539,4 @@ showHome();
 // A page can be linked to directly, such as .../age-of-quests/#privacy
 const linked = location.hash.slice(1);
 if (Object.hasOwn(T.pages, linked)) showPage(linked);
+window.started = true; // see index.html

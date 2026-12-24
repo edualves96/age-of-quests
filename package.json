@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "test": "node --test",
+    "release": "node tools/release.js",
     "icons": "node tools/make-icons.js"
   }
 }
