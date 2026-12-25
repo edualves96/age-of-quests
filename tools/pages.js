@@ -7,7 +7,7 @@ import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LINKS } from '../js/config.js';
 import { BANK } from '../js/questions/index.js';
-import { pictures } from './art.js';
+import { moving, pictures } from './art.js';
 import en from '../site/en.js';
 import pt from '../site/pt.js';
 
@@ -141,7 +141,7 @@ function home(site, path) {
   const page = site.pages.home, questions = (Math.floor(BANK.length / 100) * 100).toLocaleString(site.html);
   return `<main id="content">
   <div class="sky"><h1>${page.heading}</h1><p>${page.intro}</p>
-    <img class="land" src="${to(path, 'art/home.svg')}" alt="${attr(page.picture)}" width="1400" height="300" fetchpriority="high"></div>
+    <div class="land"><div><img src="${to(path, 'art/home.svg')}" alt="${attr(page.picture)}" width="1400" height="300" fetchpriority="high"><div aria-hidden="true">${moving()}</div></div></div></div>
 
   <section class="meadow" id="games" aria-labelledby="games-title"><div class="wide">
     <h2 id="games-title">${site.games.title}</h2>

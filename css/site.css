@@ -57,7 +57,26 @@ a.btn { display: grid; place-items: center; text-align: center; text-decoration:
 .sky > h1, .sky > p { margin-inline: max(18px, 50% - 542px) 18px; }
 .sky > h1 { max-width: 16em; }
 .sky > p { font-size: clamp(1.1rem, 1.02rem + .4vw, 1.3rem); margin-top: 14px; max-width: 30em; }
-.land { display: block; width: 100%; height: max(170px, 21.5vw); object-fit: cover; object-position: 50% 100%; margin-top: clamp(0px, 1vw, 12px); }
+.land { position: relative; overflow: hidden; height: max(170px, 21.5vw); margin-top: clamp(0px, 1vw, 12px); }
+.land > div { position: absolute; bottom: 0; left: 50%; height: 100%; aspect-ratio: 1400 / 300; transform: translateX(-50%); }
+.land img { display: block; width: 100%; height: 100%; }
+/* The moving pieces (tools/art.js). Only transforms: they cost a phone almost nothing. */
+.land span { position: absolute; will-change: transform; }
+.land svg { display: block; width: 100%; height: auto; }
+.land .cloud { animation: land-drift 100s ease-in-out infinite alternate; }
+.land .sails { animation: land-turn 9s linear infinite; }
+.land .walk { animation: land-stroll 50s linear infinite alternate; }
+.land .walk svg { animation: land-step .5s ease-in-out infinite; }
+.land .kick { animation: land-kick 3.2s ease-out infinite; }
+.land .ball { animation: land-pass 1.6s ease-in-out infinite alternate; }
+.land .ball svg { animation: land-lob .8s cubic-bezier(.3, .6, .6, 1) infinite alternate; }
+@keyframes land-drift { to { transform: translateX(200%); } }
+@keyframes land-turn { to { transform: rotate(360deg); } }
+@keyframes land-stroll { to { transform: translateX(1643%); } }
+@keyframes land-step { 50% { transform: translateY(-10%) rotate(4deg); } }
+@keyframes land-kick { 0%, 14%, 100% { transform: none; } 5% { transform: translateY(-15%) rotate(-7deg); } }
+@keyframes land-pass { to { transform: translateX(629%); } }
+@keyframes land-lob { to { transform: translateY(-243%); } }
 
 .meadow { background: var(--meadow); padding-block: 20px 44px; position: relative; margin-top: -1px; } /* over the edge of the picture, where a thin line could show */
 #trouble { font-weight: 700; }
@@ -109,14 +128,15 @@ details p { padding: 0 16px 16px; max-width: 68ch; }
 }
 @media (min-width: 900px) { .text { columns: 2; column-gap: 56px; } }
 
-.sea { background: var(--sea) url("../art/waves.svg") repeat-x 0 6px; color: #fff; padding: 72px max(18px, env(safe-area-inset-right)) max(34px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); border-top: 6px solid #fff; animation: tide 14s ease-in-out infinite alternate; }
+.sea { position: relative; overflow: hidden; background: var(--sea); color: #fff; padding: 72px max(18px, env(safe-area-inset-right)) max(34px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); border-top: 6px solid #fff; }
+.sea::before { content: ""; position: absolute; inset: 6px 0 auto -60px; height: 60px; background: url("../art/waves.svg") repeat-x; animation: tide 14s ease-in-out infinite alternate; }
 .sea > * { max-width: 1084px; margin-inline: auto; }
 .sea ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 22px; }
 .sea a { color: #fff; font-weight: 700; min-height: 48px; display: inline-flex; align-items: center; text-underline-offset: .22em; }
 .sea a:hover, .sea [aria-current] { text-decoration-thickness: 3px; }
 .sea :focus-visible { outline-color: #fff; box-shadow: none; }
 .sea p { margin-top: 12px; }
-@keyframes tide { to { background-position: 60px 10px; } }
+@keyframes tide { to { transform: translate(60px, 4px); } }
 
 .lost { min-height: 100dvh; padding-inline: 24px; display: grid; align-content: center; gap: 12px; justify-items: start; }
 .lost > h1, .lost > p { margin: 0; }
@@ -135,7 +155,7 @@ details p { padding: 0 16px 16px; max-width: 68ch; }
   .topbar + * > .sky { padding-top: 10px; }
   #site h1 { font-size: clamp(1.8rem, 8.2vw, 2.5rem); }
   .sky > p { margin-top: 10px; font-size: 1.0625rem; line-height: 1.45; }
-  .land { height: 140px; }
+  .land { height: max(140px, 21.5vw); }
   .meadow { padding-top: 10px; }
   .cards { margin-top: 12px; }
   .picture { aspect-ratio: 2.3; }
@@ -147,6 +167,6 @@ details p { padding: 0 16px 16px; max-width: 68ch; }
   .sky > p { display: none; }
   #site .sky:not(.short) > h1 { font-size: 1.7rem; }
 }
-@media (prefers-reduced-motion: reduce) { .sea { animation: none; } summary svg { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .land *, .sea::before { animation: none; } summary svg { transition: none; } }
 @media (forced-colors: active) { .btn, .card, details, .answer, .side, .item { border: 2px solid; } }
 @media print { .land, .cards, .secret, #install, .language { display: none; } }

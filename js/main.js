@@ -317,6 +317,7 @@ function drawHome() {
     picture.append($('#town'));
     $('#card-town .picture').prepend(picture);
     drawTown(town);
+    $('#town').pauseAnimations(); // on the card it is a picture, which is easier on cheap phones
   }
   card('town', state, () => T.home.town(town.age));
   card('football', football.career, () => T.football.waiting(football.clubName()));
@@ -402,6 +403,7 @@ function play() {
   const away = E.settle(state, Date.now());
   enter('town', 'Age of Quests', () => {
     $('#goal').before($('#town'));
+    $('#town').unpauseAnimations();
     drawAll();
     $('#age').focus({ focusVisible: false });
     announce(away);
