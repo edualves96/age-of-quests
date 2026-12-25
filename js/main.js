@@ -1,8 +1,9 @@
+import './shell.js';
 import { AGES, BANDS, BUILDINGS, ENEMIES, FINAL_BUILDING, RULES } from './config.js';
 import * as E from './engine.js';
 import { building, emptyPlot, grove } from './art.js';
 import { Scene, time } from './scene.js';
-import { LANGUAGES, T, setLanguage } from './i18n.js';
+import { LANGUAGES, T } from './i18n.js';
 import { exists, wording } from './questions/index.js';
 import { codeFromTown, townFromCode } from './backup.js';
 import { createFootball } from './football/game.js';
@@ -14,7 +15,7 @@ const scene = new Scene($('#town'), id => game === 'town' && openBuilding(id));
 const football = createFootball({ met: () => state?.seen ?? [], openMenu: () => showFootballMenu() });
 
 let state = null;         // the town
-let game = null;          // the one being played, 'town' or 'football'. null on the home screen and everything opened from it
+let game = null;          // the one being played, 'town' or 'football'. null on the home page and in the panels opened from it
 let view = null;          // what the panel shows: { id, mode, action, question, choice, result }
 let installPrompt = null;
 let earned = {};          // produced since the last "+n" floated up, per building
@@ -54,17 +55,12 @@ const haul = loot => `<div class="make">${Object.entries(loot).map(([r, n]) => `
 
 /* Always-visible parts */
 
-// Everything that is not redrawn as you play. Runs at the start and when the language changes.
+// Everything that is not redrawn as you play.
 function drawWords() {
-  document.documentElement.lang = T.html;
-  document.title = T.app;
-  $('meta[name="apple-mobile-web-app-title"]').content = T.app;
-  $('link[rel="manifest"]').href = T.manifest;
-  $('meta[name="description"]').content = T.description;
   $('#menu').setAttribute('aria-label', T.menu);
   $('#town').setAttribute('aria-label', T.town);
   $('#stock').setAttribute('aria-label', T.stock);
-  $('#stock').innerHTML = E.RES.map(r => `<li title="${T.resources[r]}">${icon(r)}<b data-res="${r}" aria-label="${T.resources[r]}"></b><small data-rate="${r}"></small></li>`).join('');
+  $('#stock').innerHTML = E.RES.map(r => `<li title="${T.resources[r]}">${icon(r)}<span class="unseen">${T.resources[r]} </span><b data-res="${r}"></b><small data-rate="${r}"></small></li>`).join('');
 }
 
 function setText(el, text) { if (el.textContent !== text) el.textContent = text; }
@@ -93,8 +89,8 @@ function drawHud() {
 
 const SKY = ['#27364f', '#86aed0', '#4fa8de', '#5d5aa3'];
 function drawTown(town) {
-  document.body.dataset.age = town.age;
-  $('meta[name="theme-color"]').content = SKY[town.age];
+  (game ? document.body : $('#card-town .picture')).dataset.age = town.age;
+  if (game) $('meta[name="theme-color"]').content = SKY[town.age];
   scene.draw(town, Date.now());
 }
 function drawAll() {
@@ -127,8 +123,6 @@ function announce(finished) {
 
 function show(html) {
   sheet.innerHTML = `<div class="body">${html}</div>`;
-  // Nothing is behind the home screen, so there the back button of a phone leaves the game.
-  sheet.setAttribute('closedby', view.mode === 'home' ? 'none' : 'closerequest');
   if (!sheet.open) sheet.showModal();
   sheet.scrollTop = 0;
 }
@@ -295,56 +289,99 @@ function choose(choice) {
   announce(view.result.finished);
 }
 
-/* Home, start, menu, finale */
+/* The home page, start, menu, finale */
 
-const languageButtons = () => Object.values(LANGUAGES).map(l =>
-  `<button class="btn" lang="${l.html}" data-lang="${l.code}" aria-pressed="${l === T}">${l.label}</button>`).join('');
+// The same game in another language: its page, which opens straight into the game being played.
+const site = new URL('../', import.meta.url);
+const languageLinks = () => Object.values(LANGUAGES).map(l =>
+  `<a class="btn" lang="${l.html}" hreflang="${l.html}" href="${new URL(l.path, site)}${location.hash}" aria-current="${l === T}">${l.label}</a>`).join('');
 
-function changeLanguage(code) {
-  if (code === T.code) return;
-  setLanguage(code);
-  drawWords();
-  if (game === 'town') { drawAll(); showMenu(); } else if (game === 'football') { football.redraw(); showFootballMenu(); } else showHome();
-  sheet.querySelector(`[data-lang="${code}"]`).focus({ focusVisible: false });
+// The page is written by tools/pages.js. Here it learns what you have been playing.
+const page = { title: document.title, sky: $('meta[name="theme-color"]').content, at: 0, left: false };
+const picture = document.createElement('div');
+picture.className = 'yours';
+picture.inert = true;
+
+function drawHome() {
+  const card = (name, saved, line) => {
+    const text = $(`#card-${name} .state`);
+    text.dataset.facts ??= text.innerHTML;
+    text.innerHTML = saved ? line() : text.dataset.facts;
+    $(`#card-${name} .do`).textContent = saved ? T.home.resume : T.home.play;
+  };
+  picture.remove();
+  let town;
+  if (state) {
+    town = structuredClone(state); // what finished is announced when you go back in
+    E.settle(town, Date.now());
+    picture.append($('#town'));
+    $('#card-town .picture').prepend(picture);
+    drawTown(town);
+  }
+  card('town', state, () => T.home.town(town.age));
+  card('football', football.career, () => T.football.waiting(football.clubName()));
 }
 
-const gameCard = (picture, name, about, action, started) => `<section class="game"><img src="${picture}" alt="" width="64" height="64"><div><h3>${name}</h3><p>${about}</p></div>
-  <button class="btn" data-do="${action}" aria-label="${started ? T.home.resume : T.home.play}: ${name}">${started ? T.home.resume : T.home.play}</button></section>`;
+// Back on the page, the keyboard goes on from the game just left.
+const focusCard = name => $(`#card-${name} .btn`).focus({ preventScroll: true });
 
-// Your town waits behind the home screen. Without one, a finished city shows where you are heading.
-function showHome() {
-  const from = view?.page;
-  const town = state ? structuredClone(state) : E.newGame('b1', Date.now());
-  if (state) E.settle(town, Date.now()); // on a copy: what finished is announced when you go back in
-  else { town.age = 3; town.soldiers = 6; for (const id of E.IDS) town.b[id].lvl = 10; }
-  game = null;
+function goHome() {
+  const from = game;
+  if (sheet.open) sheet.close();
+  game = view = null;
   football.leave();
   delete document.body.dataset.game;
-  document.body.classList.add('starting');
-  drawTown(town);
-  view = { mode: 'home' };
-  show(`<h2 class="title" id="sheet-title" tabindex="-1" autofocus>${T.app}</h2>
-    <p>${T.home.intro}</p>
-    ${gameCard('icons/icon-192.png', 'Age of Quests', state ? T.home.town(town.age) : T.intro, state ? 'play' : 'title', state)}
-    ${gameCard('icons/football.svg', T.football.title, football.career ? T.football.waiting(football.clubName()) : T.football.intro, football.career ? 'football' : 'football-start', football.career)}
-    <div class="choices">${Object.entries(T.pages).map(([id, page]) => `<button class="btn quiet" data-page="${id}">${page.label}</button>`).join('')}</div>
-    <div class="group"><div class="choices small">${languageButtons()}</div></div>`);
-  sheet.querySelector(from ? `[data-page="${from}"]` : 'h2').focus({ focusVisible: false });
+  document.title = page.title;
+  $('meta[name="theme-color"]').content = page.sky;
+  drawHome();
+  scrollTo(0, page.at);
+  if (from) focusCard(from);
   useNewRelease();
 }
 
-function showPage(id) {
-  view = { mode: 'page', page: id };
-  const { title, parts = [], games = [] } = T.pages[id];
-  show(`<div class="top plain"><h2 id="sheet-title" tabindex="-1">${title}</h2>${closeButton()}</div>
-    ${parts.map(([heading, text]) => !text ? `<h3>${heading}</h3>` : id === 'faq'
-      ? `<details><summary>${heading}</summary><p>${text}</p></details>`
-      : `<section>${heading ? `<h3>${heading}</h3>` : ''}<p>${text}</p></section>`).join('')}
-    ${games.map(g => `<section class="game">${g.icon ? `<img src="${g.icon}" alt="" width="64" height="64">` : '<span aria-hidden="true">?</span>'}
-      <div><h3>${g.url ? `<a href="${g.url}">${g.name}</a>` : g.name}</h3><p>${g.about}</p></div></section>`).join('')}
-    <button class="btn quiet" data-do="close">${T.home.back}</button>`);
-  $('#sheet-title').focus({ focusVisible: false });
+// Swaps the page for a game.
+function enter(name, title, begin) {
+  if (!game) page.at = scrollY;
+  game = name;
+  sheet.close();
+  const swap = () => {
+    document.body.dataset.game = name;
+    document.title = `${title} | ${T.app}`;
+    scrollTo(0, 0);
+    begin();
+  };
+  if (!document.startViewTransition || document.hidden) return swap();
+  const quick = document.documentElement.classList;
+  quick.add('quick'); // changing Age is slower
+  document.startViewTransition(swap).finished.finally(() => quick.remove('quick'));
 }
+
+// Each game has an address, so the back button of a phone leaves the game and not the site.
+const PLAY = { '#play-town': 'town', '#play-football': 'football' };
+function route(left) {
+  const wanted = PLAY[location.hash];
+  if (!wanted) {
+    if (game) return goHome();
+    if (sheet.open) sheet.close();
+    if (left) focusCard(left);
+    return;
+  }
+  if (wanted === game) return;
+  if (game) goHome();
+  if (wanted === 'town') { if (state) play(); else showStart(); } else if (football.career) playFootball(); else showFootballStart();
+}
+function toHome() {
+  if (!PLAY[location.hash]) return game && goHome();
+  if (page.left) { page.left = false; return history.back(); } // route() does the rest
+  const left = PLAY[location.hash];
+  history.replaceState(null, '', location.pathname + location.search);
+  if (game) goHome(); else focusCard(left);
+}
+addEventListener('hashchange', e => {
+  const left = PLAY[new URL(e.oldURL).hash];
+  page.left = !left && !!PLAY[location.hash];
+  route(left);
+});
 
 function showStart() {
   view = { mode: 'start' };
@@ -361,17 +398,15 @@ function start(town) {
 }
 
 function play() {
-  game = 'town';
   earned = {};
-  document.body.classList.remove('starting');
-  sheet.close();
   const away = E.settle(state, Date.now());
-  if (document.startViewTransition) document.startViewTransition(drawAll); else drawAll();
-  announce(away);
+  enter('town', 'Age of Quests', () => {
+    $('#goal').before($('#town'));
+    drawAll();
+    $('#age').focus({ focusVisible: false });
+    announce(away);
+  });
 }
-
-// Closing something brings back what was behind it: the town, or the home screen.
-const leave = () => game ? sheet.close() : showHome();
 
 // Both ways of losing a town ask first. confirming: 'wipe', or the id of the age range to change to.
 function showMenu(confirming = null) {
@@ -383,7 +418,7 @@ function showMenu(confirming = null) {
     ${total ? `<p>${T.answered(state.right, total)}</p>` : ''}
     <div class="group"><h3>${T.difficulty}</h3><div class="choices">${BANDS.map(b => `<button class="btn" data-reband="${b.id}" aria-pressed="${b.id === state.band}">${T.bands[b.id]}</button>`).join('')}</div>
       ${T.bands[confirming] ? sure(T.changeAgeAsk(T.bands[confirming]), `data-band="${confirming}"`) : ''}</div>
-    <div class="group"><h3>${T.language}</h3><div class="choices">${languageButtons()}</div></div>
+    <div class="group"><h3>${T.language}</h3><div class="choices">${languageLinks()}</div></div>
     <div class="group"><h3>${T.backup.heading}</h3><div class="row"><button class="btn quiet" data-do="code">${T.backup.get}</button><button class="btn quiet" data-do="enter">${T.backup.have}</button></div></div>
     ${installPrompt ? `<div class="group"><button class="btn quiet" data-do="install">${T.install}</button></div>` : ''}
     <div class="group"><button class="btn quiet" data-do="home">${T.home.back}</button></div>
@@ -395,13 +430,7 @@ function showMenu(confirming = null) {
 
 /* The football game: its first question and its menu. The rest is in js/football/game.js */
 
-function enterFootball(begin) {
-  game = 'football';
-  document.body.dataset.game = 'football';
-  document.body.classList.remove('starting');
-  sheet.close();
-  begin();
-}
+const playFootball = (begin = () => football.open()) => enter('football', T.football.title, begin);
 
 function showFootballStart() {
   view = { mode: 'start' };
@@ -420,7 +449,7 @@ function showFootballMenu(confirming = null) {
     ${right + wrong ? `<p>${W.answered(right, right + wrong)}</p>` : ''}
     <div class="group"><h3>${T.difficulty}</h3><div class="choices">${BANDS.map(b => `<button class="btn" data-recareer="${b.id}" aria-pressed="${b.id === band}">${T.bands[b.id]}</button>`).join('')}</div>
       ${T.bands[confirming] ? sure(W.changeAgeAsk(T.bands[confirming]), `data-career="${confirming}"`) : ''}</div>
-    <div class="group"><h3>${T.language}</h3><div class="choices">${languageButtons()}</div></div>
+    <div class="group"><h3>${T.language}</h3><div class="choices">${languageLinks()}</div></div>
     ${installPrompt ? `<div class="group"><button class="btn quiet" data-do="install">${T.install}</button></div>` : ''}
     <div class="group"><button class="btn quiet" data-do="home">${T.home.back}</button></div>
     <div class="group">${confirming === 'wipe'
@@ -492,47 +521,37 @@ function showComplete() {
 }
 
 sheet.addEventListener('click', e => {
-  if (e.target === sheet) { if (view?.mode !== 'home') leave(); return; }
+  if (e.target === sheet) return sheet.close();
   const button = e.target.closest('button');
   if (!button || button.disabled) return;
-  const { ask, choice, band, reband, lang, page, career, recareer } = button.dataset;
+  const { ask, choice, band, reband, career, recareer } = button.dataset;
   if (ask) return askFor(ask);
   if (choice) return choose(+choice);
   if (band) return start(E.newGame(band, Date.now()));
-  if (lang) return changeLanguage(lang);
-  if (page) return showPage(page);
   if (reband) return showMenu(reband === state.band ? null : reband);
-  if (career) return enterFootball(() => football.start(career));
+  if (career) return playFootball(() => football.start(career));
   if (recareer) return showFootballMenu(recareer === football.career.band ? null : recareer);
   ({
-    close: leave,
-    home: () => showHome(),
-    play: () => play(),
+    close: () => sheet.close(),
+    home: () => toHome(),
     menu: () => showMenu(),
     confirm: () => showMenu('wipe'),
-    wipe: () => { localStorage.removeItem(SAVE); state = null; showHome(); showStart(); },
+    wipe: () => { localStorage.removeItem(SAVE); state = null; goHome(); showStart(); },
     title: () => showStart(),
     code: () => showCode(),
     copy: () => copyCode(button),
     enter: () => showEnter(),
     check: () => checkCode(),
     open: () => start(view.town),
-    install: async () => { const prompt = installPrompt; installPrompt = null; await prompt.prompt(); if (game === 'football') showFootballMenu(); else showMenu(); },
-    football: () => enterFootball(() => football.open()),
-    'football-start': () => showFootballStart(),
+    install: async () => { await install(); if (game === 'football') showFootballMenu(); else showMenu(); },
     'football-menu': () => showFootballMenu(),
     'football-confirm': () => showFootballMenu('wipe'),
-    'football-wipe': () => { football.wipe(); showHome(); showFootballStart(); },
+    'football-wipe': () => { football.wipe(); goHome(); showFootballStart(); },
   })[button.dataset.do]?.();
-});
-sheet.addEventListener('cancel', e => {
-  if (game) return;
-  e.preventDefault();
-  if (view?.mode !== 'home') showHome();
 });
 sheet.addEventListener('close', () => {
   if (sheet.open) return; // already reopened for something else
-  if (!game) return showHome();
+  if (!game) { toHome(); return useNewRelease(); }
   const id = view?.id;
   view = null;
   if (id) scene.focus(id);
@@ -559,7 +578,7 @@ function collectPops(before) {
 function beat() {
   if (document.hidden) return; // coming back to the tab catches everything up
   if (game === 'football') return;
-  if (!game) return scene.tick(Date.now());
+  if (!game) { if (state) scene.tick(Date.now()); return; }
   const before = state.t;
   const finished = E.settle(state, Date.now());
   announce(finished);
@@ -588,33 +607,43 @@ addEventListener('storage', e => {
   if (e.key === football.key) {
     if (sheet.open && game === 'football') sheet.close();
     const there = football.reload();
-    if (game === 'football' ? !there : view?.mode === 'home') showHome();
+    if (game === 'football' && !there) toHome();
+    else if (!game) drawHome();
     return;
   }
-  if (e.key !== SAVE || !e.newValue) return;
+  if (e.key !== SAVE || (!e.newValue && game === 'town')) return; // a town being played is not taken away
   state = load();
   if (game === 'football') return;
-  if (!game) { if (view?.mode !== 'page') showHome(); return; }
+  if (!game) return drawHome();
   if (sheet.open) sheet.close();
   drawAll();
 });
 
 /* Install and offline */
 
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; });
-// sw.js keeps one complete release on the device. A newer one takes over on the home screen, never in the middle of a game.
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; $('#install').hidden = false; });
+async function install() {
+  const prompt = installPrompt;
+  installPrompt = null;
+  $('#install').hidden = true;
+  await prompt.prompt();
+}
+$('#install').addEventListener('click', install);
+// sw.js keeps one complete release on the device. A newer one takes over on the home page, never in the middle of a game.
 const worker = location.hostname === 'localhost' ? null : navigator.serviceWorker;
-let release = null;
+let release = null, arrived = false;
 function useNewRelease() {
-  if (view?.mode === 'home') release?.waiting?.postMessage('use this release');
+  if (game || sheet.open) return;
+  if (arrived) location.reload(); else release?.waiting?.postMessage('use this release');
 }
 if (worker) {
   let updating = !!worker.controller; // on a first visit there is nothing older to replace
   worker.addEventListener('controllerchange', () => {
-    if (updating && view?.mode === 'home') location.reload();
+    arrived = updating;
     updating = true;
+    useNewRelease(); // or on the way back home, if a game was opened just now
   });
-  worker.register('sw.js').then(registration => {
+  worker.register(new URL('sw.js', site)).then(registration => {
     release = registration;
     useNewRelease();
     registration.addEventListener('updatefound', () => {
@@ -626,8 +655,8 @@ if (worker) {
 
 drawWords();
 state = load();
-showHome();
-// A page can be linked to directly, such as .../age-of-quests/#privacy
-const linked = location.hash.slice(1);
-if (Object.hasOwn(T.pages, linked)) showPage(linked);
-window.started = true; // see index.html
+drawHome();
+route();
+// These were once panels of the home screen, with addresses such as .../age-of-quests/#privacy
+if (['#about', '#privacy'].includes(location.hash)) location.replace($(`[data-page="${location.hash.slice(1)}"]`).href);
+window.started = true; // see tools/pages.js

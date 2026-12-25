@@ -1,7 +1,5 @@
 /* Tactical Knowledge: the pitch fills the screen, with a bar on top and a panel below, or beside it on wide screens. */
 #football { display: none; }
-[data-game="football"] #game { display: none; }
-[data-game="football"] { --go: #a4dd4c; --go-edge: #6da324; }
 [data-game="football"] #football {
   position: fixed; inset: 0; display: grid; justify-items: center;
   grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: 8px;

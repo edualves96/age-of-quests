@@ -10,10 +10,10 @@ test('sw.js lists every game file as it is now', () => {
   assert.ok(read('sw.js') === stamped(), 'The game changed since the last release. Run: npm run release');
 });
 
-test('the list has the page, the scripts, the styles and the icons', () => {
+test('the list has the pages, the scripts, the styles and the icons', () => {
   const files = gameFiles();
-  for (const f of ['index.html', 'manifest.webmanifest', 'css/game.css', 'js/main.js', 'js/lang/pt.js', 'js/questions/en/level4.js', 'icons/icon-192.png']) assert.ok(files.includes(f), f);
-  for (const f of files) assert.ok(read('sw.js').includes(`'${f}': '`), f);
+  for (const f of ['index.html', 'pt/index.html', 'pt/privacidade/index.html', 'art/home.svg', 'css/site.css', 'manifest.webmanifest', 'css/game.css', 'js/main.js', 'js/lang/pt.js', 'js/questions/en/level4.js', 'icons/icon-192.png']) assert.ok(files.includes(f), f);
+  for (const f of files) assert.ok(read('sw.js').includes(`'${f.replace(/^index\.html$/, './').replace(/index\.html$/, '')}': '`), f); // a page is asked for by its folder
 });
 
 test('text files use the same line endings that are published', () => {

@@ -38,9 +38,9 @@ export function createFootball({ met, openMenu }) {
     const club = screen === 'report' ? state.report.club : state.club;
     const middle = match
       ? `<div class="score"><span class="team">${crest(KITS[club])}<b>${W().clubs[club]}</b></span>
-          <strong aria-label="${W().score(W().clubs[club], match.us, rivalName(club, match.rival), match.them)}">${match.us} – ${match.them}</strong>
+          <strong role="img" aria-label="${W().score(W().clubs[club], match.us, rivalName(club, match.rival), match.them)}">${match.us} – ${match.them}</strong>
           <span class="team away"><b>${rivalName(club, match.rival)}</b>${crest(rivalKit(club, match.rival))}</span></div>`
-      : `<div class="club">${crest(KITS[club])}<h1>${W().clubs[club]}</h1><span class="coins" aria-label="${W().coins(num(state.coins))}">${icon('coin')}<b>${num(state.coins)}</b></span></div>`;
+      : `<div class="club">${crest(KITS[club])}<h1>${W().clubs[club]}</h1><span class="coins" role="img" aria-label="${W().coins(num(state.coins))}">${icon('coin')}<b>${num(state.coins)}</b></span></div>`;
     bar.innerHTML = `${middle}<button class="square" data-fb="menu" aria-label="${T.menu}"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>`;
   }
 
@@ -72,9 +72,9 @@ export function createFootball({ met, openMenu }) {
       const options = (kind, ids) => ids.map(id => {
         const price = LOOKS[kind][id], mine = F.has(state, kind, id), look = { ...state.look, [kind]: id };
         const box = { hair: '-20 -23 40 40', boots: '-17 2 34 24', cheer: '-24 -24 48 50' }[kind];
-        return `<button class="item" data-fb="wear:${kind}:${id}" aria-pressed="${state.look[kind] === id}" aria-label="${W().looks[kind][id]}${mine ? '' : `, ${W().coins(num(price))}`}">
-          ${kind === 'cheer' ? `<b>${W().looks.cheer[id]}</b>` : portrait(KITS[state.club], look, box)}
-          <small class="${mine ? '' : 'price'}">${mine ? (state.look[kind] === id ? W().wearing : W().yours) : `${icon('coin')}${num(price)}`}</small></button>`;
+        return `<button class="item" data-fb="wear:${kind}:${id}" aria-pressed="${state.look[kind] === id}">
+          ${kind === 'cheer' ? `<b>${W().looks.cheer[id]}</b>` : `<span class="unseen">${W().looks[kind][id]} </span>${portrait(KITS[state.club], look, box)}`}
+          <small class="${mine ? '' : 'price'}">${mine ? (state.look[kind] === id ? W().wearing : W().yours) : `${icon('coin')}<span aria-hidden="true">${num(price)}</span><span class="unseen">${W().coins(num(price))}</span>`}</small></button>`;
       }).join('');
       return `<h2 id="fb-title" tabindex="-1">${W().myPlayer}</h2>
         <h3>${W().skin}</h3><div class="items skins">${Array.from({ length: SKINS }, (_, i) =>

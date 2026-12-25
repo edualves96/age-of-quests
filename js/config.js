@@ -1,7 +1,7 @@
 // Every rule and number in the game lives here. Change it, reload, done.
 // Names and texts are in js/lang.
 
-// Outside links used on the home screen's pages.
+// Outside links used on the web pages.
 export const LINKS = {
   code: 'https://github.com/edualves96/age-of-quests',
   report: 'https://github.com/edualves96/age-of-quests/issues',

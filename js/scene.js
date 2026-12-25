@@ -7,7 +7,7 @@ import { building, emptyPlot, grove, peg, scaffold, soldier, tree } from './art.
 
 // x, y: where a building stands. lane: the side street that leads to it from the hall.
 // exit: where the soldiers leave the map on their way to a hunt or a raid.
-const LAYOUTS = {
+export const LAYOUTS = {
   portrait: {
     w: 460, h: 640, horizon: 84, shore: 582, exit: -60,
     at: {
@@ -34,7 +34,7 @@ const time = ms => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 };
 
-function road(from, to) {
+export function road(from, to) {
   const [hx, hy] = from, [x, y, lane] = to;
   const y0 = hy + STREET, y1 = y + STREET;
   if (lane === undefined) return `M${hx} ${y0}H${x}`;
@@ -48,7 +48,8 @@ function seeded(seed) {
   return () => (x = (x * 16807) % 2147483647) / 2147483647;
 }
 
-function backdrop({ w, h, horizon, shore }) {
+// edge: how far to draw past the map. On a screen, far enough for any shape of window.
+export function backdrop({ w, h, horizon, shore }, edge = 1600) {
   const rng = seeded(42), far = 1600;
   const hills = Array.from({ length: 15 }, (_, i) => {
     const x = -far + i * ((w + 2 * far) / 14);
@@ -73,12 +74,13 @@ function backdrop({ w, h, horizon, shore }) {
   }).join('');
   const clouds = [[-40, 26, 1, 95], [260, 6, .75, 130], [640, 34, 1.15, 110], [-420, 12, .9, 120], [1050, 18, 1, 105]].map(([x, y, s, d]) =>
     `<g transform="translate(${x} ${y}) scale(${s})"><g class="cloud" style="animation-duration:${d}s"><path d="M0 20a12 12 0 0 1 4-23 17 17 0 0 1 32-4 14 14 0 0 1 24 8 10 10 0 0 1 2 19z" fill="var(--cloud)"/></g></g>`).join('');
+  const near = ([x]) => x > -edge && x < w + edge;
   return `<circle class="sun" cx="${w * 0.78}" cy="${horizon - 34}" r="25" fill="var(--sun)"/>${clouds}${hills}`
     + `<rect x="${-far}" y="${horizon + 14}" width="${w + 2 * far}" height="${shore - horizon}" fill="var(--ground)"/>`
     + `<ellipse cx="${w * 0.3}" cy="${h * 0.42}" rx="${w * 0.42}" ry="60" fill="var(--ground2)"/><ellipse cx="${w * 0.8}" cy="${h * 0.72}" rx="${w * 0.36}" ry="48" fill="var(--ground2)"/>`
     + `<rect x="${-far}" y="${shore - 5}" width="${w + 2 * far}" height="1200" fill="var(--sand)"/><rect x="${-far}" y="${shore + 3}" width="${w + 2 * far}" height="1200" fill="var(--water)"/>`
     + tufts + waves
-    + wild.map(([x, y, s, k]) => `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)})">${tree(+s.toFixed(2), k)}</g>`).join('');
+    + wild.filter(near).map(([x, y, s, k]) => `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)})">${tree(+s.toFixed(2), k)}</g>`).join('');
 }
 
 export class Scene {

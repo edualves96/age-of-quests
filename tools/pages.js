@@ -1,0 +1,255 @@
+// Writes every web page, the pictures and the sitemap from site/en.js, site/pt.js and tools/art.js.
+// Runs as part of: npm run release
+
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, posix } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { LINKS } from '../js/config.js';
+import { BANK } from '../js/questions/index.js';
+import { pictures } from './art.js';
+import en from '../site/en.js';
+import pt from '../site/pt.js';
+
+export const SITE = 'https://edualves96.github.io/age-of-quests/';
+export const SITES = [en, pt];
+const root = fileURLToPath(new URL('../', import.meta.url));
+
+const plain = html => html.replace(/<[^>]+>/g, '');
+const attr = text => plain(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+const sha = text => `'sha256-${createHash('sha256').update(text).digest('base64')}'`;
+const lines = (...parts) => parts.flat().filter(Boolean).join('\n');
+
+export const pathOf = (site, id) => site.path + site.pages[id].slug;
+// From one address of the site to another: to('pt/sobre-nos/', 'pt/') is '../'.
+const to = (from, target) => {
+  const way = posix.relative(`/${from}`, `/${target}`);
+  return way && !/(^|\/)$/.test(target) ? way : `${way || '.'}/`;
+};
+
+/* Scripts small enough to live in the page */
+
+// The plain address opens in the player's language. Links from the other pages of the site are always obeyed.
+// After a page reloads itself, as it does for a new release, it counts as its own referrer: that is not a link.
+const CHOOSE_LANGUAGE = `(function () {
+  var saved = '', page = location.origin + location.pathname, from = document.referrer.split(/[?#]/)[0];
+  try { saved = localStorage.getItem('age-of-quests-language') || ''; } catch (e) {}
+  if ((from === page || from.indexOf(page) !== 0) && /^pt/i.test(saved || navigator.language)) location.replace('pt/' + location.search + location.hash);
+})();`;
+
+// On a first visit just after an update, old and new files can arrive mixed. If the games cannot start,
+// get them all again until they match. After that, sw.js keeps a complete set on the device.
+const recovery = ([updating, failed]) => `(function () {
+  var tries = 0, waiting = false;
+  try { tries = +sessionStorage.getItem('age-of-quests-tries'); } catch (e) {}
+  function remember(n) { try { if (n) sessionStorage.setItem('age-of-quests-tries', n); else sessionStorage.removeItem('age-of-quests-tries'); } catch (e) {} }
+  addEventListener('error', function () {
+    if (window.started || waiting) return;
+    waiting = true;
+    setTimeout(function () {
+      if (window.started) return;
+      document.getElementById('trouble').textContent = tries < 12 ? ${JSON.stringify(updating)} : ${JSON.stringify(failed)};
+      if (tries >= 12) return remember(0);
+      remember(tries + 1);
+      var files = performance.getEntriesByType('resource').map(function (r) { return r.name; }).filter(function (url) { return url.indexOf(location.origin) === 0; });
+      setTimeout(function () {
+        Promise.allSettled(files.map(function (url) { return fetch(url, { cache: 'reload' }); })).then(function () { location.reload(); });
+      }, 4000);
+    }, 1000);
+  }, true);
+  addEventListener('load', function () { if (window.started) remember(0); });
+})();`;
+
+/* What Google and other sites read */
+
+function facts(site, id) {
+  const page = site.pages[id], home = SITE + site.path, url = SITE + pathOf(site, id);
+  const maker = { '@type': 'Organization', name: site.name, url: home, logo: `${SITE}icons/icon-512.png`, sameAs: [LINKS.code] };
+  const game = key => ({
+    '@type': ['VideoGame', 'WebApplication'], '@id': `${SITE}${pathOf(site, key)}#game`,
+    name: site.games[key].name, url: SITE + pathOf(site, key), description: site.pages[key].description, image: `${SITE}art/${key}.svg`,
+    inLanguage: site.html, applicationCategory: 'GameApplication', operatingSystem: 'Any', gamePlatform: 'Web browser', playMode: 'https://schema.org/SinglePlayer',
+    typicalAgeRange: '6-', isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' }, publisher: maker,
+  });
+  if (id === 'home') return [{ '@type': 'WebSite', name: site.name, url, description: page.description, inLanguage: site.html, publisher: maker }, game('town'), game('football')];
+  const trail = { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: site.name, item: home }, { '@type': 'ListItem', position: 2, name: page.label, item: url }] };
+  return [...(site.games[id] ? [game(id)] : [{ '@type': id === 'about' ? 'AboutPage' : 'WebPage', name: page.heading, url, description: page.description, inLanguage: site.html, publisher: maker }]), trail];
+}
+
+function head(site, id) {
+  const page = site.pages[id], path = pathOf(site, id), url = SITE + path, home = id === 'home';
+  const scripts = home ? [...(site.path ? [] : [CHOOSE_LANGUAGE]), recovery(site.trouble)] : [];
+  // Nothing on these pages may talk to another site: the browser itself keeps the promise made on the privacy page.
+  const policy = `default-src 'none'; script-src ${home ? `'self' ${scripts.map(sha).join(' ')}` : "'none'"}; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'`;
+  const other = [...SITES.map(s => [s.html, SITE + pathOf(s, id)]), ['pt', SITE + pathOf(pt, id)], ['x-default', SITE + pathOf(en, id)]];
+  return lines(
+    '<meta charset="utf-8">',
+    `<meta http-equiv="Content-Security-Policy" content="${policy}">`,
+    '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
+    `<title>${page.title}</title>`,
+    `<meta name="description" content="${attr(page.description)}">`,
+    scripts.map(s => `<script>${s}</script>`),
+    `<link rel="canonical" href="${url}">`,
+    other.map(([lang, href]) => `<link rel="alternate" hreflang="${lang}" href="${href}">`),
+    '<meta name="robots" content="max-image-preview:large">',
+    '<meta name="theme-color" content="#7cc4ea">',
+    `<meta name="apple-mobile-web-app-title" content="${site.name}">`,
+    `<meta property="og:type" content="website"><meta property="og:site_name" content="${site.name}">`,
+    `<meta property="og:title" content="${attr(page.title)}"><meta property="og:description" content="${attr(page.description)}">`,
+    `<meta property="og:url" content="${url}"><meta property="og:locale" content="${site.locale}">${SITES.filter(s => s !== site).map(s => `<meta property="og:locale:alternate" content="${s.locale}">`).join('')}`,
+    `<meta property="og:image" content="${SITE}art/share-${site.code}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${attr(site.pages.home.picture)}">`,
+    '<meta name="twitter:card" content="summary_large_image">',
+    `<link rel="manifest" href="${to(path, site.manifest)}">`,
+    `<link rel="icon" href="${to(path, 'icons/icon-192.png')}" type="image/png">`,
+    `<link rel="apple-touch-icon" href="${to(path, 'icons/apple-touch-icon.png')}">`,
+    `<link rel="stylesheet" href="${to(path, 'css/site.css')}">`,
+    // The look of the games is not needed to read the page. js/shell.js turns it on.
+    home && ['game', 'football'].map(f => `<link rel="stylesheet" href="${to(path, `css/${f}.css`)}" media="print" data-games>`),
+    home && `<script type="module" src="${to(path, 'js/main.js')}" fetchpriority="low"></script>`,
+    `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': facts(site, id) })}</script>`,
+  );
+}
+
+/* Pieces of page */
+
+const arrow = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M7 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function top(site, id, path) {
+  const other = SITES.find(s => s !== site);
+  return `<header class="topbar"><a class="brand" href="${to(path, site.path)}"${id === 'home' ? ' aria-current="page"' : ''}><img src="${to(path, 'icons/icon-192.png')}" alt="" width="40" height="40">${site.name}</a>
+  <a class="language" href="${to(path, pathOf(other, id))}" lang="${other.html}" hreflang="${other.html}">${other.label}</a></header>`;
+}
+
+function footer(site, id, path) {
+  const links = Object.keys(site.pages).map(key =>
+    `<li><a href="${to(path, pathOf(site, key))}"${key === id ? ' aria-current="page"' : ''} data-page="${key}">${key === 'home' ? site.home : site.pages[key].label}</a></li>`);
+  return `<footer class="sea"><nav aria-label="${site.footer.label}"><ul>${links.join('')}<li><a href="${LINKS.code}">${site.footer.code}</a></li></ul></nav>
+  <p>${site.footer.note}</p></footer>`;
+}
+
+// The name of the game is in every link for whoever hears the page instead of seeing it.
+const unseen = name => `<span class="unseen"> ${name}</span>`;
+
+const card = (site, id, path) => {
+  const game = site.games[id];
+  return `<article class="card" id="card-${id}"><div class="picture"><img src="${to(path, `art/${id}.svg`)}" alt="${attr(game.picture)}" width="860" height="480"${id === 'town' ? ' fetchpriority="high"' : ''}></div>
+      <div class="words"><h3>${game.name}</h3><p>${game.about}</p><p class="state">${game.facts}</p>
+      <div class="go"><a class="btn" href="#play-${id}"><span class="do">${site.games.play}</span>${unseen(game.name)}</a><a class="how" href="${to(path, pathOf(site, id))}">${site.games.how}${unseen(game.name)}</a></div></div></article>`;
+};
+
+function home(site, path) {
+  const page = site.pages.home, questions = (Math.floor(BANK.length / 100) * 100).toLocaleString(site.html);
+  return `<main id="content">
+  <div class="sky"><h1>${page.heading}</h1><p>${page.intro}</p>
+    <img class="land" src="${to(path, 'art/home.svg')}" alt="${attr(page.picture)}" width="1400" height="300" fetchpriority="high"></div>
+
+  <section class="meadow" id="games" aria-labelledby="games-title"><div class="wide">
+    <h2 id="games-title">${site.games.title}</h2>
+    <p id="trouble" role="status"></p><noscript><p class="notice">${site.noscript}</p></noscript>
+    <div class="cards">
+      ${card(site, 'town', path)}
+      ${card(site, 'football', path)}
+    </div>
+    <p class="secret"><span aria-hidden="true">?</span><b>${site.games.next.name}</b> ${site.games.next.about}</p>
+  </div></section>
+
+  <div class="beach"><div class="wide columns">
+    <section aria-labelledby="calm-title"><h2 id="calm-title">${site.calm.title}</h2>
+      <dl>${site.calm.facts(questions).map(([name, text]) => `<div><dt>${name}</dt><dd>${text}</dd></div>`).join('')}</dl>
+      <button class="btn" id="install" hidden>${site.calm.install}</button></section>
+    <section id="faq" aria-labelledby="faq-title"><h2 id="faq-title">${page.faq}</h2>
+      ${page.questions.map(([q, a]) => `<details><summary><h3>${q}</h3>${arrow}</summary><p>${a}</p></details>`).join('\n      ')}</section>
+  </div></div>
+</main>`;
+}
+
+function reading(site, id, path) {
+  const page = site.pages[id], game = site.games[id];
+  return `<main id="content">
+  <div class="sky short${game ? ` game ${id}` : ''}"><h1>${page.heading}</h1><p>${page.intro}</p>
+${game ? `
+    <a class="btn" href="${to(path, site.path)}#play-${id}">${site.games.play}</a>
+    <img src="${to(path, `art/${id}.svg`)}" alt="${attr(game.picture)}" width="860" height="480" fetchpriority="high">` : ''}</div>
+  <div class="beach"><div class="wide text">
+    ${page.sections.map(([name, text]) => `<section><h2>${name}</h2><p>${text}</p></section>`).join('\n    ')}
+  </div></div>
+</main>`;
+}
+
+function page(site, id) {
+  const path = pathOf(site, id);
+  return `<!DOCTYPE html>
+<!-- Written by "npm run release" from site/${site.code}.js. Do not edit by hand. -->
+<html lang="${site.html}">
+<head>
+${head(site, id)}
+</head>
+<body>
+<div id="site">
+<a class="skip" href="#content">${site.skip}</a>
+${top(site, id, path)}
+${id === 'home' ? home(site, path) : reading(site, id, path)}
+${footer(site, id, path)}
+</div>
+</body>
+</html>
+`;
+}
+
+// Any address that does not exist. It can be asked for from anywhere, so its links start at the top of the site.
+function missing() {
+  const base = new URL(SITE).pathname;
+  return `<!DOCTYPE html>
+<!-- Written by "npm run release" from tools/pages.js. Do not edit by hand. -->
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página não encontrada / Page not found</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="${base}icons/icon-192.png" type="image/png">
+<link rel="stylesheet" href="${base}css/site.css">
+</head>
+<body>
+<main class="sky short lost"><h1>Esta página não existe</h1><p><a href="${base}pt/">Ir para os jogos</a></p>
+<div lang="en"><h2>This page does not exist</h2><p><a href="${base}">Go to the games</a></p></div></main>
+</body>
+</html>
+`;
+}
+
+/* All of it */
+
+const IDS = Object.keys(en.pages);
+export const PAGES = SITES.flatMap(site => IDS.map(id => ({ site, id, path: pathOf(site, id), file: `${pathOf(site, id)}index.html` })));
+
+export function build() {
+  return { ...Object.fromEntries(PAGES.map(({ site, id, file }) => [file, page(site, id)])), '404.html': missing(), ...pictures() };
+}
+
+const read = file => existsSync(join(root, file)) ? readFileSync(join(root, file), 'utf8') : '';
+
+// A page keeps its date until its words change.
+export function sitemap(files, today = new Date().toISOString().slice(0, 10)) {
+  const dates = Object.fromEntries([...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)</g)].map(m => [m[1], m[2]]));
+  const words = html => plain(html.slice(html.indexOf('<body>'))).replace(/\s+/g, ' ');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${PAGES.map(({ id, path, file }) => `<url><loc>${SITE}${path}</loc><lastmod>${words(files[file]) === words(read(file)) && dates[SITE + path] || today}</lastmod>${
+    [...SITES.map(s => [s.html, s]), ['x-default', en]].map(([lang, s]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${SITE}${pathOf(s, id)}"/>`).join('')}</url>`).join('\n')}
+</urlset>
+`;
+}
+
+export function writePages() {
+  const files = build();
+  files['sitemap.xml'] = sitemap(files);
+  let changed = 0;
+  for (const [file, text] of Object.entries(files)) {
+    if (read(file) === text) continue;
+    mkdirSync(dirname(join(root, file)), { recursive: true });
+    writeFileSync(join(root, file), text);
+    changed++;
+  }
+  return changed;
+}

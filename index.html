@@ -1,70 +1,99 @@
 <!DOCTYPE html>
+<!-- Written by "npm run release" from site/en.js. Do not edit by hand. -->
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Game With Knowledge</title>
-  <meta name="description" content="Calm games where you get ahead by answering questions.">
-  <meta name="apple-mobile-web-app-title" content="Game With Knowledge">
-  <meta name="theme-color" content="#27364f">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/icon-192.png" type="image/png">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/game.css">
-  <link rel="stylesheet" href="css/football.css">
-  <script>
-    // On a first visit just after an update, old and new files can arrive mixed. If the game cannot start,
-    // get them all again until they match. After that, sw.js keeps a complete set on the device.
-    var tries = +sessionStorage.getItem('age-of-quests-tries'), waiting = false;
-    addEventListener('error', function () {
-      if (window.started || waiting) return;
-      waiting = true;
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-woNODL4Gkn0NtF4zPH7wYyDLkv7lw/Y4/72Wqi/pCiw=' 'sha256-tfK3VxfuED0HcLlU0qLUOuaUNo/e9aIg7vhu3FiP0+4='; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free Trivia Games With No Ads | Game With Knowledge</title>
+<meta name="description" content="Two calm trivia games for ages 6 and up. Build a town or make it in football by answering questions. Free, with no ads and no accounts, even offline.">
+<script>(function () {
+  var saved = '', page = location.origin + location.pathname, from = document.referrer.split(/[?#]/)[0];
+  try { saved = localStorage.getItem('age-of-quests-language') || ''; } catch (e) {}
+  if ((from === page || from.indexOf(page) !== 0) && /^pt/i.test(saved || navigator.language)) location.replace('pt/' + location.search + location.hash);
+})();</script>
+<script>(function () {
+  var tries = 0, waiting = false;
+  try { tries = +sessionStorage.getItem('age-of-quests-tries'); } catch (e) {}
+  function remember(n) { try { if (n) sessionStorage.setItem('age-of-quests-tries', n); else sessionStorage.removeItem('age-of-quests-tries'); } catch (e) {} }
+  addEventListener('error', function () {
+    if (window.started || waiting) return;
+    waiting = true;
+    setTimeout(function () {
+      if (window.started) return;
+      document.getElementById('trouble').textContent = tries < 12 ? "Updating the games…" : "Please try again in a few minutes.";
+      if (tries >= 12) return remember(0);
+      remember(tries + 1);
+      var files = performance.getEntriesByType('resource').map(function (r) { return r.name; }).filter(function (url) { return url.indexOf(location.origin) === 0; });
       setTimeout(function () {
-        if (window.started) return;
-        document.getElementById('goal').textContent = tries < 12 ? 'A atualizar o jogo… / Updating the game…' : 'Tenta de novo daqui a pouco. / Please try again in a few minutes.';
-        if (tries >= 12) return sessionStorage.removeItem('age-of-quests-tries');
-        sessionStorage.setItem('age-of-quests-tries', tries + 1);
-        var files = performance.getEntriesByType('resource').map(function (r) { return r.name; }).filter(function (url) { return url.indexOf(location.origin) === 0; });
-        setTimeout(function () {
-          Promise.allSettled(files.map(function (url) { return fetch(url, { cache: 'reload' }); })).then(function () { location.reload(); });
-        }, 4000);
-      }, 1000);
-    }, true);
-    addEventListener('load', function () { if (window.started) sessionStorage.removeItem('age-of-quests-tries'); });
-  </script>
-  <script type="module" src="js/main.js"></script>
+        Promise.allSettled(files.map(function (url) { return fetch(url, { cache: 'reload' }); })).then(function () { location.reload(); });
+      }, 4000);
+    }, 1000);
+  }, true);
+  addEventListener('load', function () { if (window.started) remember(0); });
+})();</script>
+<link rel="canonical" href="https://edualves96.github.io/age-of-quests/">
+<link rel="alternate" hreflang="en" href="https://edualves96.github.io/age-of-quests/">
+<link rel="alternate" hreflang="pt-PT" href="https://edualves96.github.io/age-of-quests/pt/">
+<link rel="alternate" hreflang="pt" href="https://edualves96.github.io/age-of-quests/pt/">
+<link rel="alternate" hreflang="x-default" href="https://edualves96.github.io/age-of-quests/">
+<meta name="robots" content="max-image-preview:large">
+<meta name="theme-color" content="#7cc4ea">
+<meta name="apple-mobile-web-app-title" content="Game With Knowledge">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Game With Knowledge">
+<meta property="og:title" content="Free Trivia Games With No Ads | Game With Knowledge"><meta property="og:description" content="Two calm trivia games for ages 6 and up. Build a town or make it in football by answering questions. Free, with no ads and no accounts, even offline.">
+<meta property="og:url" content="https://edualves96.github.io/age-of-quests/"><meta property="og:locale" content="en_GB"><meta property="og:locale:alternate" content="pt_PT">
+<meta property="og:image" content="https://edualves96.github.io/age-of-quests/art/share-en.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A town on a green hill, with peg-doll villagers playing football beside it.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/game.css" media="print" data-games>
+<link rel="stylesheet" href="css/football.css" media="print" data-games>
+<script type="module" src="js/main.js" fetchpriority="low"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Game With Knowledge","url":"https://edualves96.github.io/age-of-quests/","description":"Two calm trivia games for ages 6 and up. Build a town or make it in football by answering questions. Free, with no ads and no accounts, even offline.","inLanguage":"en","publisher":{"@type":"Organization","name":"Game With Knowledge","url":"https://edualves96.github.io/age-of-quests/","logo":"https://edualves96.github.io/age-of-quests/icons/icon-512.png","sameAs":["https://github.com/edualves96/age-of-quests"]}},{"@type":["VideoGame","WebApplication"],"@id":"https://edualves96.github.io/age-of-quests/city-building-game/#game","name":"Age of Quests","url":"https://edualves96.github.io/age-of-quests/city-building-game/","description":"A calm city-building game played with trivia. Every building starts with a question, from the Dark Age to the Imperial Age. Free, no ads, ages 6 and up.","image":"https://edualves96.github.io/age-of-quests/art/town.svg","inLanguage":"en","applicationCategory":"GameApplication","operatingSystem":"Any","gamePlatform":"Web browser","playMode":"https://schema.org/SinglePlayer","typicalAgeRange":"6-","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Game With Knowledge","url":"https://edualves96.github.io/age-of-quests/","logo":"https://edualves96.github.io/age-of-quests/icons/icon-512.png","sameAs":["https://github.com/edualves96/age-of-quests"]}},{"@type":["VideoGame","WebApplication"],"@id":"https://edualves96.github.io/age-of-quests/football-game/#game","name":"Tactical Knowledge","url":"https://edualves96.github.io/age-of-quests/football-game/","description":"Take a football player from a village team to the Planet Cup. Every pass, tackle and shot is a trivia question. Free, with no ads, for ages 6 and up.","image":"https://edualves96.github.io/age-of-quests/art/football.svg","inLanguage":"en","applicationCategory":"GameApplication","operatingSystem":"Any","gamePlatform":"Web browser","playMode":"https://schema.org/SinglePlayer","typicalAgeRange":"6-","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Game With Knowledge","url":"https://edualves96.github.io/age-of-quests/","logo":"https://edualves96.github.io/age-of-quests/icons/icon-512.png","sameAs":["https://github.com/edualves96/age-of-quests"]}}]}</script>
 </head>
-<body data-age="0">
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="i-grain" viewBox="0 0 20 20"><path d="M10 19V7" stroke="#a87a1c" stroke-width="2" stroke-linecap="round"/><g fill="#f0b429"><ellipse cx="10" cy="4" rx="2.4" ry="3.6"/><ellipse cx="6.2" cy="8" rx="2.1" ry="3.4" transform="rotate(-32 6.2 8)"/><ellipse cx="13.8" cy="8" rx="2.1" ry="3.4" transform="rotate(32 13.8 8)"/><ellipse cx="6.4" cy="13" rx="2.1" ry="3.4" transform="rotate(-32 6.4 13)"/><ellipse cx="13.6" cy="13" rx="2.1" ry="3.4" transform="rotate(32 13.6 13)"/></g></symbol>
-    <symbol id="i-timber" viewBox="0 0 20 20"><rect x="1" y="6" width="15" height="9" rx="4.5" fill="#9a6a3f"/><circle cx="14.5" cy="10.5" r="4.5" fill="#d9ad76"/><circle cx="14.5" cy="10.5" r="2" fill="none" stroke="#9a6a3f" stroke-width="1.2"/></symbol>
-    <symbol id="i-stone" viewBox="0 0 20 20"><rect x="6" y="3" width="9" height="7" rx="1.5" fill="#aab3bb"/><rect x="1.5" y="10.5" width="8" height="7" rx="1.5" fill="#7e8a95"/><rect x="10.5" y="10.5" width="8" height="7" rx="1.5" fill="#98a3ad"/></symbol>
-    <symbol id="i-soldier" viewBox="0 0 20 20"><path d="M3 2.5h14v7.5q0 5.5 -7 8.5q-7 -3 -7 -8.5z" fill="#2f7fc1"/><path d="M10 2.5h7v7.5q0 5.5 -7 8.5z" fill="#26689f"/><path d="M10 5v10M5.8 8.6h8.4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-star" viewBox="0 0 20 20"><path d="M10 1.6l2.5 5.400 5.900 .7-4.400 4 1.200 5.900-5.200-3-5.200 3 1.200-5.900-4.400-4 5.900-.7z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
-    <symbol id="i-coin" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.2" fill="#d99a1b"/><circle cx="10" cy="9.2" r="8" fill="#ffc531"/><rect x="7" y="6.2" width="6" height="6" rx="1" fill="#d99a1b"/></symbol>
-  </svg>
+<body>
+<div id="site">
+<a class="skip" href="#content">Skip to the content</a>
+<header class="topbar"><a class="brand" href="./" aria-current="page"><img src="icons/icon-192.png" alt="" width="40" height="40">Game With Knowledge</a>
+  <a class="language" href="pt/" lang="pt-PT" hreflang="pt-PT">Português</a></header>
+<main id="content">
+  <div class="sky"><h1>Trivia games where what you know takes you further</h1><p>Build a town or make it in football, one question at a time. Free, with no ads and no hurry, for ages 6 and up.</p>
+    <img class="land" src="art/home.svg" alt="A town on a green hill, with peg-doll villagers playing football beside it." width="1400" height="300" fetchpriority="high"></div>
 
-  <main id="game">
-    <header id="hud">
-      <div id="agebar">
-        <h1 id="age">Age of Quests</h1>
-        <button id="menu" class="square" aria-label="Menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
-      </div>
-      <ul id="stock" aria-label="Resources"></ul>
-    </header>
-    <svg id="town" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-label="Your town"></svg>
-    <button id="goal"></button>
-  </main>
+  <section class="meadow" id="games" aria-labelledby="games-title"><div class="wide">
+    <h2 id="games-title">Choose a game</h2>
+    <p id="trouble" role="status"></p><noscript><p class="notice">The games need JavaScript. Turn it on in your browser and open this page again.</p></noscript>
+    <div class="cards">
+      <article class="card" id="card-town"><div class="picture"><img src="art/town.svg" alt="A town at sunset, with a castle, a library, a windmill and a harbour." width="860" height="480" fetchpriority="high"></div>
+      <div class="words"><h3>Age of Quests</h3><p>Build a town from the Dark Age to the Imperial Age. Every building starts with a question.</p><p class="state">About 2 h 40 min, as slowly as you like.</p>
+      <div class="go"><a class="btn" href="#play-town"><span class="do">Play</span><span class="unseen"> Age of Quests</span></a><a class="how" href="city-building-game/">How to play<span class="unseen"> Age of Quests</span></a></div></div></article>
+      <article class="card" id="card-football"><div class="picture"><img src="art/football.svg" alt="A football pitch seen from above, where the players are bottle caps with faces." width="860" height="480"></div>
+      <div class="words"><h3>Tactical Knowledge</h3><p>Go from a village team to the great cup. Every pass, tackle and shot is a question.</p><p class="state">Matches of about 4 minutes.</p>
+      <div class="go"><a class="btn" href="#play-football"><span class="do">Play</span><span class="unseen"> Tactical Knowledge</span></a><a class="how" href="football-game/">How to play<span class="unseen"> Tactical Knowledge</span></a></div></div></article>
+    </div>
+    <p class="secret"><span aria-hidden="true">?</span><b>Next game</b> Still a secret.</p>
+  </div></section>
 
-  <main id="football">
-    <div id="fb-stage"></div>
-    <header id="fb-bar"></header>
-    <div id="fb-free"></div>
-    <section id="fb-panel"></section>
-  </main>
-
-  <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
-  <div id="toasts" role="status" aria-live="polite"></div>
-  <noscript>Game With Knowledge needs JavaScript to run.</noscript>
+  <div class="beach"><div class="wide columns">
+    <section aria-labelledby="calm-title"><h2 id="calm-title">Made to be calm</h2>
+      <dl><div><dt>Nothing to buy</dt><dd>There are no ads, no accounts and no way to pay to win.</dd></div><div><dt>Questions for your age</dt><dd>Choose 6 to 9, 10 to 13, 14 to 17 or 18 and up, and the questions change to match.</dd></div><div><dt>No hurry</dt><dd>No answer has a clock. Stop whenever you like and carry on another day.</dd></div><div><dt>More than 1,100 questions</dt><dd>Geography, history, science, art and music, sport, nature and numbers.</dd></div></dl>
+      <button class="btn" id="install" hidden>Install on this device</button></section>
+    <section id="faq" aria-labelledby="faq-title"><h2 id="faq-title">Frequently asked questions</h2>
+      <details><summary><h3>Is it really free?</h3><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M7 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p>Yes. There is nothing to buy and there are no ads.</p></details>
+      <details><summary><h3>Can I change how hard the questions are?</h3><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M7 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p>Yes, in the menu of each game, by choosing another age. That starts the game from the beginning.</p></details>
+      <details><summary><h3>Do the two games share questions?</h3><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M7 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p>They use the same ones, but each game first gives you those you have not seen in either of them.</p></details>
+      <details><summary><h3>Can I play on another device?</h3><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M7 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p>Your town, yes. In the menu of Age of Quests, “Get my code” turns it into a code. On the other device, choose “I have a code” and paste it. For now, your football career stays on the device where you started it.</p></details>
+      <details><summary><h3>Can my town or my career disappear?</h3><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M7 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p>Yes, if you clear your browser data or play in a private window, because they are only saved in this browser. Some browsers also clear sites you have not opened in a while. To keep your town safe, save a copy of its code.</p></details>
+      <details><summary><h3>Does it work without internet?</h3><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M7 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p>Yes, once you have opened it with a connection.</p></details>
+      <details><summary><h3>How do I install it?</h3><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M7 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p>In your browser menu, choose “Install” or “Add to Home screen”. On an iPhone or iPad, it is under the Share button.</p></details>
+      <details><summary><h3>I found a mistake in a question. What now?</h3><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M7 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p>Thank you for noticing! Tell us <a href="https://github.com/edualves96/age-of-quests/issues">on GitHub</a>. That page is public and needs an account, so if you are a child, ask an adult.</p></details></section>
+  </div></div>
+</main>
+<footer class="sea"><nav aria-label="More pages"><ul><li><a href="./" aria-current="page" data-page="home">Home</a></li><li><a href="city-building-game/" data-page="town">Age of Quests</a></li><li><a href="football-game/" data-page="football">Tactical Knowledge</a></li><li><a href="about/" data-page="about">About us</a></li><li><a href="privacy/" data-page="privacy">Privacy</a></li><li><a href="https://github.com/edualves96/age-of-quests">See the code</a></li></ul></nav>
+  <p>An independent project. It is not connected to the Age of Empires series or to Microsoft.</p></footer>
+</div>
 </body>
 </html>

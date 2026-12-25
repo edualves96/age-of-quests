@@ -24,25 +24,30 @@ Then open http://localhost:4310. Node is the only requirement; there is nothing 
 | Build time, bonuses, penalties, costs, output, Ages, level limits, soldiers, enemies and what they are worth | `js/config.js` |
 | Name of the installed app | `manifest.pt.webmanifest` and `manifest.webmanifest` (and `app` in `js/lang/`) |
 | Questions (`question \| right \| wrong \| wrong \| wrong`) | `js/questions/pt/` and `js/questions/en/`, `level1.js` (easiest) to `level4.js` (hardest) |
-| Every other word on screen, including the About us, FAQ, Privacy and Other games pages | `js/lang/pt.js` and `js/lang/en.js` |
+| Every word of the web pages: home, FAQ, how to play, About us, Privacy, and what Google shows | `site/pt.js` and `site/en.js`, then `npm run release` |
+| Every other word inside the games | `js/lang/pt.js` and `js/lang/en.js` |
 | Clubs, salaries, stars, length of a match, and the prices of the looks in Tactical Knowledge | `js/football/config.js` |
-| A new game on the Other games page | `pages.games` in both of those files |
+| How the web pages are put together, and a new game on the home page | `tools/pages.js`, with the look in `css/site.css` |
 | Generated number puzzles | `js/questions/numbers.js` |
-| Artwork | `js/art.js`, and `js/football/art.js` for the football game |
-| Colours of each Age | top of `css/game.css` |
+| Artwork | `js/art.js`, and `js/football/art.js` for the football game. `tools/art.js` turns it into the pictures of the web pages |
+| Colours of each Age | top of `css/game.css`. Text and button colours: top of `css/site.css` |
 | Rules | `js/engine.js` and `js/football/engine.js` |
-| Screens | `js/main.js` (home and Age of Quests) and `js/football/game.js`, with the moving pitch in `js/football/pitch.js` |
+| Screens | `js/main.js` (Age of Quests, and what the home page remembers about you) and `js/football/game.js`, with the moving pitch in `js/football/pitch.js` |
+
+The web pages (every `index.html`, `404.html`, `sitemap.xml` and the pictures in `art/`) are written by `npm run release`, so change the files above and not the pages themselves. The two `art/share-*.png`, shown when someone shares a link, are plain images.
 
 Line N of a Portuguese question file and line N of the English one are the same question, so change both together. Add new questions at the end of a subject: town codes remember the questions a player has seen by their place in the list.
 
 While you work, open the game at http://localhost:4310: every reload shows your changes. At http://127.0.0.1:4310 it behaves like the live game: it works offline, and changes only show up after `npm run release`.
 
-Run `npm test` after a change. It checks the rules, the questions, the offline file list, and that a player who is right only 30% of the time can still finish.
+Run `npm test` after a change. It checks the rules, the questions, the web pages and their links, the offline file list, and that a player who is right only 30% of the time can still finish.
 
 ## Online
 
+Each language has its own address: `/` is English and `/pt/` is Portuguese. `/` sends a player whose browser, or last game, was in Portuguese to `/pt/`.
+
 GitHub Pages serves the `main` branch as it is, so every push updates the live game within a few minutes.
 
-**Before every push, run `npm run release`.** It writes a fingerprint of each game file into `sw.js`. A player's device downloads the new release in the background and switches to it on the home screen, only once every file is there and matches. Without that step players simply stay on the previous release (`npm test` warns about it).
+**Before every push, run `npm run release`.** It writes the web pages, and a fingerprint of each file into `sw.js`. A player's device downloads the new release in the background and switches to it on the home page, only once every file is there and matches. Without that step players simply stay on the previous release (`npm test` warns about it).
 
-Progress is saved in each player's browser, tied to the web address. Each game has its own save, and each one avoids questions already seen in the other. The menu of Age of Quests can turn a town into a code to paste on another device (`js/backup.js`); nothing is sent anywhere. If that ever changes, update the privacy page too. It can be linked to directly: https://edualves96.github.io/age-of-quests/#privacy. Moving the game to another address starts everyone from zero.
+Progress is saved in each player's browser, tied to the web address. Each game has its own save, and each one avoids questions already seen in the other. The menu of Age of Quests can turn a town into a code to paste on another device (`js/backup.js`); nothing is sent anywhere. The pages even forbid the browser to contact other sites (`Content-Security-Policy` in `tools/pages.js`). If that ever changes, update the privacy page too: https://edualves96.github.io/age-of-quests/privacy/. Moving the game to another address starts everyone from zero.

@@ -3,14 +3,27 @@
 // While you work on the game at http://localhost, this steps aside, so every reload shows your changes.
 
 /* Written by "npm run release". Do not edit by hand. */
-const RELEASE = 'e2cc653d8b4db9f9';
+const RELEASE = 'e1b135caafc421a9';
 const FILES = {
-  './': '7ab936e3b83092ac',
-  'index.html': '7ab936e3b83092ac',
+  './': 'c918c791b88621fd',
+  'city-building-game/': 'fe146253792ea59d',
+  'football-game/': '8e56636a9cce513f',
+  'about/': 'd1fc2b941c22fed8',
+  'privacy/': '1fcca5a739afc235',
+  'pt/': 'c17a4834b5dcc1a5',
+  'pt/jogo-de-construir-cidades/': '968e5d789d17a0c2',
+  'pt/jogo-de-futebol/': '3d8aa71e3f7d5bd4',
+  'pt/sobre-nos/': '8e0ad1d830f48f67',
+  'pt/privacidade/': '789fd1aa4d822611',
   'manifest.webmanifest': '3185c488f2cfc238',
   'manifest.pt.webmanifest': 'd662b690a25af19e',
-  'css/football.css': 'c4935946436ca0d1',
-  'css/game.css': 'cfbaea10bdc77999',
+  'art/football.svg': 'af626f11f06f241b',
+  'art/home.svg': 'fd35713754876597',
+  'art/town.svg': '30b33f39996785e8',
+  'art/waves.svg': 'e3e9858f58f85420',
+  'css/football.css': 'bd094505d32df217',
+  'css/game.css': '34af6953e3fce125',
+  'css/site.css': 'be566ab1d502c5eb',
   'icons/apple-touch-icon.png': '24a23d90581cbe0c',
   'icons/football.svg': '2fd85d13cbc11683',
   'icons/icon-192.png': '55e17dd01157a2ba',
@@ -18,17 +31,17 @@ const FILES = {
   'icons/maskable-512.png': 'f4caf96b481420a3',
   'js/art.js': 'd98089b38d69dd8a',
   'js/backup.js': '18579b1b2a5cf376',
-  'js/config.js': '8f54b052e35d4dd8',
+  'js/config.js': '69d151046d6f8ee7',
   'js/engine.js': '7066069b2a841c7e',
   'js/football/art.js': '8441b5145b4a4152',
   'js/football/config.js': '3245331714796f6f',
   'js/football/engine.js': 'c3bb3212c6759a17',
-  'js/football/game.js': 'e88bf5caa1aef52a',
+  'js/football/game.js': '64e0526c8c4892f7',
   'js/football/pitch.js': '6fe220b32cc31cf7',
-  'js/i18n.js': '5dea85bf63f42b3c',
-  'js/lang/en.js': '5e91fee39f10e9cf',
-  'js/lang/pt.js': '8d107825569635d9',
-  'js/main.js': '9428c5f27016f3b3',
+  'js/i18n.js': '511fc8b29957b8d5',
+  'js/lang/en.js': '3c4c961824eae229',
+  'js/lang/pt.js': '439b4541d71774b4',
+  'js/main.js': '89009c243d02f600',
   'js/questions/en/level1.js': '7d04c30b4e818f38',
   'js/questions/en/level2.js': '489b7407d1bf935f',
   'js/questions/en/level3.js': 'a625037071b39e0d',
@@ -39,7 +52,8 @@ const FILES = {
   'js/questions/pt/level2.js': '95ae3cb167548ce2',
   'js/questions/pt/level3.js': '85cb8b831d9ab187',
   'js/questions/pt/level4.js': '418419bf43091674',
-  'js/scene.js': '373a264a292189df',
+  'js/scene.js': '8facae01b0127a55',
+  'js/shell.js': '22f93cefd0d8659f',
   'js/ui.js': '2ce90bad337589a9',
 };
 /* End of the written part. */
@@ -87,6 +101,6 @@ self.addEventListener('fetch', e => {
     const cache = await caches.open(CACHE);
     const saved = await cache.match(request, { ignoreSearch: true });
     if (saved) return saved;
-    try { return await fetch(request); } catch { return (request.mode === 'navigate' && await cache.match('./')) || Response.error(); }
+    try { return await fetch(request); } catch { return (request.mode === 'navigate' && await cache.match(request.url.includes('/pt/') ? 'pt/' : './')) || Response.error(); }
   })());
 });
