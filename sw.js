@@ -3,7 +3,7 @@
 // While you work on the game at http://localhost, this steps aside, so every reload shows your changes.
 
 /* Written by "npm run release". Do not edit by hand. */
-const RELEASE = '4701d9e64b70b92a';
+const RELEASE = 'e2cc653d8b4db9f9';
 const FILES = {
   './': '7ab936e3b83092ac',
   'index.html': '7ab936e3b83092ac',
@@ -28,7 +28,7 @@ const FILES = {
   'js/i18n.js': '5dea85bf63f42b3c',
   'js/lang/en.js': '5e91fee39f10e9cf',
   'js/lang/pt.js': '8d107825569635d9',
-  'js/main.js': '6b4c2494c0420a41',
+  'js/main.js': '9428c5f27016f3b3',
   'js/questions/en/level1.js': '7d04c30b4e818f38',
   'js/questions/en/level2.js': '489b7407d1bf935f',
   'js/questions/en/level3.js': 'a625037071b39e0d',

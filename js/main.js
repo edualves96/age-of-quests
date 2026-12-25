@@ -272,6 +272,7 @@ function drawPanel() {
 
 function askFor(action) {
   announce(E.settle(state, Date.now()));
+  if (view.mode === 'complete') return; // the city was completed just now
   const question = E.ask(state, view.id, action, Math.random, football.seen());
   if (question) {
     view = { id: view.id, mode: 'question', action, question };
