@@ -44,7 +44,7 @@ test('the moved town keeps working just like the one left behind', () => {
 });
 
 test('codes are short and use only safe characters', () => {
-  for (const s of towns) assert.match(codeFromTown(s), /^[0-9A-HJKMNP-TV-Z-]{40,300}$/);
+  for (const s of towns) assert.match(codeFromTown(s), /^[0-9A-HJKMNP-TV-Z-]{40,400}$/);
 });
 
 test('spaces, line breaks, small letters and lookalike letters are forgiven', () => {
@@ -75,4 +75,12 @@ test('a code saved in December 2026 still opens', () => {
   assert.deepEqual(town.b.farm, { lvl: 0, work: { kind: 'build', endsAt: 1_798_024_600_000 } });
   assert.equal(town.right, 1);
   assert.deepEqual(town.b.barracks, { lvl: 0, work: null }, 'the barracks came later');
+});
+
+test('a code made before more questions were added still knows which ones were seen', () => {
+  const town = townFromCode('EZ502-JD2MA-WS200-00000-8BR00-00009-80000-009G0-00000-02JJJ-JG080-0SMA0-00000-003R0-00RMB-G010Y-P0000-011G0-00044-N6N40-00000-00000-00000-00000-00000-00000-00000-00000-00000-00000-00000-202G0-00008-00040-800A8-80000-042WR-0CG2B-NHBVP-B9M38-9J1S1-2GJ00-00000-00000-00000-00000-822');
+  assert.deepEqual([town.band, town.age, town.right, town.soldiers], ['b3', 1, 60, 5]);
+  assert.equal(town.seen.length, 65);
+  for (const id of ['qihqbk', '1w2nhhj', '1hs0alg', 'f4ys3t']) assert.ok(town.seen.includes(id), id);
+  assert.ok(!town.seen.includes(undefined));
 });

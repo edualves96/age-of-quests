@@ -27,7 +27,7 @@ export const linesOf = (code, level, cat) => FILES[code][level - 1][cat].trim().
 export const BANK = [1, 2, 3, 4].flatMap(level => CATEGORIES.filter(c => c !== 'num').flatMap(cat => {
   const text = Object.fromEntries(Object.keys(FILES).map(code => [code, linesOf(code, level, cat)]));
   return text.en.map(({ q }, i) => ({
-    id: hash(q), cat, level,
+    id: hash(q), cat, level, line: i,
     text: Object.fromEntries(Object.keys(FILES).map(code => [code, text[code][i]])),
   }));
 }));
@@ -50,36 +50,47 @@ function pickLevel(levels, rng) {
 
 // Picks a question this player has not seen, avoiding the same subject twice in a row.
 // Only the question's id is kept, never its text, so it can be shown in any language.
-export function drawQuestion(state, rng = Math.random) {
+// met: ids of questions already seen in another game, used only when there is nothing newer.
+// not: a subject to leave out.
+export function pickQuestion(state, rng = Math.random, { met = [], not = null } = {}) {
   const { levels } = BANDS.find(b => b.id === state.band);
-  const cats = CATEGORIES.filter(c => c !== state.lastCat);
+  const cats = CATEGORIES.filter(c => c !== state.lastCat && c !== not);
   const cat = cats[Math.floor(rng() * cats.length)];
   const level = pickLevel(levels, rng);
 
   if (cat === 'num') {
-    state.lastCat = 'num';
     const made = makeNumberQuestion(level, rng);
     const opts = shuffle(made.opts, rng);
     return { ...made, opts, right: opts.indexOf(made.opts[0]) };
   }
 
-  const seen = new Set(state.seen);
-  const inBand = BANK.filter(q => levels[q.level]);
+  const seen = new Set(state.seen), elsewhere = new Set(met);
+  const inBand = BANK.filter(q => levels[q.level] && q.cat !== not);
   const fresh = inBand.filter(q => !seen.has(q.id));
-  let pool = [
-    fresh.filter(q => q.cat === cat && q.level === level),
-    fresh.filter(q => q.cat === cat),
-    fresh,
-  ].find(p => p.length);
+  let pool = [fresh.filter(q => !elsewhere.has(q.id)), fresh].flatMap(list => [
+    list.filter(q => q.cat === cat && q.level === level),
+    list.filter(q => q.cat === cat),
+    list,
+  ]).find(p => p.length);
   if (!pool) {
     state.seen = [];
     pool = inBand.filter(q => q.cat === cat);
   }
   const chosen = pool[Math.floor(rng() * pool.length)];
-  state.seen.push(chosen.id);
-  state.lastCat = chosen.cat;
   const order = shuffle([0, 1, 2, 3], rng);
   return { cat: chosen.cat, id: chosen.id, order, right: order.indexOf(0) };
+}
+
+// From here on the player has seen it.
+export function markSeen(state, question) {
+  if (question.id) state.seen.push(question.id);
+  state.lastCat = question.cat;
+}
+
+export function drawQuestion(state, rng, options) {
+  const question = pickQuestion(state, rng, options);
+  markSeen(state, question);
+  return question;
 }
 
 // The words for a question in one language (a file from js/lang).

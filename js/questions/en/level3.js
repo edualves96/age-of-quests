@@ -24,6 +24,18 @@ What is a group of islands called?|An archipelago|A peninsula|An isthmus|A delta
 The Prime Meridian is named after which part of London?|Greenwich|Westminster|Camden|Chelsea
 What is the capital of Kenya?|Nairobi|Mombasa|Kampala|Dodoma
 Which African country has the largest population?|Nigeria|Ethiopia|Egypt|South Africa
+What is the capital of South Korea?|Seoul|Busan|Tokyo|Pyongyang
+What is the capital of Vietnam?|Hanoi|Ho Chi Minh City|Bangkok|Phnom Penh
+What is the capital of Poland?|Warsaw|Kraków|Prague|Budapest
+Which river forms much of the border between the United States and Mexico?|Rio Grande|Colorado|Mississippi|Missouri
+Which canal links the Mediterranean to the Red Sea?|Suez Canal|Panama Canal|Corinth Canal|Kiel Canal
+Which country overtook China in 2023 as the most populous in the world?|India|United States|Indonesia|Nigeria
+Which is the largest lake in Africa?|Lake Victoria|Lake Tanganyika|Lake Malawi|Lake Chad
+In which mountain range is Mont Blanc?|The Alps|The Pyrenees|The Carpathians|The Apennines
+Which sea do Finland, Estonia and Sweden share?|The Baltic Sea|The North Sea|The Black Sea|The Caspian Sea
+Which is the largest US state by area?|Alaska|Texas|California|Montana
+Which country does the island of Bali belong to?|Indonesia|Thailand|Philippines|Malaysia
+Which is the highest waterfall in the world?|Angel Falls|Niagara Falls|Victoria Falls|Iguazu Falls
 `,
   hist: `
 In which year did the French Revolution begin?|1789|1776|1815|1848
@@ -48,6 +60,18 @@ Who was US president for most of the American Civil War?|Abraham Lincoln|Ulysses
 Which city led the war against Athens in the Peloponnesian War?|Sparta|Troy|Rome|Carthage
 In which region did the D-Day landings of June 1944 take place?|Normandy|Sicily|Brittany|Flanders
 What were peasants tied to a lord's land called?|Serfs|Knights|Squires|Heralds
+Which country paid for the Marshall Plan after the Second World War?|United States|United Kingdom|Soviet Union|France
+In which year did people first walk on the Moon?|1969|1959|1972|1965
+Who first sailed around the Cape of Good Hope, in 1488?|Bartolomeu Dias|Vasco da Gama|Pedro Álvares Cabral|Ferdinand Magellan
+Which Portuguese navigator reached Brazil in 1500?|Pedro Álvares Cabral|Bartolomeu Dias|Diogo Cão|Gil Eanes
+In which city was Archduke Franz Ferdinand assassinated?|Sarajevo|Vienna|Belgrade|Budapest
+Which country did Francisco Franco rule until 1975?|Spain|Portugal|Italy|Argentina
+Which organisation was founded in 1945 to help keep world peace?|United Nations|League of Nations|European Union|Red Cross
+Who crowned himself Emperor of the French in 1804?|Napoleon Bonaparte|Louis XVI|Charlemagne|Robespierre
+What was South Africa's system of racial separation called?|Apartheid|Feudalism|Glasnost|Perestroika
+Which people developed cuneiform writing?|The Sumerians|The Vikings|The Incas|The Celts
+Which ship carried the Pilgrims to America in 1620?|Mayflower|Santa María|Victory|Beagle
+Angola and Mozambique became independent from which country in 1975?|Portugal|France|Belgium|United Kingdom
 `,
   sci: `
 Which element has the symbol Au?|Gold|Silver|Aluminium|Argon
@@ -72,6 +96,18 @@ What is the study of heredity called?|Genetics|Geology|Ecology|Optics
 Which pigment makes leaves green?|Chlorophyll|Carotene|Melanin|Haemoglobin
 Who worked out the basic laws of inheritance using pea plants?|Gregor Mendel|Charles Darwin|Robert Hooke|Carl Linnaeus
 What is it called when a solid turns straight into a gas?|Sublimation|Condensation|Melting|Crystallisation
+What is the chemical symbol for iron?|Fe|Ir|In|Au
+What is the chemical symbol for sodium?|Na|So|S|Sn
+What is the unit of frequency?|Hertz|Watt|Joule|Pascal
+How many chromosomes does a human body cell usually have?|46|23|48|64
+On which planet is the Great Red Spot?|Jupiter|Mars|Saturn|Neptune
+Which of Newton's laws says that every action has an equal and opposite reaction?|The third|The first|The second|The fifth
+Which part of the eye controls how much light gets in?|The iris|The retina|The optic nerve|The eyelash
+Ozone is a form of which element?|Oxygen|Nitrogen|Carbon|Helium
+Which blood vessels carry blood away from the heart?|Arteries|Veins|Nerves|Tendons
+About how fast does sound travel through air?|340 metres per second|34 metres per second|3,400 metres per second|300,000 metres per second
+What is absolute zero in degrees Celsius, to the nearest degree?|−273|−100|−459|−373
+Who came up with the equation E = mc²?|Albert Einstein|Isaac Newton|Niels Bohr|Galileo Galilei
 `,
   art: `
 Who painted the ceiling of the Sistine Chapel?|Michelangelo|Raphael|Botticelli|Caravaggio
@@ -96,6 +132,18 @@ Who wrote Nineteen Eighty-Four?|George Orwell|Aldous Huxley|Ray Bradbury|H. G. W
 Who wrote Don Quixote?|Miguel de Cervantes|Lope de Vega|Gabriel García Márquez|Federico García Lorca
 What is painting onto wet plaster called?|Fresco|Collage|Etching|Mosaic
 In music, how should you play "allegro"?|Fast and lively|Very slowly|Getting quieter|In total silence
+Which Shakespeare play is about a prince of Denmark?|Hamlet|Macbeth|Othello|King Lear
+Who wrote The Metamorphosis?|Franz Kafka|Thomas Mann|Albert Camus|Hermann Hesse
+Which Dalí painting shows melting clocks?|The Persistence of Memory|The Scream|Guernica|The Night Watch
+Who composed the opera Carmen?|Georges Bizet|Giuseppe Verdi|Giacomo Puccini|Gioachino Rossini
+Who composed the opera La Traviata?|Giuseppe Verdi|Georges Bizet|Richard Wagner|Mozart
+Who wrote Pride and Prejudice?|Jane Austen|Emily Brontë|Virginia Woolf|Agatha Christie
+Who wrote Les Misérables?|Victor Hugo|Émile Zola|Alexandre Dumas|Voltaire
+Which Portuguese poet also wrote as Alberto Caeiro and Ricardo Reis?|Fernando Pessoa|Luís de Camões|José Saramago|Eça de Queirós
+In which city is the Prado Museum?|Madrid|Barcelona|Seville|Lisbon
+Which painter made about 250 paintings of water lilies?|Claude Monet|Edgar Degas|Paul Cézanne|Henri Matisse
+Which Dutch painter is known for grids of red, blue and yellow?|Piet Mondrian|Vincent van Gogh|Johannes Vermeer|M. C. Escher
+Who directed Modern Times and starred in it as the Tramp?|Charlie Chaplin|Buster Keaton|Orson Welles|Walt Disney
 `,
   sport: `
 How many players does a rugby union team have on the pitch?|15|13|11|12
@@ -120,6 +168,18 @@ The America's Cup is a prize in which sport?|Sailing|Golf|Polo|Rowing
 How many players, including the goalkeeper, does a handball team have on court?|7|6|5|9
 Which country won the 2010 men's football World Cup?|Spain|Netherlands|Germany|Brazil
 The Monaco Grand Prix is a race in which motorsport?|Formula One|NASCAR|Motocross|Rallying
+How many players does a water polo team have in the water?|7|5|9|11
+Which country hosted the 2014 men's football World Cup?|Brazil|South Africa|Russia|Germany
+How many minutes of extra time are played in a football cup match?|30|15|20|45
+Which of these colours is not in the Olympic rings?|Orange|Blue|Yellow|Green
+In which country was padel invented?|Mexico|Spain|Argentina|Portugal
+Which three sports make up a triathlon?|Swimming, cycling and running|Rowing, cycling and running|Swimming, skiing and shooting|Running, jumping and throwing
+Which Grand Slam tennis tournament is played on grass?|Wimbledon|French Open|US Open|Australian Open
+Who won eight gold medals in swimming at the 2008 Olympics?|Michael Phelps|Ian Thorpe|Mark Spitz|Ryan Lochte
+What does the chequered flag mean in motor racing?|The race is over|Danger ahead|Rain is coming|A car must stop
+How many points is a touchdown worth in American football?|6|3|5|10
+Which gymnast won four gold medals at the 2016 Olympics?|Simone Biles|Nadia Comăneci|Olga Korbut|Larisa Latynina
+How high is the crossbar of a football goal?|2.44 metres|1.95 metres|2.10 metres|3.05 metres
 `,
   nature: `
 What is the study of insects called?|Entomology|Etymology|Ornithology|Geology
@@ -144,5 +204,17 @@ Which is the largest fish in the sea?|Whale shark|Basking shark|Great white shar
 What builds a coral reef?|Tiny animals called polyps|Seaweed|Volcanic ash|Schools of fish
 What colour is an octopus's blood?|Blue|Red|Green|Yellow
 About how far can an owl turn its head?|270 degrees|90 degrees|180 degrees|360 degrees
+Which is the largest species of penguin?|Emperor penguin|King penguin|Gentoo penguin|Rockhopper penguin
+What kind of animal is a salamander?|An amphibian|A reptile|A fish|A mammal
+What do we call mammals that usually carry their young in a pouch?|Marsupials|Rodents|Primates|Cetaceans
+What is the change from caterpillar to butterfly called?|Metamorphosis|Photosynthesis|Migration|Germination
+What is a rhino's horn made of?|Keratin|Ivory|Bone|Chalk
+The bark of which tree led to aspirin?|Willow|Oak|Birch|Olive
+Which organ helps many fish to stay at a certain depth?|The swim bladder|The liver|The gills|The heart
+Through which tiny openings do leaves take in gases?|Stomata|Petals|Roots|Thorns
+Which land habitat is home to the most species?|Tropical rainforest|Tundra|Desert|Pine forest
+How many eyes do most spiders have?|Eight|Six|Two|Four
+What do we call living things that break down dead plants and animals?|Decomposers|Producers|Predators|Pollinators
+Which continent has no native snakes or lizards?|Antarctica|Europe|Australia|South America
 `,
 };

@@ -5,14 +5,16 @@ import { Scene, time } from './scene.js';
 import { LANGUAGES, T, setLanguage } from './i18n.js';
 import { exists, wording } from './questions/index.js';
 import { codeFromTown, townFromCode } from './backup.js';
+import { createFootball } from './football/game.js';
+import { $, answerList, closeButton, esc, icon, num } from './ui.js';
 
 const SAVE = 'age-of-quests';
-const $ = selector => document.querySelector(selector);
 const sheet = $('#sheet');
-const scene = new Scene($('#town'), id => playing && openBuilding(id));
+const scene = new Scene($('#town'), id => game === 'town' && openBuilding(id));
+const football = createFootball({ met: () => state?.seen ?? [], openMenu: () => showFootballMenu() });
 
-let state = null;
-let playing = false;      // false on the home screen and everything opened from it
+let state = null;         // the town
+let game = null;          // the one being played, 'town' or 'football'. null on the home screen and everything opened from it
 let view = null;          // what the panel shows: { id, mode, action, question, choice, result }
 let installPrompt = null;
 let earned = {};          // produced since the last "+n" floated up, per building
@@ -33,10 +35,7 @@ function save() {
 
 /* Words */
 
-const esc = text => String(text).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
-const num = n => Math.floor(n + 1e-9).toLocaleString(T.locale);
 const short = n => n < 10_000 ? num(n) : n < 1e6 ? `${(Math.floor(n / 100) / 10).toLocaleString(T.locale)}k` : `${(Math.floor(n / 1e5) / 10).toLocaleString(T.locale)}M`;
-const icon = res => `<svg aria-hidden="true"><use href="#i-${res}"/></svg>`;
 const span = ms => {
   const s = Math.round(Math.abs(ms) / 1000), m = Math.floor(s / 60), rest = s % 60;
   return [m && `${m} min`, rest && `${rest} s`].filter(Boolean).join(' ') || '0 s';
@@ -125,8 +124,6 @@ function announce(finished) {
 }
 
 /* The panel */
-
-const closeButton = () => `<button class="square" data-do="close" aria-label="${T.close}"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button>`;
 
 function show(html) {
   sheet.innerHTML = `<div class="body">${html}</div>`;
@@ -259,20 +256,14 @@ function followUp({ id, action, result }) {
 
 function questionPanel() {
   const { id, question, choice, result } = view;
-  const { q, opts } = wording(question, T);
   const fight = view.action.startsWith('raid') && T.soldiers.round(result?.round ?? (state.raid?.round ?? 0) + 1, RULES.raidRounds);
-  const answers = opts.map((opt, i) => {
-    const mark = !result || result.stale ? '' : i === result.correct ? 'good' : i === choice ? 'bad' : '';
-    const note = { good: `<em>${T.correct}</em>`, bad: `<em>${T.yourAnswer}</em>` }[mark] || '';
-    return `<button class="answer ${mark}" data-choice="${i}" ${result ? 'disabled' : ''}><span>${esc(opt)}</span>${note}</button>`;
-  }).join('');
   let foot = `<p class="stakes">${stakes(id, view.action)}</p>`;
   if (result) {
     const [tone, text] = verdict(view), next = followUp(view);
     foot = `<p class="verdict ${tone}" role="status">${text}</p><div class="row"><button class="btn quiet" data-do="close">${T.back}</button>${next ? `<button class="btn" data-ask="${next[0]}">${next[1]}</button>` : ''}</div>`;
   }
   return `<div class="top plain"><span class="subject" data-cat="${question.cat}">${T.categories[question.cat]} <span class="soft">${fight || T.name(id)}</span></span>${closeButton()}</div>
-    <h2 id="sheet-title">${esc(q)}</h2><div class="answers">${answers}</div>${foot}`;
+    <h2 id="sheet-title">${esc(wording(question, T).q)}</h2>${answerList(question, choice, result)}${foot}`;
 }
 
 function drawPanel() {
@@ -281,7 +272,7 @@ function drawPanel() {
 
 function askFor(action) {
   announce(E.settle(state, Date.now()));
-  const question = E.ask(state, view.id, action);
+  const question = E.ask(state, view.id, action, Math.random, football.seen());
   if (question) {
     view = { id: view.id, mode: 'question', action, question };
     save();
@@ -312,9 +303,12 @@ function changeLanguage(code) {
   if (code === T.code) return;
   setLanguage(code);
   drawWords();
-  if (playing) { drawAll(); showMenu(); } else showHome();
+  if (game === 'town') { drawAll(); showMenu(); } else if (game === 'football') { football.redraw(); showFootballMenu(); } else showHome();
   sheet.querySelector(`[data-lang="${code}"]`).focus({ focusVisible: false });
 }
+
+const gameCard = (picture, name, about, action, started) => `<section class="game"><img src="${picture}" alt="" width="64" height="64"><div><h3>${name}</h3><p>${about}</p></div>
+  <button class="btn" data-do="${action}" aria-label="${started ? T.home.resume : T.home.play}: ${name}">${started ? T.home.resume : T.home.play}</button></section>`;
 
 // Your town waits behind the home screen. Without one, a finished city shows where you are heading.
 function showHome() {
@@ -322,14 +316,16 @@ function showHome() {
   const town = state ? structuredClone(state) : E.newGame('b1', Date.now());
   if (state) E.settle(town, Date.now()); // on a copy: what finished is announced when you go back in
   else { town.age = 3; town.soldiers = 6; for (const id of E.IDS) town.b[id].lvl = 10; }
-  playing = false;
+  game = null;
+  football.leave();
+  delete document.body.dataset.game;
   document.body.classList.add('starting');
   drawTown(town);
   view = { mode: 'home' };
   show(`<h2 class="title" id="sheet-title" tabindex="-1" autofocus>${T.app}</h2>
     <p>${T.home.intro}</p>
-    <section class="game"><img src="icons/icon-192.png" alt="" width="64" height="64"><div><h3>Age of Quests</h3><p>${state ? T.home.town(town.age) : T.intro}</p></div></section>
-    <button class="btn" data-do="${state ? 'play' : 'title'}">${state ? T.home.resume : T.home.play}</button>
+    ${gameCard('icons/icon-192.png', 'Age of Quests', state ? T.home.town(town.age) : T.intro, state ? 'play' : 'title', state)}
+    ${gameCard('icons/football.svg', T.football.title, football.career ? T.football.waiting(football.clubName()) : T.football.intro, football.career ? 'football' : 'football-start', football.career)}
     <div class="choices">${Object.entries(T.pages).map(([id, page]) => `<button class="btn quiet" data-page="${id}">${page.label}</button>`).join('')}</div>
     <div class="group"><div class="choices small">${languageButtons()}</div></div>`);
   sheet.querySelector(from ? `[data-page="${from}"]` : 'h2').focus({ focusVisible: false });
@@ -340,7 +336,7 @@ function showPage(id) {
   view = { mode: 'page', page: id };
   const { title, parts = [], games = [] } = T.pages[id];
   show(`<div class="top plain"><h2 id="sheet-title" tabindex="-1">${title}</h2>${closeButton()}</div>
-    ${parts.map(([heading, text]) => id === 'faq'
+    ${parts.map(([heading, text]) => !text ? `<h3>${heading}</h3>` : id === 'faq'
       ? `<details><summary>${heading}</summary><p>${text}</p></details>`
       : `<section>${heading ? `<h3>${heading}</h3>` : ''}<p>${text}</p></section>`).join('')}
     ${games.map(g => `<section class="game">${g.icon ? `<img src="${g.icon}" alt="" width="64" height="64">` : '<span aria-hidden="true">?</span>'}
@@ -364,7 +360,7 @@ function start(town) {
 }
 
 function play() {
-  playing = true;
+  game = 'town';
   earned = {};
   document.body.classList.remove('starting');
   sheet.close();
@@ -374,7 +370,7 @@ function play() {
 }
 
 // Closing something brings back what was behind it: the town, or the home screen.
-const leave = () => playing ? sheet.close() : showHome();
+const leave = () => game ? sheet.close() : showHome();
 
 // Both ways of losing a town ask first. confirming: 'wipe', or the id of the age range to change to.
 function showMenu(confirming = null) {
@@ -394,6 +390,42 @@ function showMenu(confirming = null) {
       ? sure(T.startOverAsk, 'data-do="wipe"')
       : `<button class="btn quiet" data-do="confirm">${T.startOver}</button>`}</div>`);
   if (confirming) sheet.querySelector('[data-do="menu"]').focus({ focusVisible: false }); // also scrolls to the question
+}
+
+/* The football game: its first question and its menu. The rest is in js/football/game.js */
+
+function enterFootball(begin) {
+  game = 'football';
+  document.body.dataset.game = 'football';
+  document.body.classList.remove('starting');
+  sheet.close();
+  begin();
+}
+
+function showFootballStart() {
+  view = { mode: 'start' };
+  show(`<div class="top plain"><h2 id="sheet-title">${T.howOld}</h2>${closeButton()}</div>
+    <div class="choices">${BANDS.map(b => `<button class="btn" data-career="${b.id}">${T.bands[b.id]}</button>`).join('')}</div>
+    <p class="stakes">${T.football.howOldNote}</p>`);
+}
+
+// Both ways of losing a career ask first, like in the town's menu.
+function showFootballMenu(confirming = null) {
+  view = { mode: 'football-menu' };
+  const { right, wrong, band } = football.career, W = T.football;
+  const sure = (text, button) => `<p>${text}</p><div class="row"><button class="btn quiet" data-do="football-menu">${W.keep}</button><button class="btn danger" ${button}>${T.startOver}</button></div>`;
+  show(`<div class="top plain"><h2 id="sheet-title">${W.title}</h2>${closeButton()}</div>
+    <p>${W.menuHow}</p>
+    ${right + wrong ? `<p>${W.answered(right, right + wrong)}</p>` : ''}
+    <div class="group"><h3>${T.difficulty}</h3><div class="choices">${BANDS.map(b => `<button class="btn" data-recareer="${b.id}" aria-pressed="${b.id === band}">${T.bands[b.id]}</button>`).join('')}</div>
+      ${T.bands[confirming] ? sure(W.changeAgeAsk(T.bands[confirming]), `data-career="${confirming}"`) : ''}</div>
+    <div class="group"><h3>${T.language}</h3><div class="choices">${languageButtons()}</div></div>
+    ${installPrompt ? `<div class="group"><button class="btn quiet" data-do="install">${T.install}</button></div>` : ''}
+    <div class="group"><button class="btn quiet" data-do="home">${T.home.back}</button></div>
+    <div class="group">${confirming === 'wipe'
+      ? sure(W.startOverAsk, 'data-do="football-wipe"')
+      : `<button class="btn quiet" data-do="football-confirm">${T.startOver}</button>`}</div>`);
+  if (confirming) sheet.querySelector('[data-do="football-menu"]').focus({ focusVisible: false });
 }
 
 /* Moving a town to another device */
@@ -462,13 +494,15 @@ sheet.addEventListener('click', e => {
   if (e.target === sheet) { if (view?.mode !== 'home') leave(); return; }
   const button = e.target.closest('button');
   if (!button || button.disabled) return;
-  const { ask, choice, band, reband, lang, page } = button.dataset;
+  const { ask, choice, band, reband, lang, page, career, recareer } = button.dataset;
   if (ask) return askFor(ask);
   if (choice) return choose(+choice);
   if (band) return start(E.newGame(band, Date.now()));
   if (lang) return changeLanguage(lang);
   if (page) return showPage(page);
   if (reband) return showMenu(reband === state.band ? null : reband);
+  if (career) return enterFootball(() => football.start(career));
+  if (recareer) return showFootballMenu(recareer === football.career.band ? null : recareer);
   ({
     close: leave,
     home: () => showHome(),
@@ -482,17 +516,22 @@ sheet.addEventListener('click', e => {
     enter: () => showEnter(),
     check: () => checkCode(),
     open: () => start(view.town),
-    install: async () => { const prompt = installPrompt; installPrompt = null; await prompt.prompt(); showMenu(); },
+    install: async () => { const prompt = installPrompt; installPrompt = null; await prompt.prompt(); if (game === 'football') showFootballMenu(); else showMenu(); },
+    football: () => enterFootball(() => football.open()),
+    'football-start': () => showFootballStart(),
+    'football-menu': () => showFootballMenu(),
+    'football-confirm': () => showFootballMenu('wipe'),
+    'football-wipe': () => { football.wipe(); showHome(); showFootballStart(); },
   })[button.dataset.do]?.();
 });
 sheet.addEventListener('cancel', e => {
-  if (playing) return;
+  if (game) return;
   e.preventDefault();
   if (view?.mode !== 'home') showHome();
 });
 sheet.addEventListener('close', () => {
   if (sheet.open) return; // already reopened for something else
-  if (!playing) return showHome();
+  if (!game) return showHome();
   const id = view?.id;
   view = null;
   if (id) scene.focus(id);
@@ -518,7 +557,8 @@ function collectPops(before) {
 
 function beat() {
   if (document.hidden) return; // coming back to the tab catches everything up
-  if (!playing) return scene.tick(Date.now());
+  if (game === 'football') return;
+  if (!game) return scene.tick(Date.now());
   const before = state.t;
   const finished = E.settle(state, Date.now());
   announce(finished);
@@ -544,9 +584,16 @@ setInterval(beat, 500);
 document.addEventListener('visibilitychange', beat);
 // Open in two tabs? Follow whichever one was played last.
 addEventListener('storage', e => {
+  if (e.key === football.key) {
+    if (sheet.open && game === 'football') sheet.close();
+    const there = football.reload();
+    if (game === 'football' ? !there : view?.mode === 'home') showHome();
+    return;
+  }
   if (e.key !== SAVE || !e.newValue) return;
   state = load();
-  if (!playing) { if (view?.mode !== 'page') showHome(); return; }
+  if (game === 'football') return;
+  if (!game) { if (view?.mode !== 'page') showHome(); return; }
   if (sheet.open) sheet.close();
   drawAll();
 });

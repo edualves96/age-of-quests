@@ -51,6 +51,54 @@ Em que continente fica Portugal?|Europa|África|Ásia|América do Sul
 Qual destes é um continente?|África|Portugal|Londres|O rio Nilo
 Como se chama um modelo redondo da Terra?|Um globo|Uma bússola|Um telescópio|Um postal
 Em que país se diz «bonjour» para cumprimentar?|França|Japão|Espanha|Rússia
+Como se chama uma zona muito grande coberta de árvores?|Floresta|Praia|Deserto|Porto
+Qual destes tem terra a toda a volta?|Um lago|Uma ilha|Um oceano|Uma praia
+Em que país fica a cidade do Rio de Janeiro?|Brasil|Portugal|Espanha|México
+Em que país fica o Taj Mahal?|Índia|Egito|Grécia|Canadá
+Que cidade é famosa pela Estátua da Liberdade?|Nova Iorque|Roma|Tóquio|Lisboa
+Como se chama um rio de gelo que se move muito devagar?|Glaciar|Oásis|Duna|Desfiladeiro
+Como se chama um lugar com água e palmeiras no meio do deserto?|Oásis|Icebergue|Vulcão|Porto
+Como se chama um enorme bloco de gelo a flutuar no mar?|Icebergue|Farol|Recife|Duna
+Como se chama um monte de areia feito pelo vento?|Duna|Falésia|Gruta|Glaciar
+De que lado nasce o Sol?|A este|A oeste|A norte|A sul
+De que lado se põe o Sol?|A oeste|A este|A norte|A sul
+Em que continente fica o Egito?|África|Europa|América do Sul|Antártida
+Em que continente fica a França?|Europa|Ásia|África|América do Sul
+Em que continente fica a Índia?|Ásia|África|Europa|América do Sul
+O que brilha à noite para avisar os barcos de que há rochas perto?|Um farol|Um moinho|Um castelo|Uma fonte
+Que país é famoso pelo samba e por um Carnaval enorme?|Brasil|Noruega|Rússia|Egito
+Que língua fala a maioria das pessoas em Inglaterra?|Inglês|Francês|Espanhol|Chinês
+Em que país fica a cidade de Tóquio?|Japão|China|Itália|Egito
+O que mostra muitas vezes o verde num mapa?|Florestas e campos|O mar|Autoestradas|Neve
+Que país tem uma bandeira com 50 estrelas?|Estados Unidos|Japão|Itália|Canadá
+Que país tem uma bandeira verde e vermelha com pequenos castelos?|Portugal|França|Japão|Canadá
+Como se chama a cidade onde costuma estar o governo de um país?|Capital|Aldeia|Porto|Costa
+Como se chama a linha que separa dois países?|Fronteira|Praia|Autoestrada|Cume
+Onde costuma fazer mais calor?|Perto do Equador|No Polo Norte|No Polo Sul|No cimo das montanhas altas
+Qual destes é uma montanha?|O Monte Evereste|O Nilo|O Atlântico|O Sara
+Qual destes é um deserto?|O Sara|O Atlântico|O Monte Evereste|O Nilo
+Qual destes é um país?|Espanha|Paris|Europa|Londres
+Qual destas é uma cidade?|Paris|Itália|África|Atlântico
+O que atravessas para ir de barco da Europa à América?|O Oceano Atlântico|O Sara|Os Alpes|O Nilo
+O que explica a legenda de um mapa?|O que querem dizer os símbolos|Quanto custou o mapa|Como se dobra|Que horas são
+O que faz o mar subir e descer na praia todos os dias?|A maré|A neve|A areia|Os peixes
+Como se chama a abertura no cimo de um vulcão?|Cratera|Praia|Ilha|Porto
+Onde param os navios para carregar e descarregar?|Num porto|Numa floresta|Num cume|Num deserto
+Como se chama a terra baixa entre duas montanhas?|Vale|Cume|Icebergue|Oceano
+Em que país fica a cidade de Berlim?|Alemanha|Espanha|Japão|Brasil
+Em qual destes lugares podias construir um iglu?|No Ártico|No Sara|Numa praia do Brasil|Na cidade de Roma
+Qual destes países é uma ilha?|Islândia|Espanha|França|Alemanha
+Qual é o contrário de norte numa bússola?|Sul|Este|Oeste|Cima
+Em que país fica a cidade de Londres?|Inglaterra|França|Itália|Grécia
+Onde vivem os pinguins na natureza?|No sul do mundo|No Polo Norte|No Sara|Nas florestas de França
+Como se chama um pequeno grupo de casas no campo?|Uma aldeia|Um estádio|Um aeroporto|Um oceano
+O que encontras à beira-mar?|Areia e ondas|Glaciares|Só semáforos|Selva
+Onde levantam voo e aterram os aviões?|Num aeroporto|Num porto|Numa mercearia|Num farol
+Como se chama uma passagem que atravessa uma montanha por dentro?|Um túnel|Uma ponte|Um cais|Uma rotunda
+Que país é famoso pelos kilts e pelas gaitas de foles?|Escócia|China|México|Índia
+Que país é famoso pelos croissants e pelas baguetes?|França|Japão|Brasil|Índia
+Como se chama o lugar onde um rio chega ao mar?|Foz|Nascente|Cume|Cratera
+Como se chama um caminho de água aberto por pessoas para os barcos?|Canal|Túnel|Ponte|Duna
 `,
   hist: `
 O que usavam os cavaleiros para se protegerem nas batalhas?|Armadura|Gabardina|Pijama|Penas
@@ -100,6 +148,52 @@ O que usavam os exploradores para saber onde ficava o norte?|Uma bússola|Um ter
 Que animal puxava os barcos ao longo dos canais antes dos motores?|O cavalo|O leão|O coelho|O pinguim
 O que se esconde nos baús das histórias de piratas?|Um tesouro|Trabalhos de casa|Gelado|Neve
 O que foi inventado primeiro?|A roda|O carro|O avião|O computador
+Como se chama um livro onde alguém escreve o que aconteceu em cada dia?|Diário|Atlas|Dicionário|Ementa
+Quem andava pelos mares à procura de navios para roubar?|Piratas|Faraós|Agricultores|Bombeiros
+O que usavam os piratas para ver navios ao longe?|Uma luneta|Um espelho|Um íman|Uma vela
+Como se aqueciam as pessoas das cavernas à noite?|Com fogo|Com aquecedores|Com cobertores elétricos|Com secadores
+Como se chamavam os lutadores das arenas da Roma antiga?|Gladiadores|Astronautas|Cowboys|Piratas
+Que língua falavam os antigos Romanos?|Latim|Inglês|Chinês|Russo
+O que vestiam os Romanos importantes, enrolado à volta do corpo?|Uma toga|Um quimono|Um fato de treino|Um kilt
+Quem era o rei dos deuses nas histórias da Grécia antiga?|Zeus|Robin dos Bosques|Merlim|Aladino
+De qual destes países vinham Vikings?|Noruega|Egito|Brasil|Índia
+O que fazia o bobo da corte?|Fazia rir as pessoas|Construía as muralhas|Guardava o portão|Cozinhava
+Com que disparavam setas os arqueiros da Idade Média?|Com um arco|Com uma vassoura|Com uma colher|Com uma flauta
+Quem fazia ferraduras e espadas com ferro quente?|O ferreiro|O padeiro|O alfaiate|O pastor
+O que fazia o moleiro no moinho?|Farinha|Sapatos|Velas|Espadas
+Como se lavava a roupa antes das máquinas de lavar?|À mão|No micro-ondas|Na máquina da loiça|Com um secador
+O que ouviam muitas famílias em casa antes da televisão?|A rádio|Um tablet|Uma consola|Um telemóvel
+O que faltava aos primeiros filmes?|O som|As imagens|As pessoas|A luz
+De que cores eram quase todas as fotografias muito antigas?|Preto e branco|Rosa e verde|Azul e laranja|Vermelho e amarelo
+Qual destas coisas foi inventada primeiro?|O livro|A televisão|O tablet|O telemóvel
+Qual destas coisas foi inventada em último lugar?|O smartphone|A roda|A vela|O livro
+Onde podes ver objetos muito antigos?|Num museu|Num parque de estacionamento|Numa piscina|Numa padaria
+O que usavam os cavaleiros para proteger a cabeça?|Um elmo|Uma boina|Um chapéu de palha|Uma touca de banho
+Como se chama uma grande festa com comida num castelo?|Banquete|Lanche|Aula|Jogo
+Como viajou Vasco da Gama até à Índia?|De barco|De avião|De comboio|De carro
+O que usavam os navios dos exploradores para apanhar o vento?|Velas|Motores|Pedais|Foguetões
+Como se chamam os restos de animais muito antigos que se transformaram em pedra?|Fósseis|Moedas|Tijolos|Berlindes
+Qual destes era um dinossauro?|Tiranossauro|Crocodilo|Elefante|Tubarão
+Que animal da Idade do Gelo parecia um elefante de pelo comprido?|O mamute|O camelo|A zebra|A morsa
+Cleópatra foi uma famosa rainha de que país?|Egito|França|Japão|Canadá
+Nas histórias, quem roubava aos ricos para dar aos pobres?|Robin dos Bosques|Júlio César|Pinóquio|Peter Pan
+De que eram cheios muitos colchões há centenas de anos?|De palha|De gelatina|De plástico|De açúcar
+Onde iam as pessoas de uma aldeia buscar água na Idade Média?|Ao poço|Ao frigorífico|À máquina de bebidas|Ao aquecedor
+O que passavas a ser quando um rei te tocava nos ombros com uma espada?|Cavaleiro|Feiticeiro|Agricultor|Pirata
+Porque é que os castelos tinham torres altas?|Para ver os inimigos ao longe|Para secar a roupa|Para jogar à bola|Para vender pão
+Para que servia uma catapulta?|Para atirar pedras pesadas|Para cozer pão|Para medir o tempo|Para apanhar peixe
+Quantos anos tem um século?|100|10|50|1000
+O que levou os primeiros astronautas à Lua?|Um foguetão|Um balão de ar quente|Um submarino|Um comboio
+Com que trabalhava o ferreiro?|Com ferro quente|Com barro molhado|Com lã macia|Com pão fresco
+O que se queimava na lareira para aquecer a casa?|Lenha|Pedras|Água|Areia
+Onde ficava muitas vezes uma múmia egípcia?|Num caixão pintado|Numa cama de rede|Numa banheira|Num barco a motor
+O que se enviava antes de haver emails?|Cartas|Mensagens de telemóvel|Videochamadas|Mensagens de voz
+Quem trabalhava nos campos do senhor do castelo?|Camponeses|Astronautas|Pilotos|Bombeiros
+O que fazia um trovador numa festa do castelo?|Cantava e tocava música|Arranjava o telhado|Dava de comer aos cavalos|Contava as ovelhas
+O que se rodava nos telefones antigos para marcar um número?|Um disco|Um volante|Uma torneira|Uma chave
+O que fazia antigamente o pregoeiro?|Gritava as notícias na rua|Chorava o dia todo|Vendia cebolas|Varria as ruas
+O que acendiam os acendedores de lampiões ao fim da tarde?|Os candeeiros da rua|As fogueiras|As velas de anos|O fogo de artifício
+O que se usava para o peixe e a carne não se estragarem antes dos frigoríficos?|Sal|Sabão|Areia|Tinta
 `,
   sci: `
 De que precisam as plantas que vem do Sol?|Luz|Areia|Sal|Barulho
@@ -149,6 +243,52 @@ Quantos dias tem uma semana?|Sete|Cinco|Dez|Doze
 Como se chama o clarão no céu durante uma trovoada?|Relâmpago|Arco-íris|Nevoeiro|Orvalho
 Que estação vem logo a seguir ao inverno?|Primavera|Outono|Verão|Natal
 O que te ajudam os músculos a fazer?|Mexer|Ouvir|Cheirar|Pensar
+Como se chama o caminho de um planeta à volta do Sol?|Órbita|Túnel|Escada|Autoestrada
+Que osso protege o cérebro?|O crânio|A costela|A rótula|O calcanhar
+O que deves fazer todos os dias para teres dentes saudáveis?|Escová-los|Pintá-los|Congelá-los|Secá-los
+O que é que o coração faz circular pelo corpo?|Sangue|Leite|Sumo|Ar
+Como se chama o médico dos animais?|Veterinário|Piloto|Padeiro|Professor
+Quem trata dos dentes das pessoas?|O dentista|O veterinário|O jardineiro|O bombeiro
+De que é feita quase toda a Lua?|De rocha|De queijo|De água|De madeira
+O que dá energia a uma lanterna?|Pilhas|Água|Areia|Folhas
+Que material transparente se usa nas janelas?|Vidro|Papel|Lã|Chocolate
+De que é feito quase todo o papel?|De árvores|De pedras|De leite|De areia
+De que são feitas muitas T-shirts?|De algodão|De vidro|De ferro|De pedra
+Qual destas coisas é a mais leve?|Uma pena|Um tijolo|Uma bicicleta|Uma mesa
+O que acontece à água no congelador?|Transforma-se em gelo|Começa a ferver|Transforma-se em óleo|Pega fogo
+O que acontece a uma poça de água num dia quente de sol?|Seca|Fica maior|Transforma-se em gelo|Transforma-se em pedra
+Quantos meses tem um ano?|12|10|7|24
+Quantas horas tem um dia?|24|12|60|100
+Qual é, normalmente, a estação mais quente?|O verão|O inverno|O outono|A primavera
+Em que estação perdem as folhas muitas árvores?|No outono|Na primavera|No verão|Em nenhuma
+Como se chama o barulho forte que vem depois do relâmpago?|Trovão|Eco|Apito|Tambor
+O que cai das nuvens em flocos brancos quando está muito frio?|Neve|Areia|Açúcar|Papel
+De que são feitas as nuvens?|De gotinhas de água|De algodão|De penas|De açúcar
+Como se chama a Lua quando a vemos toda, grande e redonda?|Lua cheia|Lua nova|Quarto crescente|Estrela cadente
+Como se chama transformar lixo velho em coisas novas?|Reciclar|Cozinhar|Escavar|Nadar
+O que deves desligar ao sair de um quarto, para poupar energia?|A luz|A parede|O tapete|A janela
+De que são feitos os pneus dos carros?|De borracha|De vidro|De madeira|De papel
+Para que serve o frigorífico?|Para manter a comida fria|Para lavar a roupa|Para secar o cabelo|Para tocar música
+O que usa o médico para ouvir o teu coração?|Um estetoscópio|Um telescópio|Um microscópio|Um trompete
+O que faz um paraquedas?|Torna a queda mais lenta|Torna o carro mais rápido|Aquece a água|Aumenta a luz
+Qual destes é um legume?|Cenoura|Queijo|Pão|Ovo
+Qual destes alimentos é feito com leite?|Queijo|Arroz|Cenouras|Pão
+O que acontece ao açúcar quando o mexes em água morna?|Dissolve-se|Fica azul|Voa|Fica maior
+O que é o Sol?|Uma estrela|Um planeta|Uma lua|Uma nuvem
+Por onde se dobra o braço, a meio?|Pelo cotovelo|Pelo tornozelo|Pela anca|Pelo joelho
+Que parte da perna a deixa dobrar a meio?|O joelho|O cotovelo|O ombro|O pulso
+Que sentido usas quando fazes festas no pelo macio de um gato?|O tato|O paladar|O olfato|A audição
+Como se chama uma máquina que faz tarefas sozinha, como em algumas fábricas?|Robô|Marioneta|Estátua|Bicicleta
+De que se enchem os pulmões quando inspiras?|De ar|De água|De sangue|De comida
+O que usas para ver maiores as coisas pequeninas?|Uma lupa|Um espelho|Um pente|Um sino
+O que acontece ao chocolate deixado ao sol quente?|Derrete|Congela|Cresce|Toca
+O que escovas para teres um sorriso saudável?|Os dentes|As orelhas|Os cotovelos|Os joelhos
+Como se chama a rocha quente e derretida que sai de um vulcão?|Lava|Xarope|Óleo|Lama
+O que cobre todo o teu corpo e o protege?|A pele|O cabelo|As unhas|Os dentes
+O que dá uma pilha a um brinquedo?|Eletricidade|Água|Tinta|Ar
+O que deves fazer às mãos antes de comer?|Lavá-las|Pintá-las|Escondê-las|Congelá-las
+A quem vais quando estás doente?|Ao médico|Ao piloto|Ao padeiro|Ao alfaiate
+Através de qual destes consegues ver?|Do vidro|Da madeira|Do tijolo|Do cartão
 `,
   art: `
 Que cor obténs ao misturar tinta azul e amarela?|Verde|Roxo|Laranja|Cor-de-rosa
@@ -198,6 +338,52 @@ O que veste um ator para parecer uma personagem?|Um fato de personagem|Um paraqu
 Quem perdeu um sapatinho de cristal no conto?|Cinderela|Branca de Neve|Capuchinho Vermelho|Rapunzel
 Qual destes instrumentos tem cordas?|Guitarra|Tambor|Trompete|Flauta
 De quem se disfarça o lobo no Capuchinho Vermelho?|Da avó|Do carteiro|Do padeiro|Da professora
+Quantos lados tem um hexágono?|Seis|Cinco|Oito|Três
+Que forma se parece com um ovo?|A oval|O quadrado|O triângulo|A estrela
+Qual destes tem a forma de um cubo?|Um dado|Uma bola|Uma banana|Um lápis
+Que instrumento pequeno de quatro cordas é popular no Havai?|O ukulele|A tuba|O tambor|A flauta
+Que instrumento se abana para tocar?|As maracas|O piano|O violino|A harpa
+Que instrumento de metal tem três lados?|Os ferrinhos|O trompete|O tambor|A harpa
+O que se usa muitas vezes na cara no Carnaval?|Uma máscara|Uma luva|Um sapato|Um cinto
+Quem diz aos atores o que fazer quando se faz um filme?|O realizador|O motorista|O empregado de mesa|O médico
+Que menina dos contos deixava cair as longas tranças do alto de uma torre?|Rapunzel|Branca de Neve|Caracolinhos de Ouro|Cinderela
+Quem trincou uma maçã envenenada no conto?|Branca de Neve|Rapunzel|Caracolinhos de Ouro|Cinderela
+Quantos anões viviam com a Branca de Neve?|Sete|Três|Cinco|Dez
+Quem construiu casas de palha, de madeira e de tijolo?|Os três porquinhos|Os três ursos|Os sete anões|Os dois ratinhos
+Quem comeu a papa dos três ursos?|Caracolinhos de Ouro|Branca de Neve|Peter Pan|Pinóquio
+De que era feita a casa da bruxa em Hansel e Gretel?|De doces e bolachas|De pedra e ferro|De neve e gelo|De folhas e lama
+Que menino sabe voar e nunca quer crescer?|Peter Pan|Pinóquio|Aladino|Robin dos Bosques
+O que esfregou Aladino para o génio aparecer?|Uma lâmpada|Uma colher|Uma bota|Um tambor
+O que trepou João para chegar ao castelo do gigante?|Um pé de feijão|Uma escada|Uma montanha|Um arco-íris
+Em que se transformou o patinho feio quando cresceu?|Num cisne|Numa rã|Numa águia|Numa galinha
+Quem ganha a corrida entre a lebre e a tartaruga na história?|A tartaruga|A lebre|A raposa|Ninguém
+Que animal usa botas num conto famoso?|Um gato|Um cão|Um cavalo|Uma vaca
+O que usa um fotógrafo para trabalhar?|Uma máquina fotográfica|Uma panela|Um berbequim|Um ancinho
+Com que cortas papel às formas?|Com uma tesoura|Com uma colher|Com um pente|Com uma esponja
+O que usas para apagar um risco de lápis?|Uma borracha|Um lápis de cera|Um agrafador|Uma régua
+Com que faz o oleiro as suas tigelas?|Com barro|Com papel|Com lã|Com gelo
+De que precisas para fazer um cachecol de malha?|De lã e agulhas|De tinta e pincéis|De pregos e martelo|De farinha e ovos
+Onde faz o circo muitas vezes o seu espetáculo?|Numa grande tenda|Numa biblioteca|Num autocarro|Numa gruta
+Quem usa um nariz vermelho e faz rir as pessoas no circo?|O palhaço|O maestro|O pintor|O guarda
+Como se chama uma história contada com desenhos e balões de fala?|Banda desenhada|Mapa|Receita|Dicionário
+Como se chama quem escreve poemas?|Poeta|Canalizador|Guarda-redes|Cozinheiro
+Como se chama a frente de um livro, onde está o título?|Capa|Tampa|Telhado|Porta
+O que faz o público no fim de um espetáculo de que gostou?|Bate palmas|Dorme|Esconde-se|Sussurra
+Que instrumento se abre e fecha enquanto se carrega nas teclas?|O acordeão|O tambor|A harpa|A flauta
+O que leem os músicos para saber que notas tocar?|Uma pauta|Uma ementa|Um jornal|Um mapa
+Como se chama uma pintura muito grande feita numa parede?|Mural|Selo|Postal|Autocolante
+Qual destas é uma cor quente?|Laranja|Azul|Cinzento|Turquesa
+Como se chama quem dança como profissão?|Bailarino|Advogado|Agricultor|Marinheiro
+O que se transformou na carruagem da Cinderela?|Uma abóbora|Uma melancia|Uma bota|Um cesto
+Que forma se desenha muitas vezes para mostrar amor?|Um coração|Um quadrado|Uma seta|Uma nuvem
+De que cor pintavas um céu limpo durante o dia?|Azul|Verde|Preto|Castanho
+Que instrumento pequeno se passa pelos lábios enquanto se sopra?|A harmónica|A tuba|O violoncelo|O tambor
+Como se chama quando duas pessoas cantam juntas uma canção?|Dueto|Solo|Orquestra|Multidão
+Quem tentou deitar abaixo a soprar as casas dos três porquinhos?|O lobo|A raposa|O urso|O gigante
+Quem acordou a Bela Adormecida no conto?|O príncipe|O padeiro|O dragão|O cozinheiro
+O que gritava o pequeno pastor para enganar toda a gente?|Lobo!|Chuva!|Fantasma!|Jantar!
+Que brinquedo mostra desenhos que mudam quando espreitas e o rodas?|O caleidoscópio|O pião|O ioiô|O papagaio de papel
+Que livro tem desenhos a preto e branco para tu pintares?|Livro de colorir|Dicionário|Atlas|Livro de receitas
 `,
   sport: `
 Quantos jogadores tem cada equipa de futebol em campo?|11|5|7|20
@@ -247,6 +433,52 @@ O que se salta muitas vezes enquanto alguém a faz girar?|Uma corda|Uma baliza|U
 O que levam os esquiadores nas mãos?|Bastões|Raquetes|Remos|Apitos
 Em que desporto se usa um fato branco e um cinto colorido?|Judo|Natação|Ciclismo|Futebol
 Quem defende a baliza?|O guarda-redes|O árbitro|O treinador|O adepto
+Que forma tem uma bola de râguebi?|Oval|Quadrada|Perfeitamente redonda|Plana
+Quantas partes tem um jogo de futebol?|Duas|Três|Quatro|Seis
+O que se grita quando a bola entra na baliza?|Golo|Cesto|Serviço|Mergulho
+O que calçam os futebolistas para não escorregarem?|Chuteiras|Pantufas|Barbatanas|Patins
+Como se chama o remate da marca, só com o guarda-redes à frente?|Penálti|Canto|Lançamento|Cabeceamento
+Com que não podem os jogadores de campo tocar na bola no futebol?|Com as mãos|Com os pés|Com a cabeça|Com os joelhos
+Como se chamam as pessoas que apoiam uma equipa?|Adeptos|Árbitros|Treinadores|Guarda-redes
+Onde se jogam os grandes jogos de futebol?|Num estádio|Num cinema|Numa biblioteca|Num museu
+O que têm de fazer os basquetebolistas com a bola enquanto correm?|Batê-la no chão|Chutá-la|Sentar-se nela|Escondê-la
+No voleibol, com que batem quase sempre os jogadores na bola?|Com as mãos|Com os pés|Com uma raquete|Com um taco
+Qual destes tem quatro rodas pequenas e se usa de pé?|O skate|A prancha de surf|O trenó|A canoa
+O que põem muitos nadadores no cabelo?|Uma touca|Um capacete|Uma coroa|Uma peruca
+Em que te podes sentar para deslizar por um monte com neve?|Num trenó|Numa bicicleta|Numa canoa|Numa corda
+Em que desporto se sobem paredes ou rochas com uma corda?|Escalada|Remo|Bólingue|Esgrima
+Que outro nome tem o ténis de mesa?|Pingue-pongue|Macaca|Bólingue|Polo
+Onde sobem os três melhores atletas para receber as medalhas?|Ao pódio|À rede|Ao banco|Ao telhado
+O que fica a arder durante todos os Jogos Olímpicos?|A chama olímpica|A piscina olímpica|A medalha de ouro|A linha de chegada
+O que deves fazer mesmo antes do desporto, para não te magoares?|Aquecer|Comer um grande almoço|Dormir|Tirar os sapatos
+O que é melhor beber quando fazes desporto?|Água|Sopa|Chocolate quente|Café
+Que desporto usa espadas finas e máscaras?|Esgrima|Golfe|Remo|Bólingue
+Como se chama um jogo em que as duas equipas marcam o mesmo?|Empate|Vitória|Final|Recorde
+O que mede um cronómetro?|O tempo|O peso|O calor|O barulho
+Quantas pessoas jogam uma partida de xadrez?|Duas|Quatro|Seis|Onze
+Qual destes objetos lançam os atletas o mais longe possível?|O dardo|A rede|O pódio|O apito
+Onde caem os atletas do salto em comprimento?|Na areia|Na água|Na neve|Na lama
+Em que desporto usas uma pagaia para mover um barco estreito?|Canoagem|Esqui|Ciclismo|Judo
+Em que se senta quem anda a cavalo?|Numa sela|Numa almofada|Num trenó|Num banco
+Como se distinguem duas equipas de futebol?|Pela cor das camisolas|Pelo nome na bola|Pelo cabelo|Pelo tamanho dos sapatos
+Onde esperam os suplentes durante um jogo?|No banco|Na baliza|No telhado|No parque de estacionamento
+Quem decide se houve falta no futebol?|O árbitro|O guarda-redes|Os adeptos|A mascote
+Às escondidas, o que faz primeiro quem procura?|Conta de olhos fechados|Esconde-se atrás de uma árvore|Apita|Corre para casa
+Em que jogo saltas ao pé-coxinho em quadrados desenhados no chão?|Macaca|Xadrez|Dardos|Bólingue
+O que se faz no jogo da tração à corda?|Puxa-se uma corda|Atira-se uma bola|Salta-se uma vedação|Monta-se um cavalo
+Quantas rodas tem uma bicicleta de corrida?|Duas|Três|Quatro|Uma
+Com que brincas a fazê-lo girar à volta da cintura?|Com um arco|Com um disco|Com um papagaio de papel|Com um ioiô
+Qual destes brinquedos voa com o vento?|O papagaio de papel|O berlinde|A corda de saltar|O pião
+Como se chama a prancha usada para descer a neve de pé?|Snowboard|Skate|Prancha de surf|Prancha de saltos
+O que usam muitas vezes os guarda-redes nas mãos?|Luvas|Anéis|Meias|Pulseiras
+O que se bate por cima da rede no badminton?|Um volante|Um balão|Uma argola|Uma pedra
+Qual destas corridas é a mais comprida?|A maratona|A de 100 metros|A de 400 metros|A de 60 metros
+Em que saltam os ginastas para subirem muito alto?|Num trampolim|Numa cama de rede|Num sofá|Num tapete
+O que levantam os halterofilistas acima da cabeça?|Uma barra pesada|Uma bicicleta|Uma corda|Uma cadeira
+O que lanças para saber quantas casas andar num jogo de tabuleiro?|Um dado|Um berlinde|Uma moeda|Um ovo
+O que levanta o capitão depois de ganhar uma taça?|O troféu|O apito|A rede|O banco
+Que desporto se joga por cima de uma rede alta e sem raquetes?|Voleibol|Ténis|Râguebi|Hóquei
+O que fazem os futebolistas ao intervalo?|Descansam|Marcam golos|Vão para casa|Mudam a relva
 `,
   nature: `
 Quantas patas tem uma aranha?|Oito|Seis|Quatro|Dez
@@ -296,5 +528,51 @@ Qual destas frutas é amarela e curva?|Banana|Morango|Cereja|Uva
 O que põem as galinhas?|Ovos|Nozes|Conchas|Sementes
 Que animal está coberto de picos?|Ouriço|Coelho|Vaca|Cisne
 Que inseto é vermelho com pintas pretas?|Joaninha|Abelha|Formiga|Mosca
+Como se chama a cria do porco?|Leitão|Potro|Pinto|Cordeiro
+Como se chama a cria do pato?|Patinho|Cachorro|Vitelo|Gatinho
+Como se chama um grupo de aves a voar?|Bando|Cardume|Alcateia|Colmeia
+Como se chama um grupo de peixes a nadar juntos?|Cardume|Bando|Alcateia|Rebanho
+Que animal faz «quá-quá»?|Pato|Cavalo|Porco|Coruja
+Que animal ruge muito alto?|Leão|Coelho|Caracol|Borboleta
+Que animal tem uma ou duas bossas nas costas?|Camelo|Cavalo|Zebra|Girafa
+Que animal constrói barragens nos rios com ramos?|Castor|Raposa|Ouriço|Cisne
+O que comem sobretudo as vacas?|Erva|Peixe|Carne|Mel
+O que comem os carnívoros?|Carne|Só folhas|Só fruta|Pedras
+De que fruta vêm as passas?|Da uva|Da maçã|Da banana|Da cereja
+Qual destes cresce debaixo da terra?|Batata|Maçã|Morango|Banana
+Qual destes cresce nas árvores?|Laranjas|Cenouras|Batatas|Alfaces
+O que vão as abelhas buscar às flores?|Néctar|Areia|Leite|Folhas
+Que insetos pequeninos andam em fila e partilham a comida?|Formigas|Borboletas|Joaninhas|Libélulas
+Que inseto brilha no escuro?|Pirilampo|Formiga|Abelha|Gafanhoto
+Que inseto canta «cri-cri» nas noites de verão?|Grilo|Joaninha|Borboleta|Formiga
+O que deixa o caracol para trás quando anda?|Um rasto brilhante|Pegadas|Penas|Sementes
+O que usa a maioria das aves para voar?|As asas|O bico|As garras|Os olhos
+O que ajuda um gato a sentir o caminho no escuro?|Os bigodes|A cauda|Os dentes|O nariz
+O que faz um cão contente com a cauda?|Abana-a|Esconde-a|Morde-a|Perde-a
+O que é que uma cobra não tem?|Patas|Cabeça|Olhos|Boca
+Que animal do mar tem pinças e anda de lado?|Caranguejo|Baleia|Alforreca|Cavalo-marinho
+Onde dorme o cavalo numa quinta?|No estábulo|No ninho|Na colmeia|No lago
+Que ave consegue aprender a repetir palavras?|Papagaio|Pinguim|Avestruz|Pato
+Que ave canta alto na quinta de manhã?|O galo|O cisne|A coruja|O pavão
+Que ave abre a cauda colorida como um leque?|Pavão|Pombo|Galinha|Gaivota
+Que ave cor-de-rosa está muitas vezes numa só pata?|Flamingo|Águia|Andorinha|Pardal
+Que grande felino tem pelo laranja com riscas pretas?|Tigre|Leão|Pantera|Chita
+De que cor parece um urso-polar?|Branco|Castanho|Preto|Cinzento
+Como se chama um terreno com muitas árvores de fruto?|Pomar|Parque de estacionamento|Estábulo|Colmeia
+Que parte da planta é muitas vezes colorida e cheira bem?|A flor|A raiz|O caule|A casca
+O que vão as raízes buscar à terra para a planta?|Água|Luz|Vento|Som
+Que árvore tem agulhas finas e pinhas?|Pinheiro|Palmeira|Laranjeira|Figueira
+O que apanham muitas vezes as rãs com a língua comprida?|Insetos|Folhas|Pedras|Nozes
+Que animal é conhecido como o melhor amigo do homem?|O cão|A cobra|O caranguejo|A coruja
+Que animal tem grandes hastes na cabeça?|Veado|Cavalo|Coelho|Porco
+Que animal pequeno tem uma cauda farfalhuda e trepa às árvores?|Esquilo|Tartaruga|Vaca|Golfinho
+Que animal cinzento da Austrália dorme quase todo o dia numa árvore?|Coala|Hipopótamo|Lobo|Burro
+Que animal do mar tem a forma de uma estrela?|Estrela-do-mar|Tubarão|Enguia|Foca
+Que flor alta e amarela nos dá sementes para comer?|Girassol|Rosa|Violeta|Papoila
+O que escavam os coelhos-bravos para viver?|Uma toca|Uma teia|Um lago|Uma colmeia
+Que animal do mar é conhecido pelos dentes afiados e pela barbatana no dorso?|Tubarão|Caranguejo|Alforreca|Estrela-do-mar
+Como se chama a parte dura no meio do pêssego?|Caroço|Casca|Pé|Folha
+Qual destes animais dorme boa parte do inverno?|Urso|Cão|Cavalo|Galinha
+Que grande animal do mar tem duas presas compridas e bigodes?|Morsa|Golfinho|Polvo|Baleia
 `,
 };

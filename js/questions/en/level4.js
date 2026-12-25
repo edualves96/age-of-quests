@@ -24,6 +24,18 @@ Which country do the Azores belong to?|Portugal|Spain|Italy|France
 What does an oxbow lake form from?|A cut-off river bend|A volcanic crater|A collapsed cave|A blocked harbour
 The Darién Gap lies between which two countries?|Panama and Colombia|Mexico and Guatemala|Costa Rica and Nicaragua|Venezuela and Guyana
 Which sea has no land coastline at all?|Sargasso Sea|Coral Sea|Tasman Sea|Aral Sea
+What is the capital of Kazakhstan?|Astana|Almaty|Tashkent|Bishkek
+What is the capital of Mongolia?|Ulaanbaatar|Astana|Harbin|Irkutsk
+What is the capital of Senegal?|Dakar|Bamako|Banjul|Conakry
+Which country has three capital cities?|South Africa|Switzerland|Brazil|Australia
+Which strait separates Java from Sumatra?|Sunda Strait|Strait of Malacca|Lombok Strait|Makassar Strait
+In which trench is the deepest point of the oceans?|Mariana Trench|Puerto Rico Trench|Java Trench|Tonga Trench
+In which country is Timbuktu?|Mali|Niger|Chad|Mauritania
+Which is the longest river in Asia?|Yangtze|Mekong|Ganges|Yellow River
+Monrovia is the capital of which country?|Liberia|Sierra Leone|Ghana|Gambia
+Which is the largest landlocked country in the world?|Kazakhstan|Mongolia|Chad|Bolivia
+Which shrinking sea lies between Kazakhstan and Uzbekistan?|Aral Sea|Dead Sea|Sea of Azov|Red Sea
+Pico Ruivo is the highest point of which island?|Madeira|São Miguel|Terceira|Porto Santo
 `,
   hist: `
 Which war did the Peace of Westphalia end in 1648?|Thirty Years' War|Hundred Years' War|Seven Years' War|Wars of the Roses
@@ -48,6 +60,18 @@ Whom did the 1598 Edict of Nantes protect?|The Huguenots|The Jesuits|The Cathars
 In which year did building of the Berlin Wall begin?|1961|1949|1953|1968
 In which country did the Taiping Rebellion take place?|China|Japan|Korea|Vietnam
 In which year did a great earthquake destroy much of Lisbon?|1755|1666|1812|1703
+Which 1992 treaty created the European Union?|Treaty of Maastricht|Treaty of Rome|Treaty of Lisbon|Treaty of Nice
+Who was the first king of Portugal?|Afonso I|Denis|John I|Sancho I
+At which 1385 battle did Portugal defeat Castile?|Aljubarrota|Ourique|Alcácer Quibir|Toro
+Which emperor made Christianity legal with the Edict of Milan?|Constantine|Nero|Diocletian|Trajan
+Which Chinese dynasty built the Forbidden City?|Ming|Qing|Han|Tang
+In which year was the Soviet Union dissolved?|1991|1989|1993|1985
+Which sultan conquered Constantinople?|Mehmed II|Suleiman the Magnificent|Selim I|Osman I
+Where was the congress held that redrew the map of Europe in 1814 and 1815?|Vienna|Berlin|Paris|Geneva
+Which woman ruled Egypt as pharaoh and built a temple at Deir el-Bahari?|Hatshepsut|Nefertiti|Cleopatra VII|Nefertari
+Who led the Normans at the Battle of Hastings?|William the Conqueror|Harold Godwinson|Richard the Lionheart|Harald Hardrada
+Which minister led the rebuilding of Lisbon after the 1755 earthquake?|Marquis of Pombal|Count of Ericeira|Duke of Saldanha|Fontes Pereira de Melo
+Which ruler of the Franks was crowned emperor in Rome in the year 800?|Charlemagne|Clovis|Pepin the Short|Hugh Capet
 `,
   sci: `
 Which element has the symbol W?|Tungsten|Tin|Titanium|Vanadium
@@ -72,6 +96,18 @@ Which metal is most abundant in the Earth's crust?|Aluminium|Iron|Copper|Magnesi
 What is CRISPR mainly used for?|Editing genes|Dating rocks|Splitting atoms|Mapping the seabed
 At which laboratory was the Higgs boson discovered?|CERN|Fermilab|Los Alamos|Bell Labs
 Which scale of temperature starts at absolute zero?|Kelvin|Celsius|Fahrenheit|Réaumur
+Which element has the symbol K?|Potassium|Krypton|Calcium|Phosphorus
+Which particle carries the electromagnetic force?|Photon|Gluon|W boson|Neutrino
+Which part of the cell builds proteins?|Ribosome|Lysosome|Nucleolus|Vacuole
+Who published a periodic table with gaps for undiscovered elements in 1869?|Dmitri Mendeleev|Antoine Lavoisier|John Dalton|Ernest Rutherford
+About how many particles are there in one mole?|6.02 × 10²³|3.14 × 10¹⁵|9.81 × 10¹²|1.60 × 10¹⁹
+Which planet spins almost on its side?|Uranus|Neptune|Saturn|Mars
+Which is the most abundant protein in the human body?|Collagen|Keratin|Insulin|Myosin
+Whose law links voltage, current and resistance?|Ohm|Faraday|Hooke|Kepler
+Who discovered radioactivity in uranium salts in 1896?|Henri Becquerel|Wilhelm Röntgen|J. J. Thomson|Max Planck
+What is the study of fungi called?|Mycology|Phycology|Virology|Cytology
+Which strong acid does the human stomach produce?|Hydrochloric acid|Sulphuric acid|Nitric acid|Citric acid
+Which molecule brings amino acids to the ribosome?|Transfer RNA|Messenger RNA|DNA|ATP
 `,
   art: `
 Who painted Las Meninas?|Diego Velázquez|Francisco Goya|El Greco|Bartolomé Murillo
@@ -96,6 +132,18 @@ Who composed Boléro?|Maurice Ravel|Claude Debussy|Georges Bizet|Erik Satie
 Which artist is best known for hanging mobiles?|Alexander Calder|Alberto Giacometti|Henry Moore|Constantin Brancusi
 Who guides Dante through Hell in the Divine Comedy?|Virgil|Homer|Beatrice|Ovid
 Who wrote Middlemarch?|George Eliot|Jane Austen|Charlotte Brontë|Elizabeth Gaskell
+Who wrote the novel Blindness?|José Saramago|António Lobo Antunes|Jorge Amado|Miguel Torga
+Who painted The Raft of the Medusa?|Théodore Géricault|Eugène Delacroix|Jacques-Louis David|Gustave Courbet
+Who composed the Goldberg Variations?|Johann Sebastian Bach|George Frideric Handel|Joseph Haydn|Franz Schubert
+Who wrote Madame Bovary?|Gustave Flaubert|Honoré de Balzac|Stendhal|Marcel Proust
+Who directed and starred in Citizen Kane?|Orson Welles|John Ford|Billy Wilder|Frank Capra
+Who painted American Gothic?|Grant Wood|Edward Hopper|Andrew Wyeth|Jackson Pollock
+Who designed Fallingwater, the house over a waterfall?|Frank Lloyd Wright|Le Corbusier|Mies van der Rohe|Oscar Niemeyer
+Who sculpted The Ecstasy of Saint Teresa?|Gian Lorenzo Bernini|Donatello|Antonio Canova|Benvenuto Cellini
+Who wrote The Waste Land?|T. S. Eliot|W. B. Yeats|Ezra Pound|W. H. Auden
+Who painted The School of Athens?|Raphael|Titian|Caravaggio|Leonardo da Vinci
+In which Puccini opera is the aria Nessun dorma sung?|Turandot|Tosca|La Bohème|Madama Butterfly
+Who directed Seven Samurai?|Akira Kurosawa|Yasujirō Ozu|Hayao Miyazaki|Kenji Mizoguchi
 `,
   sport: `
 Which town hosted the first Winter Olympics in 1924?|Chamonix|St. Moritz|Lake Placid|Oslo
@@ -120,6 +168,18 @@ How many players are on a field polo team?|4|5|6|7
 Who was the first to run a mile in under four minutes?|Roger Bannister|John Landy|Sebastian Coe|Paavo Nurmi
 How long is a cricket pitch between the wickets?|22 yards|20 yards|24 yards|18 yards
 Who won all four majors and Olympic gold in tennis in 1988?|Steffi Graf|Martina Navratilova|Chris Evert|Monica Seles
+Which country won the first Women's World Cup in football, in 1991?|United States|Norway|Germany|China
+Which city hosted the 1968 Summer Olympics?|Mexico City|Munich|Montreal|Rome
+Which club won the first five European Cups in football?|Real Madrid|Benfica|AC Milan|Barcelona
+Which Portuguese runner won the women's marathon at the 1988 Olympics?|Rosa Mota|Fernanda Ribeiro|Aurora Cunha|Manuela Machado
+In which year did Carlos Lopes win the Olympic marathon?|1984|1976|1980|1988
+How many points is the black ball worth in snooker?|7|5|6|10
+Which country did tennis player Björn Borg represent?|Sweden|Denmark|Norway|Germany
+Which man gave his name to the football World Cup trophy used until 1970?|Jules Rimet|Pierre de Coubertin|Henri Delaunay|Stanley Rous
+Which chess opening starts with 1.e4 c5?|Sicilian Defence|French Defence|Ruy Lopez|Queen's Gambit
+In which sport do teams play for the Stanley Cup?|Ice hockey|Baseball|Basketball|Lacrosse
+Which country won the men's Euro 2004?|Greece|Portugal|France|Czech Republic
+In which city did Usain Bolt run 100 metres in 9.58 seconds?|Berlin|Beijing|London|Rio de Janeiro
 `,
   nature: `
 What are tardigrades also called?|Water bears|Sea pigs|Sand fleas|River mice
@@ -144,5 +204,17 @@ Which animal produces ambergris?|Sperm whale|Oyster|Sea otter|Walrus
 How do honeybees tell each other where food is?|With a waggle dance|By leaving feathers|By changing colour|By drumming on leaves
 The ginkgo tree is native to which country?|China|Canada|Chile|Egypt
 Which of these is a cephalopod?|Cuttlefish|Starfish|Jellyfish|Sea cucumber
+What do we call living things that make their own food?|Autotrophs|Heterotrophs|Parasites|Saprotrophs
+Which order do butterflies and moths belong to?|Lepidoptera|Coleoptera|Diptera|Hymenoptera
+What is the okapi's closest living relative?|The giraffe|The zebra|The horse|The tapir
+On which island did the last known thylacines live?|Tasmania|New Zealand|Madagascar|Borneo
+Which living bird has the largest wingspan?|Wandering albatross|Andean condor|Golden eagle|Great white pelican
+What does the Iberian lynx mostly eat?|Rabbits|Fish|Frogs|Wild boar
+What is the scientific name of the cork oak?|Quercus suber|Quercus robur|Olea europaea|Pinus pinea
+What is the loss of water vapour from leaves called?|Transpiration|Respiration|Germination|Osmosis
+Which mammal is covered in true scales?|Pangolin|Armadillo|Hedgehog|Aardvark
+Which phylum do starfish and sea urchins belong to?|Echinoderms|Molluscs|Arthropods|Cnidarians
+A lichen is a partnership between a fungus and what?|An alga|A moss|A fern|An insect
+What do we call animals that are most active at dawn and dusk?|Crepuscular|Nocturnal|Diurnal|Sedentary
 `,
 };

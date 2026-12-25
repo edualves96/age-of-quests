@@ -124,10 +124,11 @@ export function allowed(state, id, action) {
 }
 
 // The same question waits for you until it is answered: closing it is not a way out.
-export function ask(state, id, action, rng = Math.random) {
+// met: questions already seen in another game.
+export function ask(state, id, action, rng = Math.random, met = []) {
   if (!allowed(state, id, action)) return null;
   const key = `${id}:${action}`;
-  state.pending[key] ??= drawQuestion(state, rng);
+  state.pending[key] ??= drawQuestion(state, rng, { met });
   return state.pending[key];
 }
 

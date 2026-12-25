@@ -1,6 +1,7 @@
 // Every word the player sees in English, except the questions.
 
 import { LINKS, RULES } from '../config.js';
+import { MATCH, STARS, STARS_NEEDED } from '../football/config.js';
 
 const ages = ['Dark Age', 'Feudal Age', 'Castle Age', 'Imperial Age'];
 const resources = { grain: 'Grain', timber: 'Timber', stone: 'Stone', coin: 'Coin' };
@@ -144,52 +145,63 @@ export default {
   pages: {
     games: {
       label: 'Other games', title: 'Other games',
-      parts: [['', 'For now there is one game here. New ones will show up when they are ready to play.']],
+      parts: [['', 'For now there are two games here. New ones will show up when they are ready to play.']],
       // To add a game: { name, about, icon: 'icons/file.png', url: 'https://...' }
       games: [
         { name: 'Age of Quests', about: 'Build a town by answering questions. Ready to play.', icon: 'icons/icon-192.png' },
+        { name: 'Tactical Knowledge', about: 'Take your player from a village team to the great cup. Ready to play.', icon: 'icons/football.svg' },
         { name: 'Next game', about: 'Still a secret.' },
       ],
     },
     faq: {
       label: 'FAQ', title: 'Frequently asked questions',
       parts: [
+        // A line with no answer is a heading.
+        ['Both games'],
+        ['Is it really free?', 'Yes. There is nothing to buy and there are no ads.'],
+        ['Can I change how hard the questions are?', 'Yes, in the menu of each game, by choosing another age. That starts the game from the beginning.'],
+        ['Do the two games share questions?', 'They use the same ones, but each game first gives you those you have not seen in either of them.'],
+        ['Can I play on another device?', 'Your town, yes. In the menu of Age of Quests, “Get my code” turns it into a code. On the other device, choose “I have a code” and paste it. For now, your football career stays on the device where you started it.'],
+        ['Can my town or my career disappear?', 'Yes, if you clear your browser data or play in a private window, because they are only saved in this browser. Some browsers also clear sites you have not opened in a while. To keep your town safe, save a copy of its code.'],
+        ['Does it work without internet?', 'Yes, once you have opened it with a connection.'],
+        ['How do I install it?', 'In your browser menu, choose “Install” or “Add to Home screen”. On an iPhone or iPad, it is under the Share button.'],
+        ['I found a mistake in a question. What now?', `Thank you for noticing! Tell us ${link(LINKS.report, 'on GitHub')}. That page is public and needs an account, so if you are a child, ask an adult.`],
+        ['Age of Quests'],
         ['How do I play?', 'Tap a plot, choose Build and answer a question. Get it right and the work starts. Buildings make resources, and with those you build more, evolve what you have and advance to the next Age.'],
         ['What are the soldiers for?', 'For fetching more resources. In the Barracks, each right answer trains more soldiers. Send them hunting for grain, or, from the Feudal Age on, raiding enemies. Nobody ever attacks your town.'],
         ['How long does a building take?', `${RULES.buildMinutes} minutes. While you wait you can answer more questions: a right answer takes ${RULES.speedUpRight * 100}% off that time, and a wrong one adds ${RULES.slowDownWrong * 100}%.`],
         ['What happens if I get it wrong?', `When you start a building, nothing: just try another question. When you speed one up, it takes a little longer. When you evolve one, you lose ${RULES.evolveWrongLoss * 100}% of the resource it makes. In a raid, one soldier goes home. You never lose buildings.`],
         ['Does my town keep going when I close the game?', 'Yes. Work carries on and your buildings keep making resources. Come back whenever you like.'],
         ['How long is the whole game?', 'About 2 hours and 40 minutes if you get every answer right, and longer with mistakes. You do not have to do it in one go.'],
-        ['Is it really free?', 'Yes. There is nothing to buy and there are no ads.'],
-        ['Can I change how hard the questions are?', 'Yes, in the game menu, by choosing another age. That starts a new town.'],
-        ['Can I play on another device?', 'Yes. In the game menu, “Get my code” turns your town into a code. On the other device, choose “I have a code” and paste it.'],
-        ['Can my town disappear?', 'Yes, if you clear your browser data or play in a private window, because it is only saved in this browser. Some browsers also clear sites you have not opened in a while. To be safe, keep a copy of your code.'],
-        ['Does it work without internet?', 'Yes, once you have opened the game with a connection.'],
-        ['How do I install it?', 'In your browser menu, choose “Install” or “Add to Home screen”. On an iPhone or iPad, it is under the Share button.'],
-        ['I found a mistake in a question. What now?', `Thank you for noticing! Tell us ${link(LINKS.report, 'on GitHub')}. That page is public and needs an account, so if you are a child, ask an adult.`],
+        ['Tactical Knowledge'],
+        ['How do I play a match?', `A match has ${MATCH.questions} questions and no clock. With the ball, choose who to pass to: each side has its own subject. A right answer takes the ball closer to their goal, and near the goal it is a goal. A wrong one gives the ball to the other team, and then a right answer wins it back. If you miss ${MATCH.theirSteps} in a row while they have it, they score.`],
+        ['How do I get to a better club?', `With stars. A win is worth ${STARS.win}, a draw ${STARS.draw} and a loss ${STARS.loss}, so you always move forward. At ${STARS_NEEDED} stars a better club invites you. After four clubs comes the national team, and with it the Planet Cup.`],
+        ['What are the coins for?', 'For the looks of your player: hair, boots and goal celebrations. They never help you win.'],
+        ['What if I lose a match in the cup?', 'You play it again, and your team helps you a little more each time.'],
+        ['How long does it take to lift the cup?', 'About an hour and a half if you get most answers right, and longer with more mistakes. A match takes around 4 minutes, and you can stop at any moment and carry on later.'],
       ],
     },
     about: {
       label: 'About us', title: 'About us',
       parts: [
-        ['', 'Game With Knowledge is a place for small, calm games where you get ahead with what you know, and with what you learn along the way. The first one is Age of Quests, where you build a town.'],
-        ['Just for fun', 'There is nothing to buy, there are no ads and nobody can pay to win. There is no rush either: the town waits for you.'],
-        ['You can make things like this', `We also want to show kids that it is possible to make a game like this one. All of its code is there to see ${link(LINKS.code, 'on GitHub')}.`],
+        ['', 'Game With Knowledge is a place for small, calm games where you get ahead with what you know, and with what you learn along the way. There are two so far: Age of Quests, where you build a town, and Tactical Knowledge, where you make a career in football.'],
+        ['Just for fun', 'There is nothing to buy, there are no ads and nobody can pay to win. There is no rush either: the games wait for you.'],
+        ['You can make things like this', `We also want to show kids that it is possible to make games like these. All of the code is there to see ${link(LINKS.code, 'on GitHub')}.`],
         ['Talk to us', `Found a mistake or have an idea? Write to us ${link(LINKS.report, 'on GitHub')}. That page is public and needs an account, so leave personal details out. If you are a child, ask an adult.`],
-        ['', '<small>This is an independent project. It is not connected to the Age of Empires series or to Microsoft.</small>'],
+        ['', '<small>This is an independent project. It is not connected to the Age of Empires series or to Microsoft. The clubs, players and countries in Tactical Knowledge are made up.</small>'],
       ],
     },
     privacy: {
       label: 'Privacy', title: 'Privacy policy',
       parts: [
         ['', '<b>In short: we do not collect any information about you.</b> There are no accounts, no ads, no cookies and no visitor statistics.'],
-        ['What stays on your device', 'Your town, the age group and language you chose, and a copy of the game so it works offline. All of it is saved in your browser and none of it is sent to us.'],
+        ['What stays on your device', 'Your town, your football career, the age groups and language you chose, and a copy of the games so they work offline. All of it is saved in your browser and none of it is sent to us.'],
         ['Your town code', 'It holds your town, your age group and which questions you have seen. It has no name or contact details in it, and it only leaves your device if you share it.'],
-        ['Where the game lives', `The game is hosted on GitHub Pages. When you open it, GitHub receives your IP address, as any website does, and keeps it for security. We cannot see those records. Read ${link(LINKS.host, "GitHub's privacy statement")}.`],
-        ['Children', 'The game never asks for a name, email, photo or any other personal detail. It only asks for an age group, to choose how hard the questions are.'],
-        ['Deleting everything', '“Start over”, in the game menu, deletes your town. To delete the language and the copy of the game too, clear this site’s data in your browser.'],
+        ['Where the games live', `The games are hosted on GitHub Pages. When you open them, GitHub receives your IP address, as any website does, and keeps it for security. We cannot see those records. Read ${link(LINKS.host, "GitHub's privacy statement")}.`],
+        ['Children', 'The games never ask for a name, email, photo or any other personal detail. They only ask for an age group, to choose how hard the questions are.'],
+        ['Deleting everything', '“Start over”, in the menu of each game, deletes your town or your career. To delete the language and the copy of the games too, clear this site’s data in your browser.'],
         ['Questions', `Write to us ${link(LINKS.report, 'on GitHub')}. That page is public, so leave personal details out. What you write there is covered by GitHub’s own rules.`],
-        ['Changes', 'If any of this changes, this page will say so. Last updated: 24 December 2026.'],
+        ['Changes', 'If any of this changes, this page will say so. Last updated: 25 December 2026.'],
       ],
     },
   },
@@ -222,6 +234,96 @@ export default {
   completeTitle: 'Your city is complete',
   completeBody: (right, total) => `The Great Library is open. You answered <b>${right} of ${total}</b> questions right to get here.`,
   completeNext: 'Your town is still yours. Keep evolving it as long as you like.',
+
+  // Tactical Knowledge
+  football: {
+    title: 'Tactical Knowledge',
+    intro: 'Go from a village team to the great cup. Every pass, tackle and shot is a question.',
+    waiting: club => `Your career goes on at <b>${club}</b>.`,
+    clubs: ['Muddy Boots', 'River Otters', 'Lighthouse City', 'Golden Comet', 'National team'],
+    rivals: [
+      ['Sleepy Cats', 'Fast Snails', 'Windy Hill', 'Brave Ducks', 'Apple Pickers'],
+      ['Old Bridge', 'Paper Kites', 'Clever Crows', 'Market Square', 'Yellow Umbrellas'],
+      ['Tall Chimneys', 'Night Trams', 'Seven Stairs', 'Harbour Lights', 'Loud Drums'],
+      ['Silver Storm', 'Iron Clouds', 'Northern Giants', 'Midnight Stars', 'Thunder Parade'],
+      ['Cloudland', 'Penguinia', 'Volcania'],
+    ],
+    rounds: ['Quarter-final', 'Semi-final', 'Final'],
+
+    how: 'In a match, choose who to pass to and answer a question. Right answers move the ball, score goals and win it back. There is no hurry.',
+    nextMatch: 'Next match', play: 'Play match', myPlayer: 'My player', next: 'Continue', ready: 'Done',
+    coins: n => `${n} coins`,
+    salary: 'Salary for each match',
+    salaryNow: n => `You earn ${n} coins a match, and more with goals and wins.`,
+    starsOf: (n, all) => `${n} of ${all} stars`,
+    starsNote: n => n === 1 ? 'One more star and a better club will invite you.' : `${n} more stars and a better club will invite you.`,
+    starsWon: n => n === 1 ? 'You won 1 star.' : `You won ${n} stars.`,
+    cupsWon: n => n === 1 ? 'You have lifted the Planet Cup once.' : `You have lifted the Planet Cup ${n} times.`,
+    helped: 'Your team learned from the last match and will help you more in this one.',
+
+    score: (us, a, them, b) => `${us} ${a}, ${them} ${b}`,
+    moment: (n, all) => `Question ${n} of ${all}`,
+    count: (n, all) => `${n} of ${all}`,
+    golden: 'Next goal wins',
+    whoPass: 'Who do you pass to?', whereShoot: 'Where do you shoot?',
+    sides: ['Left', 'Right'],
+    moves: { pass: 'Pass', shot: 'Shot', tackle: 'Win the ball back' },
+    stakes: {
+      pass: 'A right answer takes the ball closer to their goal. A wrong one gives it to them.',
+      shot: 'A right answer is a goal! With a wrong one, the goalkeeper saves it.',
+      tackle: left => left === 1 ? 'A right answer wins the ball. With a wrong one, they score.' : `A right answer wins the ball. A wrong one lets them get closer, and after ${left} in a row they score.`,
+    },
+    verdict: {
+      pass: near => near ? 'Right! Great pass. Now you can shoot.' : 'Right! Great pass. Keep going.',
+      goal: () => 'Right! What a goal!',
+      lost: () => 'Not quite. The other team has the ball now.',
+      saved: () => 'Not quite. The goalkeeper saved it.',
+      won: () => 'Right! The ball is yours again.',
+      closer: near => near ? 'Not quite. Careful, they are about to shoot.' : 'Not quite. They are getting closer to your goal.',
+      conceded: () => 'Not quite. They scored, and now the ball is yours.',
+    },
+    whistle: {
+      goal: 'Right! What a goal, right at the end!',
+      conceded: 'Not quite. They scored at the last moment.',
+      right: 'Right! And there is the final whistle.',
+      wrong: 'Not quite. And there is the final whistle.',
+    },
+    goalShout: 'GOAL!',
+    result: { // \u2060 keeps a score on one line
+      win: (us, them, rival) => `You beat ${rival} ${us}\u2060–\u2060${them}!`,
+      draw: (us, them, rival) => `A ${us}\u2060–\u2060${them} draw with ${rival}`,
+      loss: (us, them, rival) => `${rival} won ${them}\u2060–\u2060${us}. It happens to everyone.`,
+    },
+    pay: { salary: 'Salary', goals: 'For your goals', win: 'For winning', total: 'You earned' },
+    cupThrough: round => ['', 'You are in the semi-final!', 'You are in the final!', ''][round],
+    cupAgain: 'You get to play this match again, and your team will help you more.',
+
+    wanted: club => `${club} want you in their team!`,
+    calledUp: 'You are called up to the national team!',
+    calledUpNote: n => `Win ${n} matches and the Planet Cup is yours. If you lose one, you play it again.`,
+    harder: 'The other teams are better too: now a goal takes two passes and a shot.',
+    sign: 'Join them', accept: 'I will be there',
+    champion: 'You lifted the Planet Cup!',
+    championBody: (right, total, goals, matches) => `From a muddy pitch to the top of the planet: <b>${goals}</b> goals in <b>${matches}</b> matches, and <b>${right} of ${total}</b> questions right.`,
+    championNext: 'Your career goes on, and there is always another cup to play.',
+
+    skin: 'Skin', skinTone: n => `Skin tone ${n}`, hair: 'Hair', boots: 'Boots', cheer: 'Goal celebration',
+    looks: {
+      hair: { short: 'Short', curly: 'Curly', long: 'Long', spikes: 'Spiky', bun: 'Bun', rainbow: 'Rainbow' },
+      boots: { black: 'Black', red: 'Red', blue: 'Blue', gold: 'Gold' },
+      cheer: { jump: 'Jump', spin: 'Spin', slide: 'Slide', rocket: 'Rocket' },
+    },
+    wearing: 'On', yours: 'Yours',
+    missing: n => `You need ${n} more coins. Play matches to earn them.`,
+    looksNote: 'Coins are only for looks. What wins matches is what you know.',
+
+    menuHow: 'With the ball, choose a team-mate and a subject: a right answer is a good pass, and near the goal it is a goal. When the other team has the ball, right answers win it back.',
+    answered: (right, total) => `<b>${right} of ${total}</b> questions answered right in this career.`,
+    howOldNote: 'This only sets how hard the questions are. Changing it later starts a new career.',
+    changeAgeAsk: band => `<b>Change to “${band}”?</b> Your career will be gone for good, and a new one starts at the village club.`,
+    startOverAsk: '<b>Start over?</b> Your career will be gone for good.',
+    keep: 'Keep my career',
+  },
 
   numbers: {
     add: (a, b) => `What is ${a} + ${b}?`,

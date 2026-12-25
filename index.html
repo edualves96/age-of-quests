@@ -11,6 +11,7 @@
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/football.css">
   <script>
     // On a first visit just after an update, old and new files can arrive mixed. If the game cannot start,
     // get them all again until they match. After that, sw.js keeps a complete set on the device.
@@ -39,6 +40,7 @@
     <symbol id="i-timber" viewBox="0 0 20 20"><rect x="1" y="6" width="15" height="9" rx="4.5" fill="#9a6a3f"/><circle cx="14.5" cy="10.5" r="4.5" fill="#d9ad76"/><circle cx="14.5" cy="10.5" r="2" fill="none" stroke="#9a6a3f" stroke-width="1.2"/></symbol>
     <symbol id="i-stone" viewBox="0 0 20 20"><rect x="6" y="3" width="9" height="7" rx="1.5" fill="#aab3bb"/><rect x="1.5" y="10.5" width="8" height="7" rx="1.5" fill="#7e8a95"/><rect x="10.5" y="10.5" width="8" height="7" rx="1.5" fill="#98a3ad"/></symbol>
     <symbol id="i-soldier" viewBox="0 0 20 20"><path d="M3 2.5h14v7.5q0 5.5 -7 8.5q-7 -3 -7 -8.5z" fill="#2f7fc1"/><path d="M10 2.5h7v7.5q0 5.5 -7 8.5z" fill="#26689f"/><path d="M10 5v10M5.8 8.6h8.4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 20 20"><path d="M10 1.6l2.5 5.400 5.900 .7-4.400 4 1.200 5.900-5.200-3-5.200 3 1.200-5.900-4.400-4 5.900-.7z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
     <symbol id="i-coin" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.2" fill="#d99a1b"/><circle cx="10" cy="9.2" r="8" fill="#ffc531"/><rect x="7" y="6.2" width="6" height="6" rx="1" fill="#d99a1b"/></symbol>
   </svg>
 
@@ -52,6 +54,13 @@
     </header>
     <svg id="town" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-label="Your town"></svg>
     <button id="goal"></button>
+  </main>
+
+  <main id="football">
+    <div id="fb-stage"></div>
+    <header id="fb-bar"></header>
+    <div id="fb-free"></div>
+    <section id="fb-panel"></section>
   </main>
 
   <dialog id="sheet" aria-labelledby="sheet-title"></dialog>

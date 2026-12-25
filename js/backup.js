@@ -26,7 +26,9 @@ function sum20(text) {
 const check = body => toLetters(toBits(sum20(body), 20));
 
 // Seen questions are one zero or one each, in file order, so they only make sense with the same question files.
-const bankMark = sum20(BANK.map(q => q.id).join());
+// Questions are added at the end of each subject, so the list of an older release can be worked out again.
+const markOf = bank => sum20(bank.map(q => q.id).join());
+const BANKS = [BANK, BANK.filter(q => q.line < (q.level === 1 ? 47 : 22))]; // today, and December 2026
 
 function barracksBits(state) {
   const { lvl, work } = state.b.barracks;
@@ -52,7 +54,7 @@ export function codeFromTown(state) {
     toBits(state.right, 20),
     toBits(state.wrong, 20),
     ...barracksBits(state),
-    toBits(bankMark, 20),
+    toBits(markOf(BANK), 20),
     ...BANK.map(q => seen.has(q.id) ? '1' : '0'),
   ].join('');
   const body = toLetters(bits).replace(/0+$/, '');
@@ -93,6 +95,7 @@ export function townFromCode(text) {
       if (work.kind !== 'build') work.loot = Object.fromEntries(RES.map(r => [r, read(16)]).filter(([, n]) => n));
     }
   }
-  if (read(20) === bankMark) town.seen = BANK.filter(() => read(1)).map(q => q.id);
+  const mark = read(20), bank = BANKS.find(b => markOf(b) === mark);
+  if (bank) town.seen = bank.filter(() => read(1)).map(q => q.id);
   return town;
 }

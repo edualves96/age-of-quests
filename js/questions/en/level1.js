@@ -50,6 +50,54 @@ Which continent is Portugal in?|Europe|Africa|Asia|South America
 Which of these is a continent?|Africa|Portugal|London|The Nile
 What is a round model of the Earth called?|A globe|A compass|A telescope|A postcard
 In which country do people say "bonjour" to greet each other?|France|Japan|Spain|Russia
+What do we call a very big area covered with trees?|A forest|A beach|A desert|A harbour
+Which of these has land all around it?|A lake|An island|An ocean|A beach
+In which country is the city of Rio de Janeiro?|Brazil|Portugal|Spain|Mexico
+In which country is the Taj Mahal?|India|Egypt|Greece|Canada
+Which city is famous for the Statue of Liberty?|New York|Rome|Tokyo|Lisbon
+What do we call a river of ice that moves very slowly?|A glacier|An oasis|A dune|A canyon
+What do we call a place with water and palm trees in the middle of a desert?|An oasis|An iceberg|A volcano|A harbour
+What do we call a huge block of ice floating in the sea?|An iceberg|A lighthouse|A reef|A dune
+What do we call a hill of sand made by the wind?|A dune|A cliff|A cave|A glacier
+On which side does the Sun rise?|In the east|In the west|In the north|In the south
+On which side does the Sun set?|In the west|In the east|In the north|In the south
+Which continent is Egypt in?|Africa|Europe|South America|Antarctica
+Which continent is France in?|Europe|Asia|Africa|South America
+Which continent is India in?|Asia|Africa|Europe|South America
+What shines at night to warn ships that rocks are near?|A lighthouse|A windmill|A castle|A fountain
+Which country is famous for samba and a very big carnival?|Brazil|Norway|Russia|Egypt
+Which language do most people speak in England?|English|French|Spanish|Chinese
+In which country is the city of Tokyo?|Japan|China|Italy|Egypt
+What does green often show on a map?|Forests and fields|The sea|Motorways|Snow
+Which country has a flag with 50 stars?|United States|Japan|Italy|Canada
+Which country has a green and red flag with small castles on it?|Portugal|France|Japan|Canada
+What do we call the city where a country's government usually is?|The capital|The village|The harbour|The coast
+What do we call the line between two countries?|A border|A beach|A motorway|A summit
+Where is it usually hottest?|Near the Equator|At the North Pole|At the South Pole|On top of high mountains
+Which of these is a mountain?|Mount Everest|The Nile|The Atlantic|The Sahara
+Which of these is a desert?|The Sahara|The Atlantic|Mount Everest|The Nile
+Which of these is a country?|Spain|Paris|Europe|London
+Which of these is a city?|Paris|Italy|Africa|The Atlantic
+What do you cross to sail from Europe to America?|The Atlantic Ocean|The Sahara|The Alps|The Nile
+What does the key of a map explain?|What the symbols mean|How much the map cost|How to fold it|What time it is
+What makes the sea move up and down the beach every day?|The tide|The snow|The sand|The fish
+What do we call the opening at the top of a volcano?|The crater|The beach|The island|The harbour
+Where do ships stop to load and unload?|In a harbour|In a forest|On a summit|In a desert
+What do we call the low land between two mountains?|A valley|A summit|An iceberg|An ocean
+In which country is the city of Berlin?|Germany|Spain|Japan|Brazil
+In which of these places could you build an igloo?|The Arctic|The Sahara|A beach in Brazil|The city of Rome
+Which of these countries is an island?|Iceland|Spain|France|Germany
+What is the opposite of north on a compass?|South|East|West|Up
+In which country is the city of London?|England|France|Italy|Greece
+Where do penguins live in the wild?|In the south of the world|At the North Pole|In the Sahara|In the forests of France
+What do we call a small group of houses in the countryside?|A village|A stadium|An airport|An ocean
+What do you find at the seaside?|Sand and waves|Glaciers|Traffic lights only|Rainforest
+Where do planes take off and land?|At an airport|At a harbour|At a farm shop|At a lighthouse
+What do we call a road that goes through a mountain?|A tunnel|A bridge|A pier|A roundabout
+Which country is famous for kilts and bagpipes?|Scotland|China|Mexico|India
+Which country is famous for croissants and baguettes?|France|Japan|Brazil|India
+What do we call the place where a river meets the sea?|The mouth|The source|The summit|The crater
+What do we call a water path that people dig for boats?|A canal|A tunnel|A bridge|A dune
 `,
   hist: `
 What did knights wear to protect themselves in battle?|Armour|Raincoats|Pyjamas|Feathers
@@ -99,6 +147,52 @@ What did explorers use to know which way was north?|A compass|A thermometer|A ha
 Which animal hauled barges along canals before engines?|The horse|The lion|The rabbit|The penguin
 What did people hide in chests in pirate stories?|Treasure|Homework|Ice cream|Snow
 What came first?|The wheel|The car|The aeroplane|The computer
+What do we call a book where someone writes what happened each day?|A diary|An atlas|A dictionary|A menu
+Who sailed the seas looking for ships to rob?|Pirates|Pharaohs|Farmers|Firefighters
+What did pirates use to see ships that were far away?|A spyglass|A mirror|A magnet|A candle
+How did cave people keep warm at night?|With fire|With radiators|With electric blankets|With hairdryers
+What do we call the fighters of ancient Rome's arenas?|Gladiators|Astronauts|Cowboys|Pirates
+Which language did the ancient Romans speak?|Latin|English|Chinese|Russian
+What did important Romans wear, wrapped around the body?|A toga|A kimono|A tracksuit|A kilt
+Who was the king of the gods in ancient Greek stories?|Zeus|Robin Hood|Merlin|Aladdin
+From which of these countries did Vikings come?|Norway|Egypt|Brazil|India
+What did a jester do in a castle?|Made people laugh|Built the walls|Guarded the gate|Cooked the meals
+What did archers in the Middle Ages shoot arrows with?|A bow|A broom|A spoon|A flute
+Who made horseshoes and swords from hot iron?|A blacksmith|A baker|A tailor|A shepherd
+What did a miller make at the mill?|Flour|Shoes|Candles|Swords
+How did people wash clothes before washing machines?|By hand|In the microwave|In the dishwasher|With a hairdryer
+What did many families listen to at home before television?|The radio|A tablet|A games console|A smartphone
+What was missing from the very first films?|Sound|Pictures|People|Light
+What colours were most very old photographs?|Black and white|Pink and green|Blue and orange|Red and yellow
+Which of these was invented first?|The book|The television|The tablet|The mobile phone
+Which of these was invented last?|The smartphone|The wheel|The candle|The book
+Where can you see very old objects from the past?|In a museum|In a car park|In a swimming pool|In a bakery
+What did knights wear to protect their heads?|A helmet|A beret|A straw hat|A swimming cap
+What do we call a big feast in a castle?|A banquet|A snack|A lesson|A match
+How did Vasco da Gama travel to India?|By ship|By plane|By train|By car
+What did explorers' old ships use to catch the wind?|Sails|Engines|Pedals|Rockets
+What do we call the remains of very old animals turned to stone?|Fossils|Coins|Bricks|Marbles
+Which of these was a dinosaur?|Tyrannosaurus|Crocodile|Elephant|Shark
+Which Ice Age animal looked like an elephant with long hair?|The woolly mammoth|The camel|The zebra|The walrus
+Cleopatra was a famous queen of which country?|Egypt|France|Japan|Canada
+In stories, who stole from the rich to give to the poor?|Robin Hood|Julius Caesar|Pinocchio|Peter Pan
+What filled many mattresses hundreds of years ago?|Straw|Jelly|Plastic|Sugar
+Where did people in a village get water in the Middle Ages?|From a well|From a fridge|From a vending machine|From a radiator
+What did you become when a king touched your shoulders with a sword?|A knight|A wizard|A farmer|A pirate
+Why did castles have tall towers?|To see enemies from far away|To dry the washing|To play football|To sell bread
+What was a catapult used for?|Throwing heavy stones|Baking bread|Measuring time|Catching fish
+How many years are there in a century?|100|10|50|1000
+What took the first astronauts to the Moon?|A rocket|A hot-air balloon|A submarine|A train
+What did a blacksmith work with?|Hot iron|Wet clay|Soft wool|Fresh bread
+What did people burn in the fireplace to keep warm?|Wood|Stones|Water|Sand
+Where did an Egyptian mummy often lie?|In a painted coffin|In a hammock|In a bathtub|In a boat with an engine
+What did people send before there were emails?|Letters|Text messages|Video calls|Voice notes
+Who worked in the fields of a castle's lord?|Peasants|Astronauts|Pilots|Firefighters
+What did a minstrel do at a castle feast?|Sang and played music|Mended the roof|Fed the horses|Counted the sheep
+What did you turn on old telephones to choose a number?|A dial|A steering wheel|A tap|A key
+What did a town crier do long ago?|Shouted out the news|Cried all day|Sold onions|Swept the streets
+What did lamplighters light every evening?|The street lamps|Campfires|Birthday candles|Fireworks
+What did people use to stop fish and meat going bad before fridges?|Salt|Soap|Sand|Paint
 `,
   sci: `
 What do plants need from the Sun?|Light|Sand|Salt|Noise
@@ -148,6 +242,52 @@ How many days are in a week?|Seven|Five|Ten|Twelve
 What do we call the bright flash in the sky during a storm?|Lightning|A rainbow|Fog|Dew
 Which season comes right after winter?|Spring|Autumn|Summer|Christmas
 What do your muscles help you do?|Move|Hear|Smell|Think
+What do we call the path of a planet around the Sun?|An orbit|A tunnel|A ladder|A motorway
+Which bone protects your brain?|The skull|The rib|The kneecap|The heel bone
+What should you do every day to keep your teeth healthy?|Brush them|Paint them|Freeze them|Dry them
+What does your heart pump around your body?|Blood|Milk|Juice|Air
+What do we call a doctor for animals?|A vet|A pilot|A baker|A teacher
+Who looks after people's teeth?|A dentist|A vet|A gardener|A firefighter
+What is the Moon mostly made of?|Rock|Cheese|Water|Wood
+What gives power to a torch?|Batteries|Water|Sand|Leaves
+What are window panes usually made of?|Glass|Paper|Wool|Chocolate
+What is most paper made from?|Trees|Stones|Milk|Sand
+What are many T-shirts made of?|Cotton|Glass|Iron|Stone
+Which of these is the lightest?|A feather|A brick|A bicycle|A table
+What happens to water in the freezer?|It turns into ice|It starts to boil|It turns into oil|It catches fire
+What happens to a puddle on a hot, sunny day?|It dries up|It gets bigger|It turns to ice|It turns to stone
+How many months are there in a year?|12|10|7|24
+How many hours are there in a day?|24|12|60|100
+Which season is usually the hottest?|Summer|Winter|Autumn|Spring
+In which season do many trees lose their leaves?|Autumn|Spring|Summer|None of them
+What do we call the loud noise that comes after lightning?|Thunder|An echo|A whistle|A drum
+What falls from the clouds in white flakes when it is very cold?|Snow|Sand|Sugar|Paper
+What are clouds made of?|Tiny drops of water|Cotton wool|Feathers|Sugar
+What do we call the Moon when we see all of it, big and round?|A full moon|A new moon|A half moon|A shooting star
+What do we call turning old rubbish into new things?|Recycling|Cooking|Digging|Swimming
+What should you switch off when you leave a room, to save energy?|The light|The wall|The carpet|The window
+What are car tyres made of?|Rubber|Glass|Wood|Paper
+What does a fridge do?|Keeps food cold|Washes clothes|Dries hair|Plays music
+What does a doctor use to listen to your heart?|A stethoscope|A telescope|A microscope|A trumpet
+What does a parachute do?|Makes a fall slower|Makes a car faster|Makes water hot|Makes a light brighter
+Which of these is a vegetable?|Carrot|Cheese|Bread|Egg
+Which of these foods is made from milk?|Cheese|Rice|Carrots|Bread
+What happens to sugar when you stir it into warm water?|It dissolves|It turns blue|It flies away|It gets bigger
+What is the Sun?|A star|A planet|A moon|A cloud
+Where does your arm bend in the middle?|At the elbow|At the ankle|At the hip|At the knee
+Which part of your leg lets it bend in the middle?|The knee|The elbow|The shoulder|The wrist
+Which sense do you use when you stroke a cat's soft fur?|Touch|Taste|Smell|Hearing
+What do we call a machine that can do jobs by itself, like those in some factories?|A robot|A puppet|A statue|A bicycle
+What do your lungs fill with when you breathe in?|Air|Water|Blood|Food
+What do you use to see tiny things bigger?|A magnifying glass|A mirror|A comb|A bell
+What happens to chocolate left in the hot sun?|It melts|It freezes|It grows|It rings
+What do you brush to keep your smile healthy?|Your teeth|Your ears|Your elbows|Your knees
+What do we call the hot, melted rock that flows out of a volcano?|Lava|Syrup|Oil|Mud
+What covers your whole body and protects it?|Skin|Hair|Nails|Teeth
+What does a battery give to a toy?|Electricity|Water|Paint|Air
+What should you do with your hands before you eat?|Wash them|Paint them|Hide them|Freeze them
+Who do you go to see when you are ill?|A doctor|A pilot|A baker|A tailor
+Which of these can you see through?|Glass|Wood|Brick|Cardboard
 `,
   art: `
 What colour do you get by mixing blue and yellow paint?|Green|Purple|Orange|Pink
@@ -197,6 +337,52 @@ What does an actor wear to look like a character?|A costume|A parachute|A seat b
 Who had a glass slipper in the fairy tale?|Cinderella|Snow White|Little Red Riding Hood|Rapunzel
 Which of these instruments has strings?|Guitar|Drum|Trumpet|Flute
 Who does the wolf pretend to be in Little Red Riding Hood?|The grandmother|The postman|The baker|The teacher
+How many sides does a hexagon have?|Six|Five|Eight|Three
+Which shape looks a bit like an egg?|An oval|A square|A triangle|A star
+Which of these is shaped like a cube?|A dice|A ball|A banana|A pencil
+Which small instrument with four strings is popular in Hawaii?|The ukulele|The tuba|The drum|The flute
+Which instrument do you shake to play?|Maracas|Piano|Violin|Harp
+Which metal instrument has three sides?|The triangle|The trumpet|The drum|The harp
+What do people often wear over their faces at carnival?|A mask|A glove|A shoe|A belt
+Who tells the actors what to do when a film is made?|The director|The driver|The waiter|The doctor
+Which fairy-tale girl let down her very long hair from a tower?|Rapunzel|Snow White|Goldilocks|Cinderella
+Who bit into a poisoned apple in the fairy tale?|Snow White|Rapunzel|Goldilocks|Cinderella
+How many dwarfs lived with Snow White?|Seven|Three|Five|Ten
+Who built houses of straw, sticks and bricks?|The three little pigs|The three bears|The seven dwarfs|The two mice
+Who ate the three bears' porridge?|Goldilocks|Snow White|Peter Pan|Pinocchio
+What was the witch's house made of in Hansel and Gretel?|Sweets and biscuits|Stone and iron|Snow and ice|Leaves and mud
+Which boy can fly and never wants to grow up?|Peter Pan|Pinocchio|Aladdin|Robin Hood
+What did Aladdin rub to make the genie appear?|A lamp|A spoon|A boot|A drum
+What did Jack climb to reach the giant's castle?|A beanstalk|A ladder|A mountain|A rainbow
+What did the ugly duckling grow into?|A swan|A frog|An eagle|A hen
+Who wins the race between the hare and the tortoise in the story?|The tortoise|The hare|The fox|Nobody
+Which animal wears boots in a famous fairy tale?|A cat|A dog|A horse|A cow
+What does a photographer use to do their job?|A camera|A saucepan|A drill|A rake
+What do you use to cut paper into shapes?|Scissors|A spoon|A comb|A sponge
+What do you use to remove a pencil mark?|A rubber|A crayon|A stapler|A ruler
+What does a potter make bowls from?|Clay|Paper|Wool|Ice
+What do you need to knit a scarf?|Wool and needles|Paint and brushes|Nails and a hammer|Flour and eggs
+Where does a circus often put on its show?|In a big tent|In a library|On a bus|In a cave
+Who wears a red nose and makes people laugh at the circus?|The clown|The conductor|The painter|The guard
+What do we call a story told with drawings and speech bubbles?|A comic|A map|A recipe|A dictionary
+What do we call a person who writes poems?|A poet|A plumber|A goalkeeper|A chef
+What do we call the front of a book, with the title on it?|The cover|The lid|The roof|The door
+What does an audience do at the end of a show they liked?|Clap|Sleep|Hide|Whisper
+Which instrument do you squeeze in and out while pressing keys?|The accordion|The drum|The harp|The flute
+What do musicians read to know which notes to play?|Sheet music|A menu|A newspaper|A map
+What do we call a very big painting on a wall?|A mural|A stamp|A postcard|A sticker
+Which of these is a warm colour?|Orange|Blue|Grey|Turquoise
+What do we call a person who dances as a job?|A dancer|A lawyer|A farmer|A sailor
+What turned into Cinderella's coach?|A pumpkin|A watermelon|A boot|A basket
+Which shape do people often draw to show love?|A heart|A square|An arrow|A cloud
+What colour would you paint a clear sky in the daytime?|Blue|Green|Black|Brown
+Which small instrument do you slide along your lips while you blow?|The harmonica|The tuba|The cello|The drum
+What do we call two people singing a song together?|A duet|A solo|An orchestra|A crowd
+Who tried to blow down the three little pigs' houses?|The wolf|The fox|The bear|The giant
+Who woke Sleeping Beauty in the fairy tale?|The prince|The baker|The dragon|The cook
+What did the shepherd boy keep shouting to trick everyone?|Wolf!|Rain!|Ghost!|Dinner!
+Which toy shows changing patterns when you look inside and turn it?|A kaleidoscope|A spinning top|A yo-yo|A kite
+Which book has black and white drawings for you to colour in?|A colouring book|A dictionary|An atlas|A cookery book
 `,
   sport: `
 How many players does each football (soccer) team have on the pitch?|11|5|7|20
@@ -246,6 +432,52 @@ What do you jump over again and again while someone turns it?|A skipping rope|A 
 What do skiers hold in their hands?|Poles|Rackets|Oars|Whistles
 In which sport do you wear a white suit and a coloured belt?|Judo|Swimming|Cycling|Football
 What do we call the person who saves goals?|The goalkeeper|The referee|The coach|The fan
+What shape is a rugby ball?|Oval|Square|Perfectly round|Flat
+How many halves does a football match have?|Two|Three|Four|Six
+What do we call it when the ball goes into the net in football?|A goal|A basket|A serve|A dive
+What do footballers wear on their feet to avoid slipping?|Boots with studs|Slippers|Flippers|Roller skates
+What do we call a free shot at goal from the spot, with only the goalkeeper in the way?|A penalty|A corner|A throw-in|A header
+What can outfield players not touch the ball with in football?|Their hands|Their feet|Their heads|Their knees
+What do we call the people who cheer for a team?|Fans|Referees|Coaches|Goalkeepers
+Where are big football matches played?|In a stadium|In a cinema|In a library|In a museum
+What must basketball players do with the ball while they run?|Bounce it|Kick it|Sit on it|Hide it
+In volleyball, what do players mostly hit the ball with?|Their hands|Their feet|A racket|A bat
+Which of these has four small wheels and is ridden standing up?|A skateboard|A surfboard|A sledge|A canoe
+What do many swimmers wear over their hair?|A swimming cap|A helmet|A crown|A wig
+What can you sit on to slide down a snowy hill?|A sledge|A bicycle|A canoe|A skipping rope
+In which sport do you go up walls or rocks with a rope?|Climbing|Rowing|Bowling|Fencing
+What is another name for table tennis?|Ping-pong|Hopscotch|Bowling|Polo
+Where do the three best athletes stand to get their medals?|On the podium|On the net|On the bench|On the roof
+What burns during the whole Olympic Games?|The Olympic flame|The Olympic pool|The gold medal|The finish line
+What should you do just before playing sport, to avoid getting hurt?|Warm up|Eat a huge lunch|Go to sleep|Take off your shoes
+What is the best thing to drink when you play sport?|Water|Soup|Hot chocolate|Coffee
+Which sport uses thin swords and masks?|Fencing|Golf|Rowing|Bowling
+What do we call a match in which both teams score the same?|A draw|A win|A final|A record
+What does a stopwatch measure?|Time|Weight|Heat|Noise
+How many people play a game of chess?|Two|Four|Six|Eleven
+Which of these do athletes throw as far as they can?|A javelin|A net|A podium|A whistle
+What do long jumpers land in?|Sand|Water|Snow|Mud
+In which sport do you use a paddle to move a narrow boat?|Canoeing|Skiing|Cycling|Judo
+What does a rider sit on when riding a horse?|A saddle|A cushion|A sledge|A bench
+How can you tell two football teams apart?|By the colours of their shirts|By their names on the ball|By their hair|By the size of their shoes
+Where do substitutes wait during a match?|On the bench|In the goal|On the roof|In the car park
+Who decides whether there was a foul in football?|The referee|The goalkeeper|The fans|The mascot
+In hide and seek, what does the seeker do first?|Counts with eyes closed|Hides behind a tree|Blows a whistle|Runs home
+In which game do you hop on squares drawn on the ground?|Hopscotch|Chess|Darts|Bowling
+What do you do in a tug of war?|Pull a rope|Throw a ball|Jump a fence|Ride a horse
+How many wheels does a racing bicycle have?|Two|Three|Four|One
+What do you swing from side to side around your waist to play with it?|A hula hoop|A frisbee|A kite|A yo-yo
+Which of these toys do you fly in the wind?|A kite|A marble|A skipping rope|A spinning top
+What do we call the single board used to ride down snow?|A snowboard|A skateboard|A surfboard|A diving board
+What do goalkeepers often wear on their hands?|Gloves|Rings|Socks|Bracelets
+What do players hit over the net in badminton?|A shuttlecock|A balloon|A ring|A stone
+Which of these races is the longest?|A marathon|A 100-metre race|A 400-metre race|A 60-metre race
+What do gymnasts bounce on to jump very high?|A trampoline|A hammock|A sofa|A carpet
+What do weightlifters lift above their heads?|A heavy bar|A bicycle|A rope|A chair
+What do you roll to know how many squares to move in a board game?|A dice|A marble|A coin|An egg
+What does the captain lift after winning a cup?|The trophy|The whistle|The net|The bench
+Which sport is played over a high net, without rackets?|Volleyball|Tennis|Rugby|Hockey
+What do football players do at half-time?|Rest|Score goals|Go home|Change the grass
 `,
   nature: `
 How many legs does a spider have?|Eight|Six|Four|Ten
@@ -295,5 +527,51 @@ Which of these fruits is yellow and curved?|Banana|Strawberry|Cherry|Grape
 What do hens lay?|Eggs|Nuts|Shells|Seeds
 Which animal is covered in sharp spines?|Hedgehog|Rabbit|Cow|Swan
 Which insect is red with black spots?|Ladybird|Bee|Ant|Fly
+What is a baby pig called?|A piglet|A foal|A chick|A lamb
+What is a baby duck called?|A duckling|A puppy|A calf|A kitten
+What do we call many birds flying together?|A flock|A school|A pack|A hive
+What do we call many fish swimming together?|A school|A flock|A pack|A herd
+Which animal says "quack"?|Duck|Horse|Pig|Owl
+Which animal roars very loudly?|Lion|Rabbit|Snail|Butterfly
+Which animal has one or two humps on its back?|Camel|Horse|Zebra|Giraffe
+Which animal builds dams in rivers with branches?|Beaver|Fox|Hedgehog|Swan
+What do cows mostly eat?|Grass|Fish|Meat|Honey
+What do carnivores eat?|Meat|Only leaves|Only fruit|Stones
+Which fruit do raisins come from?|Grapes|Apples|Bananas|Cherries
+Which of these grows under the ground?|Potato|Apple|Strawberry|Banana
+Which of these grows on trees?|Oranges|Carrots|Potatoes|Lettuces
+What do bees collect from flowers?|Nectar|Sand|Milk|Leaves
+Which tiny insects walk in long lines and share their food?|Ants|Butterflies|Ladybirds|Dragonflies
+Which insect glows in the dark?|Firefly|Ant|Bee|Grasshopper
+Which insect sings "cri-cri" on summer nights?|Cricket|Ladybird|Butterfly|Ant
+What does a snail leave behind when it moves?|A shiny trail|Footprints|Feathers|Seeds
+What do most birds use to fly?|Their wings|Their beaks|Their claws|Their eyes
+What helps a cat feel its way in the dark?|Its whiskers|Its tail|Its teeth|Its nose
+What does a happy dog do with its tail?|Wags it|Hides it|Bites it off|Loses it
+What does a snake not have?|Legs|A head|Eyes|A mouth
+Which sea animal has big claws and walks sideways?|Crab|Whale|Jellyfish|Seahorse
+Where does a horse sleep on a farm?|In a stable|In a nest|In a hive|In a pond
+Which bird can learn to repeat words?|Parrot|Penguin|Ostrich|Duck
+Which bird sings loudly on the farm in the morning?|The rooster|The swan|The owl|The peacock
+Which bird opens its colourful tail like a fan?|Peacock|Pigeon|Hen|Seagull
+Which pink bird often stands on one leg?|Flamingo|Eagle|Swallow|Sparrow
+Which big cat has orange fur with black stripes?|Tiger|Lion|Panther|Cheetah
+What colour does a polar bear look?|White|Brown|Black|Grey
+What do we call a place where many fruit trees grow?|An orchard|A car park|A stable|A hive
+Which part of a plant is often colourful and smells nice?|The flower|The root|The stem|The bark
+What do roots take from the soil for the plant?|Water|Light|Wind|Sound
+Which tree has thin needles and cones?|Pine|Palm|Orange tree|Fig tree
+What do frogs often catch with their long tongues?|Insects|Leaves|Stones|Nuts
+Which animal is known as man's best friend?|The dog|The snake|The crab|The owl
+Which animal has big antlers on its head?|Deer|Horse|Rabbit|Pig
+Which small animal has a bushy tail and climbs trees?|Squirrel|Tortoise|Cow|Dolphin
+Which grey animal from Australia sleeps for most of the day in a tree?|Koala|Hippo|Wolf|Donkey
+Which sea animal is shaped like a star?|Starfish|Shark|Eel|Seal
+Which tall yellow flower gives us seeds to eat?|Sunflower|Rose|Violet|Poppy
+What do wild rabbits dig to live in?|A burrow|A web|A pond|A hive
+Which sea animal is known for its sharp teeth and the fin on its back?|Shark|Crab|Jellyfish|Starfish
+What do we call the hard part in the middle of a peach?|The stone|The skin|The stalk|The leaf
+Which of these animals sleeps for much of the winter?|Bear|Dog|Horse|Hen
+Which big sea animal has two long tusks and whiskers?|Walrus|Dolphin|Octopus|Whale
 `,
 };

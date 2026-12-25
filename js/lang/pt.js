@@ -1,6 +1,7 @@
 // Todas as palavras que o jogador vê em português europeu, exceto as perguntas.
 
 import { LINKS, RULES } from '../config.js';
+import { MATCH, STARS, STARS_NEEDED } from '../football/config.js';
 
 const ages = ['Idade das Trevas', 'Idade Feudal', 'Idade dos Castelos', 'Idade Imperial'];
 const resources = { grain: 'Cereal', timber: 'Madeira', stone: 'Pedra', coin: 'Moedas' };
@@ -147,52 +148,63 @@ export default {
   pages: {
     games: {
       label: 'Outros jogos', title: 'Outros jogos',
-      parts: [['', 'Para já, há um jogo aqui. Os próximos aparecem quando estiverem prontos a jogar.']],
+      parts: [['', 'Para já, há dois jogos aqui. Os próximos aparecem quando estiverem prontos a jogar.']],
       // Para juntar um jogo: { name, about, icon: 'icons/ficheiro.png', url: 'https://...' }
       games: [
         { name: 'Age of Quests', about: 'Constrói uma vila a responder a perguntas. Já podes jogar.', icon: 'icons/icon-192.png' },
+        { name: 'Conhecimento Tático', about: 'Leva o teu jogador da equipa da aldeia à grande taça. Já podes jogar.', icon: 'icons/football.svg' },
         { name: 'Próximo jogo', about: 'Ainda é segredo.' },
       ],
     },
     faq: {
       label: 'Perguntas frequentes', title: 'Perguntas frequentes',
       parts: [
+        // Uma linha sem resposta é um título.
+        ['Os dois jogos'],
+        ['É mesmo grátis?', 'Sim. Não há nada para comprar e não há anúncios.'],
+        ['Posso mudar a dificuldade das perguntas?', 'Sim, no menu de cada jogo, ao escolher outra idade. Nesse caso, esse jogo começa do princípio.'],
+        ['As perguntas são as mesmas nos dois jogos?', 'São, mas cada jogo dá-te primeiro as que ainda não viste em nenhum deles.'],
+        ['Posso jogar noutro dispositivo?', 'A tua vila, sim. No menu do Age of Quests, «Ver o meu código» transforma-a num código. No outro dispositivo, escolhe «Tenho um código» e cola-o. Para já, a carreira de futebol fica no dispositivo onde a começaste.'],
+        ['A minha vila ou a minha carreira podem desaparecer?', 'Podem, se apagares os dados do navegador ou jogares numa janela privada, porque só estão guardadas neste navegador. Alguns navegadores também apagam os dados de sites que não abres há algum tempo. Para não perderes a vila, guarda uma cópia do código dela.'],
+        ['Funciona sem internet?', 'Sim, depois de o abrires uma vez com ligação.'],
+        ['Como o instalo?', 'No menu do navegador, escolhe «Instalar» ou «Adicionar ao ecrã principal». No iPhone e no iPad, está no botão Partilhar.'],
+        ['Encontrei um erro numa pergunta. E agora?', `Obrigado por reparares! Diz-nos ${link(LINKS.report, 'no GitHub')}. Essa página é pública e precisa de conta, por isso, se fores criança, pede ajuda a um adulto.`],
+        ['Age of Quests'],
         ['Como se joga?', 'Toca num terreno, escolhe Construir e responde a uma pergunta. Se acertares, a obra começa. Os edifícios produzem recursos, e com eles constróis mais, melhoras o que já tens e avanças de Idade.'],
         ['Para que servem os soldados?', 'Para trazerem mais recursos. No Quartel, cada resposta certa treina mais soldados. Envia-os à caça, para trazerem cereal, ou, a partir da Idade Feudal, ao ataque a inimigos. Ninguém ataca a tua vila.'],
         ['Quanto tempo demora uma obra?', `${RULES.buildMinutes} minutos. Enquanto esperas, podes responder a mais perguntas: uma resposta certa tira ${RULES.speedUpRight * 100}% desse tempo e uma errada acrescenta ${RULES.slowDownWrong * 100}%.`],
         ['O que acontece se eu errar?', `Ao começar uma obra, nada: tentas outra pergunta. Ao acelerar, a obra demora um pouco mais. Ao melhorar um edifício, perdes ${RULES.evolveWrongLoss * 100}% do recurso que ele produz. Num ataque, um soldado volta para casa. Nunca perdes edifícios.`],
         ['A vila continua quando fecho o jogo?', 'Sim. As obras avançam e os edifícios continuam a produzir. Volta quando quiseres.'],
         ['Quanto tempo demora o jogo todo?', 'Cerca de 2 horas e 40 minutos se acertares em tudo, e mais se fores errando. Não tens de o fazer de uma só vez.'],
-        ['É mesmo grátis?', 'Sim. Não há nada para comprar e não há anúncios.'],
-        ['Posso mudar a dificuldade das perguntas?', 'Sim, no menu do jogo, ao escolher outra idade. Nesse caso, começas uma vila nova.'],
-        ['Posso jogar noutro dispositivo?', 'Sim. No menu do jogo, «Ver o meu código» transforma a tua vila num código. No outro dispositivo, escolhe «Tenho um código» e cola-o.'],
-        ['A minha vila pode desaparecer?', 'Pode, se apagares os dados do navegador ou jogares numa janela privada, porque só está guardada neste navegador. Alguns navegadores também apagam os dados de sites que não abres há algum tempo. Para não correres riscos, guarda uma cópia do teu código.'],
-        ['Funciona sem internet?', 'Sim, depois de abrires o jogo uma vez com ligação.'],
-        ['Como o instalo?', 'No menu do navegador, escolhe «Instalar» ou «Adicionar ao ecrã principal». No iPhone e no iPad, está no botão Partilhar.'],
-        ['Encontrei um erro numa pergunta. E agora?', `Obrigado por reparares! Diz-nos ${link(LINKS.report, 'no GitHub')}. Essa página é pública e precisa de conta, por isso, se fores criança, pede ajuda a um adulto.`],
+        ['Conhecimento Tático'],
+        ['Como se joga uma partida?', `Um jogo tem ${MATCH.questions} perguntas e não tem relógio. Com a bola, escolhes a quem passar: cada lado tem o seu tema. Uma resposta certa aproxima a bola da baliza deles e, perto da baliza, é golo. Uma errada dá a bola à outra equipa, e aí uma resposta certa recupera-a. Se errares ${MATCH.theirSteps} seguidas enquanto a bola é deles, eles marcam.`],
+        ['Como chego a um clube melhor?', `Com estrelas. Uma vitória vale ${STARS.win}, um empate ${STARS.draw} e uma derrota ${STARS.loss}, por isso avanças sempre. Com ${STARS_NEEDED} estrelas, um clube melhor convida-te. Depois de quatro clubes vem a Seleção Nacional e, com ela, a Taça do Planeta.`],
+        ['Para que servem as moedas?', 'Para o aspeto do teu jogador: cabelo, chuteiras e festejos dos golos. Nunca ajudam a ganhar.'],
+        ['E se eu perder um jogo da taça?', 'Podes repeti-lo, e a tua equipa ajuda-te um pouco mais de cada vez.'],
+        ['Quanto tempo demora até levantar a taça?', 'Cerca de uma hora e meia se acertares na maioria das perguntas, e mais se fores errando. Um jogo dura uns 4 minutos, e podes parar em qualquer momento e continuar depois.'],
       ],
     },
     about: {
       label: 'Sobre nós', title: 'Sobre nós',
       parts: [
-        ['', 'Joga com o Conhecimento é um sítio com jogos pequenos e calmos, em que avanças com o que sabes e com o que vais aprendendo. O primeiro é o Age of Quests, em que constróis uma vila.'],
-        ['Só para divertir', 'Não há nada para comprar, não há anúncios e ninguém ganha por pagar. Também não há pressa: a vila espera por ti.'],
-        ['Também podes fazer coisas destas', `Queremos mostrar aos mais novos que é possível fazer um jogo como este. O código está todo à vista ${link(LINKS.code, 'no GitHub')}.`],
+        ['', 'Joga com o Conhecimento é um sítio com jogos pequenos e calmos, em que avanças com o que sabes e com o que vais aprendendo. Já há dois: o Age of Quests, em que constróis uma vila, e o Conhecimento Tático, em que fazes carreira no futebol.'],
+        ['Só para divertir', 'Não há nada para comprar, não há anúncios e ninguém ganha por pagar. Também não há pressa: os jogos esperam por ti.'],
+        ['Também podes fazer coisas destas', `Queremos mostrar aos mais novos que é possível fazer jogos como estes. O código está todo à vista ${link(LINKS.code, 'no GitHub')}.`],
         ['Fala connosco', `Encontraste um erro ou tens uma ideia? Escreve-nos ${link(LINKS.report, 'no GitHub')}. Essa página é pública e precisa de conta, por isso não deixes lá dados pessoais. Se fores criança, pede ajuda a um adulto.`],
-        ['', '<small>Este é um projeto independente. Não tem ligação à série Age of Empires nem à Microsoft.</small>'],
+        ['', '<small>Este é um projeto independente. Não tem ligação à série Age of Empires nem à Microsoft. Os clubes, os jogadores e os países do Conhecimento Tático são inventados.</small>'],
       ],
     },
     privacy: {
       label: 'Privacidade', title: 'Política de privacidade',
       parts: [
         ['', '<b>Em poucas palavras: não recolhemos nenhuma informação sobre ti.</b> Não há contas, anúncios, cookies nem estatísticas de visitas.'],
-        ['O que fica no teu dispositivo', 'A tua vila, a faixa etária e o idioma que escolheste, e uma cópia do jogo para funcionar sem internet. Fica tudo guardado no teu navegador e nada nos é enviado.'],
+        ['O que fica no teu dispositivo', 'A tua vila, a tua carreira de futebol, as faixas etárias e o idioma que escolheste, e uma cópia dos jogos para funcionarem sem internet. Fica tudo guardado no teu navegador e nada nos é enviado.'],
         ['O código da tua vila', 'Contém a tua vila, a faixa etária e as perguntas que já viste. Não leva nome nem contactos, e só sai do teu dispositivo se o partilhares.'],
-        ['Onde está o jogo', `O jogo está alojado no GitHub Pages. Quando o abres, o GitHub recebe o teu endereço IP, como acontece em qualquer site, e guarda-o por segurança. Nós não vemos esses registos. Lê a ${link(LINKS.host, 'declaração de privacidade do GitHub')}.`],
-        ['Crianças', 'O jogo nunca pede nome, email, fotografia nem outros dados pessoais. Só pergunta a faixa etária, para escolher a dificuldade das perguntas.'],
-        ['Apagar tudo', '«Começar de novo», no menu do jogo, apaga a tua vila. Para apagar também o idioma e a cópia do jogo, limpa os dados deste site no navegador.'],
+        ['Onde estão os jogos', `Os jogos estão alojados no GitHub Pages. Quando os abres, o GitHub recebe o teu endereço IP, como acontece em qualquer site, e guarda-o por segurança. Nós não vemos esses registos. Lê a ${link(LINKS.host, 'declaração de privacidade do GitHub')}.`],
+        ['Crianças', 'Os jogos nunca pedem nome, email, fotografia nem outros dados pessoais. Só perguntam a faixa etária, para escolher a dificuldade das perguntas.'],
+        ['Apagar tudo', '«Começar de novo», no menu de cada jogo, apaga a tua vila ou a tua carreira. Para apagar também o idioma e a cópia dos jogos, limpa os dados deste site no navegador.'],
         ['Dúvidas', `Escreve-nos ${link(LINKS.report, 'no GitHub')}. Essa página é pública, por isso não deixes lá dados pessoais. O que lá escreveres segue as regras do próprio GitHub.`],
-        ['Alterações', 'Se alguma coisa mudar, esta página vai dizê-lo. Última atualização: 24 de dezembro de 2026.'],
+        ['Alterações', 'Se alguma coisa mudar, esta página vai dizê-lo. Última atualização: 25 de dezembro de 2026.'],
       ],
     },
   },
@@ -225,6 +237,96 @@ export default {
   completeTitle: 'A tua cidade está completa',
   completeBody: (right, total) => `A Grande Biblioteca abriu as portas. Acertaste em <b>${right} de ${total}</b> perguntas para chegar aqui.`,
   completeNext: 'A vila continua a ser tua. Podes melhorá-la enquanto quiseres.',
+
+  // Conhecimento Tático
+  football: {
+    title: 'Conhecimento Tático',
+    intro: 'Vai da equipa da aldeia à grande taça. Cada passe, corte e remate é uma pergunta.',
+    waiting: club => `A tua carreira continua: estás em <b>${club}</b>.`,
+    clubs: ['Botas com Lama', 'Lontras do Rio', 'Cidade do Farol', 'Cometa Dourado', 'Seleção Nacional'],
+    rivals: [
+      ['Gatos Dorminhocos', 'Caracóis Velozes', 'Monte Ventoso', 'Patos Valentes', 'Apanha-Maçãs'],
+      ['Ponte Velha', 'Papagaios de Papel', 'Corvos Espertos', 'Praça do Mercado', 'Chapéus Amarelos'],
+      ['Chaminés Altas', 'Elétricos da Noite', 'Sete Escadas', 'Luzes do Cais', 'Tambores Fortes'],
+      ['Tempestade de Prata', 'Nuvens de Ferro', 'Gigantes do Norte', 'Estrelas da Noite', 'Desfile de Trovões'],
+      ['Nublândia', 'Pinguínia', 'Vulcânia'],
+    ],
+    rounds: ['Quartos de final', 'Meia-final', 'Final'],
+
+    how: 'Num jogo, escolhes a quem passar e respondes a uma pergunta. As respostas certas fazem avançar a bola, marcam golos e recuperam-na. Não há pressa.',
+    nextMatch: 'Próximo jogo', play: 'Jogar', myPlayer: 'O meu jogador', next: 'Continuar', ready: 'Pronto',
+    coins: n => `${n} moedas`,
+    salary: 'Salário por jogo',
+    salaryNow: n => `Ganhas ${n} moedas por jogo, e mais com golos e vitórias.`,
+    starsOf: (n, all) => `${n} de ${all} estrelas`,
+    starsNote: n => n === 1 ? 'Falta 1 estrela para um clube melhor te convidar.' : `Faltam ${n} estrelas para um clube melhor te convidar.`,
+    starsWon: n => n === 1 ? 'Ganhaste 1 estrela.' : `Ganhaste ${n} estrelas.`,
+    cupsWon: n => n === 1 ? 'Já levantaste a Taça do Planeta uma vez.' : `Já levantaste a Taça do Planeta ${n} vezes.`,
+    helped: 'A tua equipa aprendeu com o último jogo e vai ajudar-te mais neste.',
+
+    score: (us, a, them, b) => `${us} ${a}, ${them} ${b}`,
+    moment: (n, all) => `Pergunta ${n} de ${all}`,
+    count: (n, all) => `${n} de ${all}`,
+    golden: 'Quem marcar ganha',
+    whoPass: 'A quem passas a bola?', whereShoot: 'Para onde rematas?',
+    sides: ['Esquerda', 'Direita'],
+    moves: { pass: 'Passe', shot: 'Remate', tackle: 'Recuperar a bola' },
+    stakes: {
+      pass: 'Se acertares, a bola aproxima-se da baliza deles. Se errares, ficam eles com a bola.',
+      shot: 'Se acertares, é golo! Se errares, o guarda-redes defende.',
+      tackle: left => left === 1 ? 'Se acertares, recuperas a bola. Se errares, eles marcam.' : `Se acertares, recuperas a bola. Se errares, eles aproximam-se. Com ${left} erros seguidos, marcam.`,
+    },
+    verdict: {
+      pass: near => near ? 'Certo! Grande passe. Agora podes rematar.' : 'Certo! Grande passe. Continua.',
+      goal: () => 'Certo! Que golo!',
+      lost: () => 'Não foi desta. A bola agora é deles.',
+      saved: () => 'Não foi desta. O guarda-redes defendeu.',
+      won: () => 'Certo! A bola é tua outra vez.',
+      closer: near => near ? 'Não foi desta. Cuidado, eles estão quase a rematar.' : 'Não foi desta. Eles estão mais perto da tua baliza.',
+      conceded: () => 'Não foi desta. Eles marcaram, e agora a bola é tua.',
+    },
+    whistle: {
+      goal: 'Certo! Que golo, mesmo no fim!',
+      conceded: 'Não foi desta. Eles marcaram no último momento.',
+      right: 'Certo! E o árbitro apita para o fim do jogo.',
+      wrong: 'Não foi desta. E o árbitro apita para o fim do jogo.',
+    },
+    goalShout: 'GOLO!',
+    result: { // \u2060 mantém o resultado numa só linha
+      win: (us, them, rival) => `Vitória por ${us}\u2060–\u2060${them} contra ${rival}!`,
+      draw: (us, them, rival) => `Empate a ${us} com ${rival}`,
+      loss: (us, them, rival) => `Derrota por ${us}\u2060–\u2060${them} contra ${rival}. Acontece a todos.`,
+    },
+    pay: { salary: 'Salário', goals: 'Pelos teus golos', win: 'Pela vitória', total: 'Ganhaste' },
+    cupThrough: round => ['', 'Estás na meia-final!', 'Estás na final!', ''][round],
+    cupAgain: 'Podes repetir este jogo, e a tua equipa vai ajudar-te mais.',
+
+    wanted: club => `${club}: este clube quer-te na equipa!`,
+    calledUp: 'A Seleção Nacional chamou-te!',
+    calledUpNote: n => `Ganha ${n} jogos e a Taça do Planeta é tua. Se perderes um, podes repeti-lo.`,
+    harder: 'As outras equipas também são melhores: agora, um golo precisa de dois passes e um remate.',
+    sign: 'Aceitar o convite', accept: 'Lá estarei',
+    champion: 'Levantaste a Taça do Planeta!',
+    championBody: (right, total, goals, matches) => `De um campo com lama ao topo do planeta: <b>${goals}</b> golos em <b>${matches}</b> jogos e <b>${right} de ${total}</b> perguntas certas.`,
+    championNext: 'A tua carreira continua, e há sempre outra taça para jogar.',
+
+    skin: 'Pele', skinTone: n => `Tom de pele ${n}`, hair: 'Cabelo', boots: 'Chuteiras', cheer: 'Festejo dos golos',
+    looks: {
+      hair: { short: 'Curto', curly: 'Encaracolado', long: 'Comprido', spikes: 'Espetado', bun: 'Apanhado', rainbow: 'Arco-íris' },
+      boots: { black: 'Pretas', red: 'Vermelhas', blue: 'Azuis', gold: 'Douradas' },
+      cheer: { jump: 'Salto', spin: 'Pirueta', slide: 'Deslizar', rocket: 'Foguetão' },
+    },
+    wearing: 'Em uso', yours: 'Já é teu',
+    missing: n => `Faltam-te ${n} moedas. Ganha-as a jogar.`,
+    looksNote: 'As moedas só servem para o aspeto. O que ganha jogos é o que tu sabes.',
+
+    menuHow: 'Com a bola, escolhe um colega e um tema: uma resposta certa é um bom passe e, perto da baliza, é golo. Quando a bola é da outra equipa, as respostas certas recuperam-na.',
+    answered: (right, total) => `Já acertaste em <b>${right} de ${total}</b> perguntas nesta carreira.`,
+    howOldNote: 'Só serve para escolher a dificuldade das perguntas. Se a mudares mais tarde, começas uma carreira nova.',
+    changeAgeAsk: band => `<b>Mudar para «${band}»?</b> A tua carreira desaparece para sempre e começas outra no clube da aldeia.`,
+    startOverAsk: '<b>Começar de novo?</b> A tua carreira desaparece para sempre.',
+    keep: 'Manter a carreira',
+  },
 
   numbers: {
     add: (a, b) => `Quanto é ${a} + ${b}?`,

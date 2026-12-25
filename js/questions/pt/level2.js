@@ -24,6 +24,18 @@ Que língua fala a maioria das pessoas no Brasil?|Português|Espanhol|Francês|I
 Junto a que país fica a Grande Barreira de Coral?|Austrália|México|Índia|África do Sul
 Qual é a capital da Grécia?|Atenas|Esparta|Salónica|Corinto
 Que arquipélago português fica mais perto de África?|Madeira|Açores|Berlengas|Baleares
+Qual é a capital da Áustria?|Viena|Berlim|Praga|Zurique
+Qual é a capital da Noruega?|Oslo|Estocolmo|Helsínquia|Copenhaga
+Qual é a capital do Egito?|Cairo|Alexandria|Tunes|Rabat
+Qual é a capital da Argentina?|Buenos Aires|Santiago|Lima|Montevideu
+Que rio passa por Paris?|Sena|Tamisa|Danúbio|Tejo
+Que rio chega ao mar junto a Lisboa?|Tejo|Douro|Ebro|Reno
+Que mar fica entre a Europa e África?|Mediterrâneo|Báltico|Caraíbas|Mar Negro
+Que montanhas separam Espanha de França?|Pirenéus|Alpes|Andes|Urais
+Em que país fica Veneza, a cidade dos canais?|Itália|Espanha|Grécia|Croácia
+Qual é o maior país da América do Sul?|Brasil|Argentina|Peru|Chile
+Qual é o maior continente?|Ásia|África|Europa|Antártida
+Que moeda partilham Portugal, Espanha e França?|Euro|Libra|Dólar|Iene
 `,
   hist: `
 Que navio se afundou em 1912 depois de bater num icebergue?|Titanic|Mayflower|Santa María|Cutty Sark
@@ -48,6 +60,18 @@ O que trouxe Johannes Gutenberg à Europa no século XV?|A impressão com caract
 Que império fundou Gengis Cão?|Império Mongol|Império Otomano|Império Romano|Império Persa
 A expedição de quem foi a primeira a dar a volta ao mundo?|Fernão de Magalhães|Cristóvão Colombo|Vasco da Gama|James Cook
 Em que país foi selada a Magna Carta em 1215?|Inglaterra|França|Espanha|Itália
+Que povo construiu o Pártenon, em Atenas?|Os Gregos antigos|Os Vikings|Os Astecas|Os Egípcios
+Em que século aconteceram as duas Guerras Mundiais?|Século XX|Século XIX|Século XVIII|Século XXI
+Segundo a lenda, que cidade foi fundada por Rómulo?|Roma|Atenas|Cartago|Troia
+Que líder romano foi morto nos idos de março?|Júlio César|Augusto|Nero|Adriano
+O que movia muitas fábricas na Revolução Industrial?|Máquinas a vapor|Painéis solares|Energia nuclear|Pilhas
+Que povo chegou à América do Norte, vindo da Escandinávia, há cerca de 1000 anos?|Os Vikings|Os Romanos|Os Mongóis|Os Gregos
+Por que país lutou Joana d'Arc?|França|Inglaterra|Espanha|Itália
+Que período da História é conhecido pelos castelos e cavaleiros?|Idade Média|Idade da Pedra|Era espacial|Idade do Bronze
+Que império tinha a capital em Cusco?|Império Inca|Império Asteca|Império Romano|Império Otomano
+Que inventor americano está ligado à primeira lâmpada prática?|Thomas Edison|Henry Ford|Alexander Graham Bell|Benjamin Franklin
+Quem escreveu um diário famoso enquanto estava escondida em Amesterdão?|Anne Frank|Marie Curie|Rosa Parks|Florence Nightingale
+Que missão levou as primeiras pessoas à superfície da Lua?|Apollo 11|Apollo 13|Sputnik 1|Voyager 2
 `,
   sci: `
 Qual é a fórmula química da água?|H2O|CO2|O2|NaCl
@@ -72,6 +96,18 @@ Quantos planetas tem o sistema solar?|Oito|Sete|Nove|Dez
 Que gás forma a maior parte do ar à nossa volta?|Azoto|Oxigénio|Dióxido de carbono|Hidrogénio
 Que cientista se associa à queda de uma maçã e à gravidade?|Isaac Newton|Galileu Galilei|Albert Einstein|Charles Darwin
 Como se chama o cientista que estuda as rochas?|Geólogo|Biólogo|Astrónomo|Botânico
+Qual é o planeta mais afastado do Sol?|Neptuno|Urano|Saturno|Marte
+Que instrumento regista os sismos?|Sismógrafo|Barómetro|Termómetro|Bússola
+A quantos graus Celsius congela a água?|0|10|32|100
+Como se chama a passagem lenta de um líquido a gás?|Evaporação|Condensação|Solidificação|Fusão
+Quantos dentes tem um adulto, contando os do siso?|32|20|24|40
+Que órgãos limpam o sangue e produzem a urina?|Os rins|Os pulmões|Os músculos|Os ouvidos
+De que são feitos todos os seres vivos?|De células|De cristais|De plástico|De metal
+Como se chama a energia de um objeto em movimento?|Energia cinética|Energia nuclear|Energia química|Energia luminosa
+O que causa sobretudo as marés?|A gravidade da Lua|O vento|Os vulcões submarinos|As baleias
+O que acontece num eclipse do Sol?|A Lua passa à frente do Sol|O Sol apaga-se|A Terra para de girar|Marte tapa a Lua
+Por que vitamina são famosas as laranjas?|Vitamina C|Vitamina D|Vitamina K|Vitamina B12
+Quantas cavidades tem o coração humano?|Quatro|Duas|Três|Seis
 `,
   art: `
 Quantas cordas tem um violino?|Quatro|Seis|Cinco|Oito
@@ -96,6 +132,18 @@ Quem pintou «O Grito»?|Edvard Munch|Gustav Klimt|Vincent van Gogh|Claude Monet
 Qual destas vozes é a mais aguda?|Soprano|Contralto|Tenor|Baixo
 De que país vem o pequeno poema chamado haiku?|Japão|China|Índia|Coreia
 Como se chama a arte de escrever com letra bonita?|Caligrafia|Coreografia|Cartografia|Cerâmica
+A que família de instrumentos pertence o violino?|Cordas|Metais|Percussão|Madeiras
+Quem escreveu os livros de Harry Potter?|J. K. Rowling|Roald Dahl|C. S. Lewis|Enid Blyton
+Quem escreveu A Pequena Sereia?|Hans Christian Andersen|Júlio Verne|Roald Dahl|Esopo
+Que compositor já escrevia música aos cinco anos?|Mozart|Wagner|Verdi|Ravel
+O que diz a palavra «piano» a um músico, quando está escrita na pauta?|Tocar baixinho|Tocar com força|Tocar depressa|Parar de tocar
+Em que cidade fica Hollywood?|Los Angeles|Nova Iorque|Chicago|Boston
+Que três cores de luz formam a imagem num ecrã?|Vermelho, verde e azul|Rosa, preto e branco|Laranja, roxo e castanho|Amarelo, cinzento e dourado
+Quem criou o Rato Mickey com Ub Iwerks?|Walt Disney|Steven Spielberg|Charlie Chaplin|Alfred Hitchcock
+Quem escreveu O Principezinho?|Antoine de Saint-Exupéry|Júlio Verne|Victor Hugo|Charles Perrault
+Quem escreveu A Volta ao Mundo em Oitenta Dias?|Júlio Verne|Mark Twain|Victor Hugo|Charles Dickens
+Qual destes instrumentos de cordas é o maior?|Contrabaixo|Violoncelo|Viola de arco|Violino
+Como se chamam as peças de cerâmica pintadas que cobrem muitas paredes em Portugal?|Azulejos|Mosaicos|Frescos|Murais
 `,
   sport: `
 Quantos jogadores tem uma equipa de basquetebol em campo?|5|6|7|11
@@ -120,6 +168,18 @@ Por que país corria o velocista Usain Bolt?|Jamaica|Estados Unidos|Quénia|Cana
 Quanto dura um jogo de futebol normal, sem prolongamento?|90 minutos|60 minutos|80 minutos|100 minutos
 Que peça de xadrez se move em L?|Cavalo|Bispo|Torre|Rainha
 De que país vem o sumo?|Japão|China|Mongólia|Tailândia
+Quantos minutos dura cada parte de um jogo de futebol?|45|30|40|60
+Quantos jogadores tem uma equipa de voleibol de praia?|2|4|6|5
+Em que país nasceu o judo?|Japão|China|Coreia|Brasil
+Em que desporto ficou famoso Michael Jordan?|Basquetebol|Basebol|Golfe|Boxe
+Quantos períodos tem um jogo de hóquei no gelo?|3|2|4|5
+Qual é, normalmente, o estilo de natação mais rápido?|Crol|Bruços|Costas|Mariposa
+Quantos pontos vale um lance livre no basquetebol?|1|2|3|5
+No ténis, como se chama bater a bola antes de ela tocar no chão?|Volley|Serviço|Set|Iguais
+Que cidade recebeu os Jogos Olímpicos de verão de 2016?|Rio de Janeiro|Londres|Pequim|Tóquio
+Quantos metros tem uma volta a uma pista de atletismo?|400|100|200|800
+Qual é a peça mais poderosa do xadrez?|A rainha|O rei|A torre|O bispo
+Em que país nasceu Cristiano Ronaldo?|Portugal|Espanha|Brasil|Itália
 `,
   nature: `
 Qual é o único grupo de mamíferos que voa de verdade?|Morcegos|Esquilos-voadores|Petauros-do-açúcar|Lémures
@@ -144,5 +204,17 @@ Onde vivem os ursos-polares selvagens?|No Ártico|Na Antártida|Na Patagónia|No
 O que comem principalmente os coalas?|Folhas de eucalipto|Bambu|Formigas|Bagas
 Que animal marinho costuma ter cinco braços e consegue regenerá-los?|Estrela-do-mar|Medusa|Caranguejo|Cavalo-marinho
 Como se chama o macho da ovelha?|Carneiro|Bode|Veado|Javali
+Como se chamam os animais que comem plantas e carne?|Omnívoros|Herbívoros|Carnívoros|Insetívoros
+Quantas patas tem um caranguejo, contando as pinças?|10|8|6|12
+Qual é o maior réptil vivo?|Crocodilo-marinho|Dragão-de-Komodo|Tartaruga-gigante|Iguana-verde
+Como se chama a longa viagem que muitas aves fazem todos os anos?|Migração|Hibernação|Polinização|Camuflagem
+Como se chama o cientista que estuda as plantas?|Botânico|Astrónomo|Geólogo|Químico
+Que aves põem os ovos mais pequenos?|Colibris|Pardais|Pombos|Corujas
+Que animal tem uma gravidez de cerca de 22 meses?|Elefante|Cavalo|Vaca|Cão
+A que grupo de animais pertencem as rãs?|Anfíbios|Répteis|Mamíferos|Peixes
+O que comem os bichos-da-seda?|Folhas de amoreira|Mel|Insetos pequenos|Casca de árvore
+Que gás libertam as plantas quando produzem alimento com a luz do Sol?|Oxigénio|Hélio|Azoto|Metano
+Que planta muito alta é, na verdade, uma espécie de erva?|Bambu|Cato|Feto|Pinheiro
+O que guarda um cato no seu caule grosso?|Água|Mel|Areia|Sementes
 `,
 };

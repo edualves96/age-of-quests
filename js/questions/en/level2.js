@@ -24,6 +24,18 @@ Which language do most people in Brazil speak?|Portuguese|Spanish|French|English
 Which country is the Great Barrier Reef next to?|Australia|Mexico|India|South Africa
 What is the capital of Greece?|Athens|Sparta|Thessaloniki|Corinth
 Which country has the cities of Porto and Lisbon?|Portugal|Spain|Italy|Brazil
+What is the capital of Austria?|Vienna|Berlin|Prague|Zurich
+What is the capital of Norway?|Oslo|Stockholm|Helsinki|Copenhagen
+What is the capital of Egypt?|Cairo|Alexandria|Tunis|Rabat
+What is the capital of Argentina?|Buenos Aires|Santiago|Lima|Montevideo
+Which river flows through Paris?|The Seine|The Thames|The Danube|The Tagus
+Which river reaches the sea next to Lisbon?|The Tagus|The Douro|The Ebro|The Rhine
+Which sea lies between Europe and Africa?|The Mediterranean|The Baltic|The Caribbean|The Black Sea
+Which mountains separate Spain from France?|The Pyrenees|The Alps|The Andes|The Urals
+In which country is Venice, the city of canals?|Italy|Spain|Greece|Croatia
+Which is the largest country in South America?|Brazil|Argentina|Peru|Chile
+Which is the largest continent?|Asia|Africa|Europe|Antarctica
+Which currency do Portugal, Spain and France share?|The euro|The pound|The dollar|The yen
 `,
   hist: `
 Which ship sank in 1912 after hitting an iceberg?|Titanic|Mayflower|Santa María|Cutty Sark
@@ -48,6 +60,18 @@ What did Johannes Gutenberg bring to Europe in the 1400s?|Printing with movable 
 Which empire did Genghis Khan found?|Mongol Empire|Ottoman Empire|Roman Empire|Persian Empire
 Whose expedition was the first to sail around the world?|Ferdinand Magellan|Christopher Columbus|Vasco da Gama|James Cook
 In which country was Magna Carta sealed in 1215?|England|France|Spain|Italy
+Which people built the Parthenon in Athens?|The ancient Greeks|The Vikings|The Aztecs|The Egyptians
+In which century did both World Wars take place?|The 20th|The 19th|The 18th|The 21st
+In legend, which city was founded by Romulus?|Rome|Athens|Carthage|Troy
+Which Roman leader was killed on the Ides of March?|Julius Caesar|Augustus|Nero|Hadrian
+What powered many factories in the Industrial Revolution?|Steam engines|Solar panels|Nuclear power|Batteries
+Which people reached North America from Scandinavia about 1,000 years ago?|The Vikings|The Romans|The Mongols|The Greeks
+Which country did Joan of Arc fight for?|France|England|Spain|Italy
+Which period of history is known for castles and knights?|The Middle Ages|The Stone Age|The Space Age|The Bronze Age
+Which empire had its capital at Cusco?|The Inca Empire|The Aztec Empire|The Roman Empire|The Ottoman Empire
+Which American inventor is linked with the first practical light bulb?|Thomas Edison|Henry Ford|Alexander Graham Bell|Benjamin Franklin
+Who wrote a famous diary while hiding in Amsterdam?|Anne Frank|Marie Curie|Rosa Parks|Florence Nightingale
+Which mission landed the first people on the Moon?|Apollo 11|Apollo 13|Sputnik 1|Voyager 2
 `,
   sci: `
 What is the chemical formula for water?|H2O|CO2|O2|NaCl
@@ -72,6 +96,18 @@ How many planets are in our solar system?|Eight|Seven|Nine|Ten
 Which gas makes up most of the air around us?|Nitrogen|Oxygen|Carbon dioxide|Hydrogen
 Which scientist is linked with a falling apple and gravity?|Isaac Newton|Galileo Galilei|Albert Einstein|Charles Darwin
 What do we call a scientist who studies rocks?|A geologist|A biologist|An astronomer|A botanist
+Which planet is the furthest from the Sun?|Neptune|Uranus|Saturn|Mars
+Which instrument records earthquakes?|A seismograph|A barometer|A thermometer|A compass
+At how many degrees Celsius does water freeze?|0|10|32|100
+What is it called when a liquid slowly turns into a gas?|Evaporation|Condensation|Freezing|Melting
+How many teeth does an adult have, counting the wisdom teeth?|32|20|24|40
+Which organs clean the blood and make urine?|The kidneys|The lungs|The muscles|The ears
+What are all living things made of?|Cells|Crystals|Plastic|Metal
+What is the energy of a moving object called?|Kinetic energy|Nuclear energy|Chemical energy|Light energy
+What mainly causes the tides?|The Moon's gravity|The wind|Underwater volcanoes|Whales
+What happens in a solar eclipse?|The Moon passes in front of the Sun|The Sun goes out|The Earth stops turning|Mars covers the Moon
+Which vitamin are oranges famous for?|Vitamin C|Vitamin D|Vitamin K|Vitamin B12
+How many chambers does a human heart have?|Four|Two|Three|Six
 `,
   art: `
 How many strings does a violin have?|Four|Six|Five|Eight
@@ -96,6 +132,18 @@ Who painted The Scream?|Edvard Munch|Gustav Klimt|Vincent van Gogh|Claude Monet
 Which is the highest of these singing voices?|Soprano|Alto|Tenor|Bass
 The short poem called a haiku comes from which country?|Japan|China|India|Korea
 What is the art of beautiful handwriting called?|Calligraphy|Choreography|Cartography|Ceramics
+Which family of instruments does the violin belong to?|Strings|Brass|Percussion|Woodwind
+Who wrote the Harry Potter books?|J. K. Rowling|Roald Dahl|C. S. Lewis|Enid Blyton
+Who wrote The Little Mermaid?|Hans Christian Andersen|Jules Verne|Roald Dahl|Aesop
+Which composer was already writing music at the age of five?|Mozart|Wagner|Verdi|Ravel
+What does "piano" tell a musician to do when it is written in the music?|Play softly|Play loudly|Play fast|Stop playing
+In which city is Hollywood?|Los Angeles|New York|Chicago|Boston
+Which three colours of light make up the picture on a screen?|Red, green and blue|Pink, black and white|Orange, purple and brown|Yellow, grey and gold
+Who created Mickey Mouse with Ub Iwerks?|Walt Disney|Steven Spielberg|Charlie Chaplin|Alfred Hitchcock
+Who wrote The Little Prince?|Antoine de Saint-Exupéry|Jules Verne|Victor Hugo|Charles Perrault
+Who wrote Around the World in Eighty Days?|Jules Verne|Mark Twain|Victor Hugo|Charles Dickens
+Which of these string instruments is the largest?|Double bass|Cello|Viola|Violin
+What are the blue and white painted tiles on many Portuguese walls called?|Azulejos|Mosaics|Frescoes|Murals
 `,
   sport: `
 How many players does a basketball team have on court?|5|6|7|11
@@ -120,6 +168,18 @@ Which country did sprinter Usain Bolt run for?|Jamaica|United States|Kenya|Canad
 How long is a normal football (soccer) match, without extra time?|90 minutes|60 minutes|80 minutes|100 minutes
 Which chess piece moves in an L shape?|Knight|Bishop|Rook|Queen
 Sumo wrestling comes from which country?|Japan|China|Mongolia|Thailand
+How many minutes does each half of a football match last?|45|30|40|60
+How many players are in a beach volleyball team?|2|4|6|5
+In which country did judo begin?|Japan|China|Korea|Brazil
+In which sport did Michael Jordan become famous?|Basketball|Baseball|Golf|Boxing
+How many periods are there in an ice hockey match?|3|2|4|5
+Which is usually the fastest swimming stroke?|Front crawl|Breaststroke|Backstroke|Butterfly
+How many points is a free throw worth in basketball?|1|2|3|5
+In tennis, what is hitting the ball before it bounces called?|A volley|A serve|A set|A deuce
+Which city hosted the 2016 Summer Olympics?|Rio de Janeiro|London|Beijing|Tokyo
+How many metres is one lap of a standard athletics track?|400|100|200|800
+Which is the most powerful piece in chess?|The queen|The king|The rook|The bishop
+In which country was Cristiano Ronaldo born?|Portugal|Spain|Brazil|Italy
 `,
   nature: `
 Which is the only group of mammals that can truly fly?|Bats|Flying squirrels|Sugar gliders|Lemurs
@@ -144,5 +204,17 @@ Where do wild polar bears live?|The Arctic|Antarctica|Patagonia|The Himalayas
 What do koalas mainly eat?|Eucalyptus leaves|Bamboo|Ants|Berries
 Which sea creature usually has five arms and can regrow them?|Starfish|Jellyfish|Crab|Seahorse
 What is a male red deer called?|A stag|A ram|A boar|A gander
+What do we call animals that eat both plants and meat?|Omnivores|Herbivores|Carnivores|Insectivores
+How many legs does a crab have, counting its claws?|10|8|6|12
+Which is the largest living reptile?|Saltwater crocodile|Komodo dragon|Giant tortoise|Green iguana
+What do we call the long journey many birds make every year?|Migration|Hibernation|Pollination|Camouflage
+What do we call a scientist who studies plants?|A botanist|An astronomer|A geologist|A chemist
+Which birds lay the smallest eggs?|Hummingbirds|Sparrows|Pigeons|Owls
+Which animal is pregnant for about 22 months?|Elephant|Horse|Cow|Dog
+Which group of animals do frogs belong to?|Amphibians|Reptiles|Mammals|Fish
+What do silkworms eat?|Mulberry leaves|Honey|Small insects|Tree bark
+Which gas do plants release when they make food in sunlight?|Oxygen|Helium|Nitrogen|Methane
+Which very tall plant is actually a kind of grass?|Bamboo|Cactus|Fern|Pine
+What does a cactus store in its thick stem?|Water|Honey|Sand|Seeds
 `,
 };

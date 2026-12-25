@@ -152,6 +152,8 @@ summary:hover { background: #e0e7ee; }
 details p { padding: 2px 14px 14px; }
 h2:focus-visible { outline: none; box-shadow: none; } /* focused only so screen readers start there */
 .game { grid-template-columns: 64px 1fr; gap: 14px; align-items: center; background: var(--well); border-radius: 12px; padding: 12px; }
+.game .btn { grid-column: 1 / -1; min-height: 46px; padding-block: 8px 12px; }
+.game .btn:active { padding-block: 10px; }
 .game img, .game > span { width: 64px; height: 64px; border-radius: 12px; }
 .game > span { display: grid; place-items: center; border: 3px dashed #b3bfca; color: var(--soft); font-size: 1.7rem; font-weight: 800; }
 .title { font-size: clamp(1.9rem, 9vw, 2.5rem); line-height: 1; letter-spacing: -.035em; }

@@ -24,6 +24,18 @@ Qual é a montanha mais alta de Portugal?|Pico|Serra da Estrela|Pico Ruivo|Gerê
 O que dá origem a um lago em forma de ferradura?|Um meandro de rio abandonado|Uma cratera vulcânica|Uma gruta que ruiu|Um porto bloqueado
 Entre que dois países fica o Tampão de Darién?|Panamá e Colômbia|México e Guatemala|Costa Rica e Nicarágua|Venezuela e Guiana
 Que mar não tem nenhuma costa terrestre?|Mar dos Sargaços|Mar de Coral|Mar da Tasmânia|Mar de Aral
+Qual é a capital do Cazaquistão?|Astana|Almaty|Tashkent|Bishkek
+Qual é a capital da Mongólia?|Ulan Bator|Astana|Harbin|Irkutsk
+Qual é a capital do Senegal?|Dacar|Bamaco|Banjul|Conacri
+Que país tem três capitais?|África do Sul|Suíça|Brasil|Austrália
+Que estreito separa Java de Samatra?|Estreito de Sunda|Estreito de Malaca|Estreito de Lombok|Estreito de Macáçar
+Em que fossa fica o ponto mais fundo dos oceanos?|Fossa das Marianas|Fossa de Porto Rico|Fossa de Java|Fossa de Tonga
+Em que país fica Tombuctu?|Mali|Níger|Chade|Mauritânia
+Qual é o rio mais comprido da Ásia?|Yangtzé|Mekong|Ganges|Rio Amarelo
+Monróvia é a capital de que país?|Libéria|Serra Leoa|Gana|Gâmbia
+Qual é o maior país do mundo sem costa oceânica?|Cazaquistão|Mongólia|Chade|Bolívia
+Que mar, cada vez mais pequeno, fica entre o Cazaquistão e o Usbequistão?|Mar de Aral|Mar Morto|Mar de Azov|Mar Vermelho
+O Pico Ruivo é o ponto mais alto de que ilha?|Madeira|São Miguel|Terceira|Porto Santo
 `,
   hist: `
 A que guerra pôs fim a Paz de Vestefália, em 1648?|Guerra dos Trinta Anos|Guerra dos Cem Anos|Guerra dos Sete Anos|Guerra das Rosas
@@ -48,6 +60,18 @@ Quem protegeu o Édito de Nantes, de 1598?|Os huguenotes|Os jesuítas|Os cátaro
 Em que ano começou a construção do Muro de Berlim?|1961|1949|1953|1968
 Em que país ocorreu a Rebelião Taiping?|China|Japão|Coreia|Vietname
 Em que ano destruiu um grande terramoto boa parte de Lisboa?|1755|1666|1812|1703
+Que tratado de 1992 criou a União Europeia?|Tratado de Maastricht|Tratado de Roma|Tratado de Lisboa|Tratado de Nice
+Quem foi o primeiro rei de Portugal?|D. Afonso Henriques|D. Dinis|D. João I|D. Sancho I
+Em que batalha de 1385 venceu Portugal os Castelhanos?|Aljubarrota|Ourique|Alcácer-Quibir|Toro
+Que imperador legalizou o cristianismo com o Édito de Milão?|Constantino|Nero|Diocleciano|Trajano
+Que dinastia chinesa construiu a Cidade Proibida?|Ming|Qing|Han|Tang
+Em que ano foi dissolvida a União Soviética?|1991|1989|1993|1985
+Que sultão conquistou Constantinopla?|Maomé II|Solimão, o Magnífico|Selim I|Osman I
+Onde se realizou o congresso que redesenhou o mapa da Europa em 1814 e 1815?|Viena|Berlim|Paris|Genebra
+Que mulher governou o Egito como faraó e construiu um templo em Deir el-Bahari?|Hatchepsut|Nefertiti|Cleópatra VII|Nefertari
+Quem comandou os Normandos na Batalha de Hastings?|Guilherme, o Conquistador|Haroldo Godwinson|Ricardo Coração de Leão|Haroldo Hardrada
+Que ministro dirigiu a reconstrução de Lisboa depois do terramoto de 1755?|Marquês de Pombal|Conde da Ericeira|Duque de Saldanha|Fontes Pereira de Melo
+Que rei dos Francos foi coroado imperador em Roma no ano 800?|Carlos Magno|Clóvis|Pepino, o Breve|Hugo Capeto
 `,
   sci: `
 Que elemento tem o símbolo W?|Tungsténio|Estanho|Titânio|Vanádio
@@ -72,6 +96,18 @@ Que metal é mais abundante na crosta terrestre?|Alumínio|Ferro|Cobre|Magnésio
 Para que serve sobretudo o CRISPR?|Editar genes|Datar rochas|Dividir átomos|Mapear o fundo do mar
 Em que laboratório foi descoberto o bosão de Higgs?|CERN|Fermilab|Los Alamos|Bell Labs
 Que escala de temperatura começa no zero absoluto?|Kelvin|Celsius|Fahrenheit|Réaumur
+Que elemento tem o símbolo K?|Potássio|Crípton|Cálcio|Fósforo
+Que partícula transporta a força eletromagnética?|Fotão|Gluão|Bosão W|Neutrino
+Que parte da célula produz as proteínas?|Ribossoma|Lisossoma|Nucléolo|Vacúolo
+Quem publicou em 1869 uma tabela periódica com espaços para elementos por descobrir?|Dmitri Mendeleev|Antoine Lavoisier|John Dalton|Ernest Rutherford
+Quantas partículas há, aproximadamente, numa mole?|6,02 × 10²³|3,14 × 10¹⁵|9,81 × 10¹²|1,60 × 10¹⁹
+Que planeta roda quase deitado?|Urano|Neptuno|Saturno|Marte
+Qual é a proteína mais abundante no corpo humano?|Colagénio|Queratina|Insulina|Miosina
+Que lei relaciona a tensão, a corrente e a resistência elétrica?|Lei de Ohm|Lei de Faraday|Lei de Hooke|Lei de Kepler
+Quem descobriu a radioatividade em sais de urânio em 1896?|Henri Becquerel|Wilhelm Röntgen|J. J. Thomson|Max Planck
+Como se chama o estudo dos fungos?|Micologia|Ficologia|Virologia|Citologia
+Que ácido forte produz o estômago humano?|Ácido clorídrico|Ácido sulfúrico|Ácido nítrico|Ácido cítrico
+Que molécula leva os aminoácidos até ao ribossoma?|ARN de transferência|ARN mensageiro|ADN|ATP
 `,
   art: `
 Quem pintou «As Meninas»?|Diego Velázquez|Francisco de Goya|El Greco|Bartolomé Murillo
@@ -96,6 +132,18 @@ Quem compôs o «Bolero»?|Maurice Ravel|Claude Debussy|Georges Bizet|Erik Satie
 Que artista é mais conhecido pelos seus móbiles suspensos?|Alexander Calder|Alberto Giacometti|Henry Moore|Constantin Brancusi
 Quem guia Dante pelo Inferno na «Divina Comédia»?|Virgílio|Homero|Beatriz|Ovídio
 Quem escreveu «Middlemarch»?|George Eliot|Jane Austen|Charlotte Brontë|Elizabeth Gaskell
+Quem escreveu Ensaio sobre a Cegueira?|José Saramago|António Lobo Antunes|Jorge Amado|Miguel Torga
+Quem pintou A Jangada da Medusa?|Théodore Géricault|Eugène Delacroix|Jacques-Louis David|Gustave Courbet
+Quem compôs as Variações Goldberg?|Johann Sebastian Bach|Georg Friedrich Händel|Joseph Haydn|Franz Schubert
+Quem escreveu Madame Bovary?|Gustave Flaubert|Honoré de Balzac|Stendhal|Marcel Proust
+Quem realizou e protagonizou Citizen Kane - O Mundo a Seus Pés?|Orson Welles|John Ford|Billy Wilder|Frank Capra
+Quem pintou American Gothic?|Grant Wood|Edward Hopper|Andrew Wyeth|Jackson Pollock
+Quem desenhou a Casa da Cascata, construída sobre uma queda de água?|Frank Lloyd Wright|Le Corbusier|Mies van der Rohe|Oscar Niemeyer
+Quem esculpiu O Êxtase de Santa Teresa?|Gian Lorenzo Bernini|Donatello|Antonio Canova|Benvenuto Cellini
+Quem escreveu A Terra Devastada?|T. S. Eliot|W. B. Yeats|Ezra Pound|W. H. Auden
+Quem pintou A Escola de Atenas?|Rafael|Ticiano|Caravaggio|Leonardo da Vinci
+Em que ópera de Puccini se canta a ária Nessun dorma?|Turandot|Tosca|La Bohème|Madama Butterfly
+Quem realizou Os Sete Samurais?|Akira Kurosawa|Yasujirō Ozu|Hayao Miyazaki|Kenji Mizoguchi
 `,
   sport: `
 Que localidade recebeu os primeiros Jogos Olímpicos de inverno, em 1924?|Chamonix|St. Moritz|Lake Placid|Oslo
@@ -120,6 +168,18 @@ Quantos jogadores tem em campo uma equipa de polo a cavalo?|4|5|6|7
 Quem foi o primeiro a correr uma milha em menos de quatro minutos?|Roger Bannister|John Landy|Sebastian Coe|Paavo Nurmi
 Que distância há entre os wickets num campo de críquete?|Cerca de 20 metros|Cerca de 10 metros|Cerca de 30 metros|Cerca de 40 metros
 Quem ganhou os quatro torneios do Grand Slam e o ouro olímpico no ténis em 1988?|Steffi Graf|Martina Navratilova|Chris Evert|Monica Seles
+Que país ganhou o primeiro Mundial de futebol feminino, em 1991?|Estados Unidos|Noruega|Alemanha|China
+Que cidade recebeu os Jogos Olímpicos de verão de 1968?|Cidade do México|Munique|Montreal|Roma
+Que clube ganhou as cinco primeiras Taças dos Campeões Europeus?|Real Madrid|Benfica|AC Milan|Barcelona
+Que atleta portuguesa ganhou a maratona nos Jogos Olímpicos de 1988?|Rosa Mota|Fernanda Ribeiro|Aurora Cunha|Manuela Machado
+Em que ano ganhou Carlos Lopes a maratona olímpica?|1984|1976|1980|1988
+Quantos pontos vale a bola preta no snooker?|7|5|6|10
+Que país representava o tenista Björn Borg?|Suécia|Dinamarca|Noruega|Alemanha
+Que homem deu o nome ao troféu do Mundial de futebol usado até 1970?|Jules Rimet|Pierre de Coubertin|Henri Delaunay|Stanley Rous
+Que abertura de xadrez começa com 1.e4 c5?|Defesa Siciliana|Defesa Francesa|Ruy López|Gambito de Dama
+Em que desporto se disputa a Taça Stanley?|Hóquei no gelo|Basebol|Basquetebol|Lacrosse
+Que país ganhou o Euro 2004?|Grécia|Portugal|França|República Checa
+Em que cidade correu Usain Bolt os 100 metros em 9,58 segundos?|Berlim|Pequim|Londres|Rio de Janeiro
 `,
   nature: `
 Por que outro nome são conhecidos os tardígrados?|Ursos-d'água|Porcos-do-mar|Pulgas-da-areia|Ratos-do-rio
@@ -144,5 +204,17 @@ Que animal produz o âmbar-cinzento?|Cachalote|Ostra|Lontra-marinha|Morsa
 Como dizem as abelhas umas às outras onde há alimento?|Com uma dança|Deixando penas|Mudando de cor|A bater nas folhas
 De que país é originária a ginkgo?|China|Canadá|Chile|Egito
 Qual destes é um cefalópode?|Choco|Estrela-do-mar|Medusa|Pepino-do-mar
+Como se chamam os seres vivos que produzem o seu próprio alimento?|Autotróficos|Heterotróficos|Parasitas|Saprófitas
+A que ordem pertencem as borboletas?|Lepidópteros|Coleópteros|Dípteros|Himenópteros
+Qual é o parente vivo mais próximo do ocapi?|A girafa|A zebra|O cavalo|A anta
+Em que ilha viveram os últimos tilacinos conhecidos?|Tasmânia|Nova Zelândia|Madagáscar|Bornéu
+Que ave viva tem a maior envergadura de asas?|Albatroz-errante|Condor-dos-andes|Águia-real|Pelicano-branco
+O que come sobretudo o lince-ibérico?|Coelhos|Peixes|Rãs|Javalis
+Qual é o nome científico do sobreiro?|Quercus suber|Quercus robur|Olea europaea|Pinus pinea
+Como se chama a perda de vapor de água pelas folhas?|Transpiração|Respiração|Germinação|Osmose
+Que mamífero está coberto de verdadeiras escamas?|Pangolim|Tatu|Ouriço-cacheiro|Porco-formigueiro
+A que filo pertencem as estrelas-do-mar e os ouriços-do-mar?|Equinodermes|Moluscos|Artrópodes|Cnidários
+Um líquen é uma parceria entre um fungo e o quê?|Uma alga|Um musgo|Um feto|Um inseto
+Como se chamam os animais mais ativos ao amanhecer e ao anoitecer?|Crepusculares|Noturnos|Diurnos|Sedentários
 `,
 };
