@@ -25,6 +25,7 @@ Then open http://localhost:4310. Node is the only requirement; there is nothing 
 | Name of the installed app | `manifest.pt.webmanifest` and `manifest.webmanifest` (and `app` in `js/lang/`) |
 | Questions (`question \| right \| wrong \| wrong \| wrong`) | `js/questions/pt/` and `js/questions/en/`, `level1.js` (easiest) to `level4.js` (hardest) |
 | Every word of the web pages: home, FAQ, how to play, About us, Privacy, and what Google shows | `site/pt.js` and `site/en.js`, then `npm run release` |
+| Which questions are on the page of questions and answers | `site/questions.js`, then `npm run release` |
 | Every other word inside the games | `js/lang/pt.js` and `js/lang/en.js` |
 | Clubs, salaries, stars, length of a match, and the prices of the looks in Tactical Knowledge | `js/football/config.js` |
 | How the web pages are put together, and a new game on the home page | `tools/pages.js`, with the look in `css/site.css` |
@@ -69,7 +70,7 @@ A free Supabase project is paused after about a week with little use, and comes 
 
 `/statistics/` shows how many visits there are, from which countries, how people got here, and which games they open. No page links to it, and it only opens with a secret code. To set it up:
 
-1. In the SQL Editor of the same Supabase project, paste all of `database/statistics.sql` and run it once, after `database/ranking.sql`.
+1. In the SQL Editor of the same Supabase project, paste all of `database/statistics.sql` and run it once, after `database/ranking.sql`. Then do the same with `database/statistics-2.sql`.
 2. Copy the code it shows at the end to a safe place. Only its fingerprint is saved, so it cannot be read again. If you lose it, run only the last part of the file again ("Your secret code"): it makes a new one, and the old one stops working.
 
 Each visit adds one to a few totals of the day (`js/visit.js`). There is no list of visits, nothing is left on the visitor's device, and nothing tells people apart, so the numbers are visits and not people. The country comes from the time zone of the device. These are not counted: reloads, going from page to page, robots, browsers that ask not to be tracked, some ad blockers, and any device where the statistics page remembers your code.

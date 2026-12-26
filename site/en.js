@@ -1,5 +1,6 @@
 // Every word of the web pages in English. The words inside the games are in js/lang/en.js.
 // After a change here, run: npm run release
+// [these words|learn] become a link to the page "learn" of the same language.
 
 import { BANDS, LINKS, POINTS, RULES } from '../js/config.js';
 import { MATCH, STARS, STARS_NEEDED } from '../js/football/config.js';
@@ -57,14 +58,16 @@ export default {
   pages: {
     home: {
       slug: '',
-      title: 'Free Trivia Games With No Ads | Game With Knowledge',
-      description: 'Two calm trivia games for ages 6 and up. Build a town or make it in football by answering questions. Free, with no ads and no accounts, even offline.',
-      heading: 'Trivia games where what you know takes you further',
-      intro: 'Build a town or make it in football, one question at a time. Free, with no ads and no hurry, for ages 6 and up.',
+      title: 'Free General Knowledge Games Online | Game With Knowledge',
+      description: 'Free educational games for ages 6 and up. Build a town or make it in football by answering general knowledge questions. No ads, no accounts, even offline.',
+      heading: 'General knowledge games where what you know takes you further',
+      intro: 'Build a town or make it in football, one question at a time. Free educational games, with no ads and no hurry, for ages 6 and up.',
       picture: 'A town on a green hill, with peg-doll villagers playing football beside it.',
       faq: 'Frequently asked questions',
       questions: [
         ['Is it really free?', 'Yes. There is nothing to buy and there are no ads.'],
+        ['Are these educational games?', 'Yes. You practise geography, history, science, art, sport, nature and sums while you play. See [what each age learns|learn].'],
+        ['What are the questions like?', 'They go from very easy to really hard. Here are [100 of them, with the answers|questions].'],
         ['Can I change how hard the questions are?', 'Yes, in the menu of each game, by choosing another age. That starts the game from the beginning.'],
         ['Do the two games share questions?', 'They use the same ones, but each game first gives you those you have not seen in either of them.'],
         ['Can I play on another device?', 'Your town, yes. In the menu of Age of Quests, “Get my code” turns it into a code. On the other device, choose “I have a code” and paste it. Your name and your points, and for now your football career, stay on the device where you started.'],
@@ -79,12 +82,13 @@ export default {
 
     town: {
       slug: 'city-building-game/', label: 'Age of Quests',
-      title: 'Age of Quests: Build a City by Answering Trivia',
-      description: 'A calm city-building game played with trivia. Every building starts with a question, from the Dark Age to the Imperial Age. Free, no ads, ages 6 and up.',
-      heading: 'Age of Quests: build a city with what you know',
+      title: 'Age of Quests: a Free Online City-Building Quest Game',
+      description: 'Build a city from the Dark Age to the Imperial Age. Every step is a quest: a general knowledge question. Free to play online, no ads, ages 6 and up.',
+      heading: 'Age of Quests: a quest game where you build a city',
       intro: 'You begin with a hall and an empty field. Each right answer starts a building, makes it better or takes your town into the next Age.',
       sections: [
         ['How do I play?', 'Tap a plot, choose Build and answer a question. Get it right and the work starts. Buildings make resources, and with those you build more, evolve what you have and advance to the next Age.'],
+        ['What are the quests?', 'Everything you want for your town: a new building, a better one, more soldiers, a hunt, a raid or the next Age. For each one you answer a general knowledge question, and in a raid, three.'],
         ['The four Ages', 'Your town grows from the Dark Age to the Feudal Age, the Castle Age and the Imperial Age. Each one brings new buildings and another hour of the day, until the Great Library opens and your city is complete.'],
         ['What are the soldiers for?', 'For fetching more resources. In the Barracks, each right answer trains more soldiers. Send them hunting for grain, or, from the Feudal Age on, raiding enemies. Nobody ever attacks your town.'],
         ['How long does a building take?', `${RULES.buildMinutes} minutes. While you wait you can answer more questions: a right answer takes ${RULES.speedUpRight * 100}% off that time, and a wrong one adds ${RULES.slowDownWrong * 100}%.`],
@@ -96,12 +100,13 @@ export default {
 
     football: {
       slug: 'football-game/', label: words.football.title,
-      title: 'Tactical Knowledge: a Football Game Played With Trivia',
-      description: 'Take a football player from a village team to the Planet Cup. Every pass, tackle and shot is a trivia question. Free, with no ads, for ages 6 and up.',
-      heading: 'Tactical Knowledge: a football career built on right answers',
+      title: 'Tactical Knowledge: a Free Football Quiz Game Online',
+      description: 'Take a football player from a village team to the Planet Cup. Every pass, tackle and shot is a quiz question. Free online, with no ads, for ages 6 and up.',
+      heading: 'Tactical Knowledge: a football quiz game where right answers score',
       intro: 'You begin on a muddy village pitch. Right answers move the ball, score goals and win it back, and good matches bring better clubs.',
       sections: [
         ['How do I play a match?', `A match has ${MATCH.questions} questions and no clock. With the ball, choose who to pass to: each side has its own subject. A right answer takes the ball closer to their goal, and near the goal it is a goal. A wrong one gives the ball to the other team, and then a right answer wins it back. If you miss ${MATCH.theirSteps} in a row while they have it, they score.`],
+        ['Are the questions about football?', 'Some are, but most are not. They are general knowledge: geography, history, science, art and music, sport, nature and numbers. Before each pass you choose between two subjects.'],
         ['How do I get to a better club?', `With stars. A win is worth ${STARS.win}, a draw ${STARS.draw} and a loss ${STARS.loss}, so you always move forward. At ${STARS_NEEDED} stars a better club invites you. After four clubs comes the national team, and with it the Planet Cup.`],
         ['What are the coins for?', 'For the looks of your player: hair, boots and goal celebrations. They never help you win.'],
         ['What if I lose a match in the cup?', 'You play it again, and your team helps you a little more each time.'],
@@ -110,10 +115,40 @@ export default {
       ],
     },
 
+    learn: {
+      slug: 'educational-games/', label: 'Educational games',
+      title: 'Free Educational Games Online for Kids and Adults',
+      description: 'Free online educational games for ages 6 to 9, 10 to 13, 14 to 17 and adults. Practise geography, history, science, sums and more. No ads, no accounts.',
+      heading: 'Free educational games for kids and adults',
+      intro: 'Two games that turn general knowledge into a town or a football career. Choose an age, and the questions change to match.',
+      sections: [
+        ['Educational games for ages 6 to 9', 'Short questions in simple words, about animals, the body, colours and countries, and small sums. For example: “How many legs does a spider have?”'],
+        ['Educational games for ages 10 to 13', 'Capitals, planets, explorers, instruments and sums that need a little more thought. For example: “Which planet is closest to the Sun?”'],
+        ['Educational games for ages 14 to 17', 'Closer to what you study at school, from chemistry to revolutions and great painters. For example: “In which year did the French Revolution begin?”'],
+        ['Educational games for adults', 'For anyone who likes a challenge. For example: “Which hormone lowers blood sugar?” You can try [100 questions of every level|questions], with the answers.'],
+        ['What do you practise?', 'Geography, history, science, art and music, sport, nature and mental maths. You also practise reading carefully and planning ahead: what to build next, or which subject to choose for a pass.'],
+        ['What happens after a wrong answer?', 'The game shows the right one and you carry on. No clock is running, so there is time to think, or to look for the answer together.'],
+        ['In the classroom', 'The games open in the browser of a computer, tablet or phone, and there is nothing to sign up for. A football match takes about 4 minutes, so it fits at the end of a lesson. Once opened, the games also work without internet.'],
+        ['For parents', 'There is nothing to buy, there are no ads and players cannot write to each other. The ranking only shows random names. Read [what we keep and what we do not|privacy].'],
+      ],
+    },
+
+    questions: {
+      slug: 'general-knowledge-questions/', label: 'Questions and answers',
+      title: '100 General Knowledge Questions With Answers, by Age',
+      description: 'General knowledge questions with answers for kids, teenagers and adults, from easy to hard: geography, history, science, art, sport and nature.',
+      heading: '100 general knowledge questions with answers',
+      intro: 'From easy to hard, for a quiz at home, in class or in the car. Tap a question to see the answer.',
+      groups: ['Easy questions for kids, ages 6 to 9', 'Questions for kids, ages 10 to 13', 'Questions for teenagers, ages 14 to 17', 'Hard questions for adults'],
+      jump: 'Choose a level', subject: 'General knowledge',
+      more: questions => ['Want more questions?', `These 100 come from our two free games, which have more than ${questions}, and number puzzles too. There you choose between four answers, and each right one builds a town or moves the ball. See [the games|learn].`],
+      play: 'Play with these questions',
+    },
+
     about: {
       slug: 'about/', label: 'About us',
       title: 'About Us | Game With Knowledge',
-      description: 'Who makes Game With Knowledge and why: small, calm trivia games with nothing to buy, no ads and all of the code out in the open for curious kids.',
+      description: 'Who makes Game With Knowledge and why: small, calm educational games with nothing to buy, no ads and all of the code out in the open for curious kids.',
       heading: 'About us',
       intro: 'Game With Knowledge is a place for small, calm games where you get ahead with what you know, and with what you learn along the way.',
       sections: [

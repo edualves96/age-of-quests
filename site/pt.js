@@ -1,5 +1,6 @@
 // Todas as palavras das páginas em português de Portugal. As dos jogos estão em js/lang/pt.js.
 // Depois de mudar alguma coisa aqui, corre: npm run release
+// [estas palavras|learn] passam a ser uma ligação para a página "learn" na mesma língua.
 
 import { BANDS, LINKS, POINTS, RULES } from '../js/config.js';
 import { MATCH, STARS, STARS_NEEDED } from '../js/football/config.js';
@@ -57,14 +58,16 @@ export default {
   pages: {
     home: {
       slug: '',
-      title: 'Jogos de perguntas grátis | Joga com o Conhecimento',
-      description: 'Dois jogos calmos de cultura geral, a partir dos 6 anos. Constrói uma vila ou faz carreira no futebol a responder a perguntas. Grátis, sem anúncios nem registo.',
-      heading: 'Jogos de perguntas em\u00a0que o\u00a0que\u00a0sabes te leva mais longe',
-      intro: 'Constrói uma vila ou faz carreira no futebol, uma pergunta de cada vez. Grátis, sem anúncios e sem pressa, a partir dos 6 anos.',
+      title: 'Jogos de cultura geral grátis | Joga com o Conhecimento',
+      description: 'Jogos educativos online e grátis, a partir dos 6 anos. Constrói uma vila ou faz carreira no futebol com perguntas de cultura geral. Sem anúncios nem registo.',
+      heading: 'Jogos de cultura geral em\u00a0que o\u00a0que\u00a0sabes te leva mais longe',
+      intro: 'Constrói uma vila ou faz carreira no futebol, uma pergunta de cada vez. Jogos educativos grátis, sem anúncios e sem pressa, a partir dos 6 anos.',
       picture: 'Uma vila numa colina verde, com bonecos de madeira a jogar à bola ao lado.',
       faq: 'Perguntas frequentes',
       questions: [
         ['É mesmo grátis?', 'Sim. Não há nada para comprar e não há anúncios.'],
+        ['São jogos educativos?', 'Sim. Enquanto jogas, treinas geografia, história, ciência, arte, desporto, natureza e contas. Vê [o que se aprende em cada idade|learn].'],
+        ['Como são as perguntas?', 'Vão das muito fáceis às mesmo difíceis. Vê aqui [100 delas, com as respostas|questions].'],
         ['Posso mudar a dificuldade das perguntas?', 'Sim, no menu de cada jogo, ao escolher outra idade. Nesse caso, esse jogo começa do princípio.'],
         ['As perguntas são as mesmas nos dois jogos?', 'São, mas cada jogo dá-te primeiro as que ainda não viste em nenhum deles.'],
         ['Posso jogar noutro dispositivo?', 'A tua vila, sim. No menu do Age of Quests, «Ver o meu código» transforma-a num código. No outro dispositivo, escolhe «Tenho um código» e cola-o. O teu nome, os teus pontos e, para já, a carreira de futebol ficam no dispositivo onde começaste.'],
@@ -79,12 +82,13 @@ export default {
 
     town: {
       slug: 'jogo-de-construir-cidades/', label: 'Age of Quests',
-      title: 'Age of Quests: jogo de construir cidades com perguntas',
-      description: 'Um jogo calmo de construir cidades com perguntas de cultura geral, da Idade das Trevas à Idade Imperial. Grátis, sem anúncios, a partir dos 6 anos.',
-      heading: 'Age of Quests: constrói uma cidade com o que sabes',
+      title: 'Age of Quests: jogo de construir cidades online grátis',
+      description: 'Um jogo de construir cidades em que cada passo é uma missão: uma pergunta de cultura geral. Grátis, online, sem anúncios, a partir dos 6 anos.',
+      heading: 'Age of Quests: um jogo de construir cidades com missões',
       intro: 'Começas com uma casa e um campo vazio. Cada resposta certa dá início a uma obra, melhora um edifício ou leva a tua vila à Idade seguinte.',
       sections: [
         ['Como se joga?', 'Toca num terreno, escolhe Construir e responde a uma pergunta. Se acertares, a obra começa. Os edifícios produzem recursos, e com eles constróis mais, melhoras o que já tens e avanças de Idade.'],
+        ['Quais são as missões?', 'Tudo o que quiseres para a tua vila: um edifício novo, um melhor, mais soldados, uma caçada, um ataque ou a Idade seguinte. Para cada uma respondes a uma pergunta de cultura geral e, num ataque, a três.'],
         ['As quatro Idades', `A tua vila cresce da ${words.ages[0]} à ${words.ages[1]}, à ${words.ages[2]} e à ${words.ages[3]}. Cada uma traz novos edifícios e outra hora do dia, até a Grande Biblioteca abrir e a tua cidade ficar completa.`],
         ['Para que servem os soldados?', 'Para trazerem mais recursos. No Quartel, cada resposta certa treina mais soldados. Envia-os à caça, para trazerem cereal, ou, a partir da Idade Feudal, ao ataque a inimigos. Ninguém ataca a tua vila.'],
         ['Quanto tempo demora uma obra?', `${RULES.buildMinutes} minutos. Enquanto esperas, podes responder a mais perguntas: uma resposta certa tira ${RULES.speedUpRight * 100}% desse tempo e uma errada acrescenta ${RULES.slowDownWrong * 100}%.`],
@@ -96,12 +100,13 @@ export default {
 
     football: {
       slug: 'jogo-de-futebol/', label: words.football.title,
-      title: 'Conhecimento Tático: jogo de futebol com perguntas',
-      description: 'Leva um jogador da equipa da aldeia à Taça do Planeta. Cada passe, cada corte e cada remate é uma pergunta. Grátis, sem anúncios, a partir dos 6 anos.',
-      heading: 'Conhecimento Tático: uma carreira no futebol feita de respostas certas',
+      title: 'Conhecimento Tático: quiz de futebol online grátis',
+      description: 'Leva um jogador da equipa da aldeia à Taça do Planeta. Cada passe, corte e remate é uma pergunta de quiz. Grátis, online, sem anúncios, a partir dos 6 anos.',
+      heading: 'Conhecimento Tático: um quiz de futebol em que as respostas certas dão golos',
       intro: 'Começas num campo enlameado de aldeia. As respostas certas fazem avançar a bola, marcam golos e recuperam-na, e os bons jogos trazem clubes melhores.',
       sections: [
         ['Como se joga uma partida?', `Um jogo tem ${MATCH.questions} perguntas e não tem relógio. Com a bola, escolhes a quem passar: cada lado tem o seu tema. Uma resposta certa aproxima a bola da baliza deles e, perto da baliza, é golo. Uma errada dá a bola à outra equipa, e aí uma resposta certa recupera-a. Se errares ${MATCH.theirSteps} seguidas enquanto a bola é deles, eles marcam.`],
+        ['As perguntas são sobre futebol?', 'Algumas são, mas a maioria não. São de cultura geral: geografia, história, ciência, arte e música, desporto, natureza e números. Antes de cada passe, escolhes entre dois temas.'],
         ['Como chego a um clube melhor?', `Com estrelas. Uma vitória vale ${STARS.win}, um empate ${STARS.draw} e uma derrota ${STARS.loss}, por isso avanças sempre. Com ${STARS_NEEDED} estrelas, um clube melhor convida-te. Depois de quatro clubes vem a Seleção Nacional e, com ela, a Taça do Planeta.`],
         ['Para que servem as moedas?', 'Para o aspeto do teu jogador: cabelo, chuteiras e festejos dos golos. Nunca ajudam a ganhar.'],
         ['E se eu perder um jogo da taça?', 'Podes repeti-lo, e a tua equipa ajuda-te um pouco mais de cada vez.'],
@@ -110,10 +115,40 @@ export default {
       ],
     },
 
+    learn: {
+      slug: 'jogos-educativos/', label: 'Jogos educativos',
+      title: 'Jogos educativos online grátis, dos 6 anos aos adultos',
+      description: 'Jogos educativos online e grátis para crianças dos 6 aos 9 e dos 10 aos 13 anos, jovens e adultos. Geografia, história, ciência e contas. Sem anúncios.',
+      heading: 'Jogos educativos grátis para crianças e adultos',
+      intro: 'Dois jogos que transformam a cultura geral numa vila ou numa carreira no futebol. Escolhes a idade, e as perguntas mudam contigo.',
+      sections: [
+        ['Jogos educativos dos 6 aos 9 anos', 'Perguntas curtas e com palavras simples, sobre animais, o corpo, as cores e os países, e contas pequenas. Por exemplo: «Quantas patas tem uma aranha?»'],
+        ['Jogos educativos dos 10 aos 13 anos', 'Capitais, planetas, exploradores, instrumentos e contas que pedem um pouco mais de cabeça. Por exemplo: «Que planeta está mais perto do Sol?»'],
+        ['Jogos educativos dos 14 aos 17 anos', 'Mais perto do que se estuda na escola, da química às revoluções e aos grandes pintores. Por exemplo: «Em que ano começou a Revolução Francesa?»'],
+        ['Jogos educativos para adultos', 'Para quem gosta de um desafio. Por exemplo: «Que hormona baixa o açúcar no sangue?» Podes experimentar [100 perguntas de todos os níveis|questions], com as respostas.'],
+        ['O que se treina?', 'Geografia, história, ciência, arte e música, desporto, natureza e cálculo mental. Também se treina a leitura atenta e o planeamento: o que construir a seguir, ou que tema escolher para um passe.'],
+        ['O que acontece depois de uma resposta errada?', 'O jogo mostra a certa e continuas. Não há relógio a contar, por isso há tempo para pensar, ou para procurarem a resposta juntos.'],
+        ['Na sala de aula', 'Os jogos abrem no navegador do computador, do tablet ou do telemóvel, e não é preciso registo. Uma partida de futebol dura cerca de 4 minutos, por isso cabe no fim de uma aula. Depois de abertos uma vez, os jogos também funcionam sem internet.'],
+        ['Para os pais', 'Não há nada para comprar, não há anúncios e os jogadores não podem escrever uns aos outros. A classificação só mostra nomes à sorte. Lê [o que guardamos e o que não guardamos|privacy].'],
+      ],
+    },
+
+    questions: {
+      slug: 'perguntas-de-cultura-geral/', label: 'Perguntas e respostas',
+      title: '100 perguntas de cultura geral com respostas, por idade',
+      description: 'Perguntas de cultura geral com respostas para crianças, jovens e adultos, das fáceis às difíceis: geografia, história, ciência, arte, desporto e natureza.',
+      heading: '100 perguntas de cultura geral com respostas',
+      intro: 'Das fáceis às difíceis, para um quiz em casa, na escola ou no carro. Toca numa pergunta para veres a resposta.',
+      groups: ['Perguntas fáceis para crianças, dos 6 aos 9 anos', 'Perguntas para crianças, dos 10 aos 13 anos', 'Perguntas para jovens, dos 14 aos 17 anos', 'Perguntas difíceis para adultos'],
+      jump: 'Escolhe um nível', subject: 'Cultura geral',
+      more: questions => ['Queres mais perguntas?', `Estas 100 vêm dos nossos dois jogos grátis, que têm mais de ${questions}, e ainda desafios com números. Lá escolhes entre quatro respostas, e cada resposta certa constrói uma vila ou faz avançar a bola. Vê [os jogos|learn].`],
+      play: 'Jogar com estas perguntas',
+    },
+
     about: {
       slug: 'sobre-nos/', label: 'Sobre nós',
       title: 'Sobre nós | Joga com o Conhecimento',
-      description: 'Quem faz o Joga com o Conhecimento e porquê: jogos de perguntas pequenos e calmos, sem nada para comprar, sem anúncios e com o código todo à vista.',
+      description: 'Quem faz o Joga com o Conhecimento e porquê: jogos educativos pequenos e calmos, sem nada para comprar, sem anúncios e com o código todo à vista.',
       heading: 'Sobre nós',
       intro: 'Joga com o Conhecimento é um sítio com jogos pequenos e calmos, em que avanças com o que sabes e com o que vais aprendendo.',
       sections: [

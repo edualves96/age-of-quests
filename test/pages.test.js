@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { DATABASE } from '../js/config.js';
-import { PAGES, SITE, SITES, build, pathOf, sitemap } from '../tools/pages.js';
+import { PAGES, SITE, SITES, build, pathOf, picked, sitemap } from '../tools/pages.js';
 
 const root = new URL('../', import.meta.url);
 const read = f => readFileSync(new URL(f, root), 'utf8');
@@ -100,6 +100,28 @@ test('the statistics page stays out of search engines and of every other page', 
   const script = read('statistics/statistics.js'), owner = /const OWNER = '([\w-]+)'/;
   assert.ok(!/\bimport\b/.test(script)); // it would mix with the games of an older release
   assert.equal(script.match(owner)[1], read('js/visit.js').match(owner)[1]);
+});
+
+test('the page of questions has 100 different ones that make sense without the four answers', () => {
+  for (const site of SITES) {
+    const all = picked(site).flat();
+    assert.equal(all.length, 100);
+    assert.equal(new Set(all.map(x => x.q)).size, 100);
+    for (const { q, opts } of all) assert.ok(opts.length === 4 && !/of these|dest[ea]s|dess[ea]s/i.test(q), q);
+    const html = files[`${pathOf(site, 'questions')}index.html`];
+    const quiz = JSON.parse(html.match(/ld\+json">([^<]+)</)[1])['@graph'].find(x => x['@type'] === 'Quiz');
+    assert.deepEqual(quiz.hasPart.map(x => [x.text, x.acceptedAnswer.text]), all.map(x => [x.q, x.opts[0]]), 'what Google reads is what people see');
+    for (const { q, opts } of all) assert.ok(html.includes(`. ${q}</span>`) && html.includes(`<p>${opts[0]}</p>`), q);
+  }
+});
+
+test('no page shows the marks of an unfinished link', () => {
+  for (const { file, html } of pages) assert.ok(!/\|\w+(#\w+)?\]/.test(html), file);
+});
+
+test('the database knows every page', () => {
+  const list = read('database/statistics-2.sql').match(/page not in \(([^)]+)\)/)[1];
+  for (const { id } of pages) assert.ok(list.includes(`'${id}'`), `${id} would count as "other": add it to a new file in database/`);
 });
 
 test('the texts of both languages have the same shape', () => {

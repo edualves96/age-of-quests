@@ -6,10 +6,11 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DATABASE, LINKS } from '../js/config.js';
-import { BANK } from '../js/questions/index.js';
+import { BANK, linesOf } from '../js/questions/index.js';
 import { moving, pictures } from './art.js';
 import en from '../site/en.js';
 import pt from '../site/pt.js';
+import { PICKS } from '../site/questions.js';
 import { LANGUAGES } from '../js/i18n.js';
 
 export const SITE = 'https://edualves96.github.io/age-of-quests/';
@@ -28,6 +29,10 @@ const to = (from, target) => {
   const way = posix.relative(`/${from}`, `/${target}`);
   return way && !/(^|\/)$/.test(target) ? way : `${way || '.'}/`;
 };
+
+// [these words|learn] in a text: a link to that page. A part of it can follow, as in [these words|home#games].
+const linked = (site, path, html) => html.replace(/\[([^\]|]+)\|(\w+)(#\w+)?\]/g, (_, text, id, part = '') => `<a href="${to(path, pathOf(site, id))}${part}">${text}</a>`);
+const total = site => (Math.floor(BANK.length / 100) * 100).toLocaleString(site.html); // how many questions there are, more or less
 
 /* Scripts small enough to live in the page */
 
@@ -79,6 +84,9 @@ function facts(site, id) {
   });
   if (id === 'home') return [{ '@type': 'WebSite', name: site.name, url, description: page.description, inLanguage: site.html, publisher: maker }, game('town'), game('football')];
   const trail = { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: site.name, item: home }, { '@type': 'ListItem', position: 2, name: page.label, item: url }] };
+  // Google can show the questions as cards: developers.google.com/search/docs/appearance/structured-data/education-qa
+  if (id === 'questions') return [{ '@type': 'Quiz', name: page.heading, url, description: page.description, inLanguage: site.html, publisher: maker, isAccessibleForFree: true, typicalAgeRange: '6-', about: { '@type': 'Thing', name: page.subject },
+    hasPart: picked(site).flat().map(({ q, opts }) => ({ '@type': 'Question', eduQuestionType: 'Flashcard', text: q, acceptedAnswer: { '@type': 'Answer', text: opts[0] } })) }, trail];
   return [...(site.games[id] ? [game(id)] : [{ '@type': id === 'about' ? 'AboutPage' : 'WebPage', name: page.heading, url, description: page.description, inLanguage: site.html, publisher: maker }]), trail];
 }
 
@@ -133,6 +141,9 @@ function footer(site, id, path) {
   <p>${site.footer.note}</p></footer>`;
 }
 
+const answer = (question, text) => `<details><summary>${question}${arrow}</summary><p>${text}</p></details>`;
+const part = ([name, text]) => `<section><h2>${name}</h2><p>${text}</p></section>`;
+
 // The name of the game is in every link for whoever hears the page instead of seeing it.
 const unseen = name => `<span class="unseen"> ${name}</span>`;
 
@@ -140,11 +151,11 @@ const card = (site, id, path) => {
   const game = site.games[id];
   return `<article class="card" id="card-${id}"><div class="picture"><img src="${to(path, `art/${id}.svg`)}" alt="${attr(game.picture)}" width="860" height="480"${id === 'town' ? ' fetchpriority="high"' : ''}></div>
       <div class="words"><h3>${game.name}</h3><p>${game.about}</p><p class="state">${game.facts}</p>
-      <div class="go"><a class="btn" href="#play-${id}"><span class="do">${site.games.play}</span>${unseen(game.name)}</a><a class="how" href="${to(path, pathOf(site, id))}">${site.games.how}${unseen(game.name)}</a></div></div></article>`;
+      <div class="go"><a class="btn" href="${path === site.path ? '' : to(path, site.path)}#play-${id}"><span class="do">${site.games.play}</span>${unseen(game.name)}</a><a class="how" href="${to(path, pathOf(site, id))}">${site.games.how}${unseen(game.name)}</a></div></div></article>`;
 };
 
 function home(site, path) {
-  const page = site.pages.home, questions = (Math.floor(BANK.length / 100) * 100).toLocaleString(site.html);
+  const page = site.pages.home, questions = total(site);
   return `<main id="content">
   <div class="sky"><h1>${page.heading}</h1><p>${page.intro}</p>
     <div class="land"><div><img src="${to(path, 'art/home.svg')}" alt="${attr(page.picture)}" width="1400" height="300" fetchpriority="high"><div aria-hidden="true">${moving()}</div></div></div></div>
@@ -164,7 +175,7 @@ ${DATABASE ? `    <div class="you"><div><h3>${site.ranking.title}</h3><p id="you
       <dl>${site.calm.facts(questions).map(([name, text]) => `<div><dt>${name}</dt><dd>${text}</dd></div>`).join('')}</dl>
       <button class="btn" id="install" hidden>${site.calm.install}</button></section>
     <section id="faq" aria-labelledby="faq-title"><h2 id="faq-title">${page.faq}</h2>
-      ${page.questions.map(([q, a]) => `<details><summary><h3>${q}</h3>${arrow}</summary><p>${a}</p></details>`).join('\n      ')}</section>
+      ${page.questions.map(([q, a]) => answer(`<h3>${q}</h3>`, a)).join('\n      ')}</section>
   </div></div>
 </main>`;
 }
@@ -177,10 +188,50 @@ ${game ? `
     <a class="btn" href="${to(path, site.path)}#play-${id}">${site.games.play}</a>
     <img src="${to(path, `art/${id}.svg`)}" alt="${attr(game.picture)}" width="860" height="480" fetchpriority="high">` : ''}</div>
   <div class="beach"><div class="wide text">
-    ${page.sections.map(([name, text]) => `<section><h2>${name}</h2><p>${text}</p></section>`).join('\n    ')}
+    ${page.sections.map(part).join('\n    ')}
   </div></div>
 </main>`;
 }
+
+function learn(site, path) {
+  const page = site.pages.learn;
+  return `<main id="content">
+  <div class="sky short"><h1>${page.heading}</h1><p>${page.intro}</p></div>
+  <section class="meadow" aria-labelledby="games-title"><div class="wide">
+    <h2 id="games-title">${site.games.title}</h2>
+    <div class="cards">
+      ${card(site, 'town', path)}
+      ${card(site, 'football', path)}
+    </div>
+  </div></section>
+  <div class="beach"><div class="wide text">
+    ${page.sections.map(part).join('\n    ')}
+  </div></div>
+</main>`;
+}
+
+// The questions of each level (site/questions.js), one subject after another so that they do not come in blocks.
+export const picked = site => PICKS.map((subjects, i) => {
+  const lists = Object.entries(subjects).map(([cat, places]) => places.map(n => linesOf(site.code, i + 1, cat)[n]));
+  return Array.from({ length: Math.max(...lists.map(l => l.length)) }, (_, n) => lists.map(l => l[n])).flat().filter(Boolean);
+});
+
+function questions(site, path) {
+  const page = site.pages.questions;
+  let n = 0;
+  return `<main id="content">
+  <div class="sky short"><h1>${page.heading}</h1><p>${page.intro}</p>
+    <nav class="jump" aria-label="${page.jump}">${page.groups.map((name, i) => `<a href="#level-${i + 1}">${name}</a>`).join('')}</nav></div>
+  <div class="beach"><div class="wide">
+    ${picked(site).map((list, i) => `<section class="level" id="level-${i + 1}"><h2>${page.groups[i]}</h2>
+      <div class="quiz">${list.map(({ q, opts }) => answer(`<span>${++n}. ${q}</span>`, opts[0])).join('\n      ')}</div></section>`).join('\n    ')}
+    ${part(page.more(total(site)))}
+    <a class="btn" href="${to(path, site.path)}#games">${page.play}</a>
+  </div></div>
+</main>`;
+}
+
+const BODIES = { home, learn, questions };
 
 function page(site, id) {
   const path = pathOf(site, id);
@@ -194,7 +245,7 @@ ${head(site, id)}
 <div id="site">
 <a class="skip" href="#content">${site.skip}</a>
 ${top(site, id, path)}
-${id === 'home' ? home(site, path) : reading(site, id, path)}
+${linked(site, path, BODIES[id]?.(site, path) ?? reading(site, id, path))}
 ${footer(site, id, path)}
 </div>
 </body>
