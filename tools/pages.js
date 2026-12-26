@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LINKS, RANKING } from '../js/config.js';
+import { DATABASE, LINKS } from '../js/config.js';
 import { BANK } from '../js/questions/index.js';
 import { moving, pictures } from './art.js';
 import en from '../site/en.js';
@@ -36,7 +36,11 @@ const to = (from, target) => {
 const CHOOSE_LANGUAGE = `(function () {
   var saved = '', page = location.origin + location.pathname, from = document.referrer.split(/[?#]/)[0];
   try { saved = localStorage.getItem('age-of-quests-language') || ''; } catch (e) {}
-  if ((from === page || from.indexOf(page) !== 0) && /^pt/i.test(saved || navigator.language)) location.replace('pt/' + location.search + location.hash);
+  if ((from === page || from.indexOf(page) !== 0) && /^pt/i.test(saved || navigator.language)) {
+    window.moved = true; // for js/visit.js: this is not the visit, the next page is
+    window.name = 'from ' + document.referrer;
+    location.replace('pt/' + location.search + location.hash);
+  }
 })();`;
 
 // On a first visit just after an update, old and new files can arrive mixed. If the games cannot start,
@@ -81,8 +85,8 @@ function facts(site, id) {
 function head(site, id) {
   const page = site.pages[id], path = pathOf(site, id), url = SITE + path, home = id === 'home';
   const scripts = home ? [...(site.path ? [] : [CHOOSE_LANGUAGE]), recovery(site.trouble)] : [];
-  // These pages may talk to no other site but the ranking: the browser itself keeps the promise made on the privacy page.
-  const policy = `default-src 'none'; script-src ${home ? `'self' ${scripts.map(sha).join(' ')}` : "'none'"}; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'${home && RANKING ? ` ${RANKING.url}` : ''}; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'`;
+  // These pages may talk to no other site but our own database: the browser itself keeps the promise made on the privacy page.
+  const policy = `default-src 'none'; script-src ${["'self'", ...scripts.map(sha)].join(' ')}; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'${DATABASE ? ` ${DATABASE.url}` : ''}; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'`;
   const other = [...SITES.map(s => [s.html, SITE + pathOf(s, id)]), ['pt', SITE + pathOf(pt, id)], ['x-default', SITE + pathOf(en, id)]];
   return lines(
     '<meta charset="utf-8">',
@@ -107,7 +111,7 @@ function head(site, id) {
     `<link rel="stylesheet" href="${to(path, 'css/site.css')}">`,
     // The look of the games is not needed to read the page. js/shell.js turns it on.
     home && ['game', 'football'].map(f => `<link rel="stylesheet" href="${to(path, `css/${f}.css`)}" media="print" data-games>`),
-    home && `<script type="module" src="${to(path, 'js/main.js')}" fetchpriority="low"></script>`,
+    `<script type="module" src="${to(path, home ? 'js/main.js' : 'js/visit.js')}" fetchpriority="low"></script>`,
     `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': facts(site, id) })}</script>`,
   );
 }
@@ -152,7 +156,7 @@ function home(site, path) {
       ${card(site, 'town', path)}
       ${card(site, 'football', path)}
     </div>
-${RANKING ? `    <div class="you"><div><h3>${site.ranking.title}</h3><p id="you">${site.ranking.about}</p></div><button class="btn" id="ranking">${words(site).player.open}</button></div>\n` : ''}    <p class="secret"><span aria-hidden="true">?</span><b>${site.games.next.name}</b> ${site.games.next.about}</p>
+${DATABASE ? `    <div class="you"><div><h3>${site.ranking.title}</h3><p id="you">${site.ranking.about}</p></div><button class="btn" id="ranking">${words(site).player.open}</button></div>\n` : ''}    <p class="secret"><span aria-hidden="true">?</span><b>${site.games.next.name}</b> ${site.games.next.about}</p>
   </div></section>
 
   <div class="beach"><div class="wide columns">
@@ -220,13 +224,38 @@ function missing() {
 `;
 }
 
+// How many visits there are, only for whoever has the secret code (database/statistics.sql). Not linked from anywhere.
+// It is not part of a release (sw.js), so it uses no script of the games: those could be from an older one.
+function statistics() {
+  return `<!DOCTYPE html>
+<!-- Written by "npm run release" from tools/pages.js. Do not edit by hand. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'${DATABASE ? ` ${DATABASE.url}` : ''}; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Game With Knowledge</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#7cc4ea">
+<link rel="icon" href="../icons/icon-192.png" type="image/png">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="statistics.css">
+<script type="module" src="statistics.js"></script>
+</head>
+<body${DATABASE ? ` data-url="${DATABASE.url}" data-key="${DATABASE.key}"` : ''}>
+<div id="site"><noscript>JavaScript</noscript></div>
+</body>
+</html>
+`;
+}
+
 /* All of it */
 
 const IDS = Object.keys(en.pages);
 export const PAGES = SITES.flatMap(site => IDS.map(id => ({ site, id, path: pathOf(site, id), file: `${pathOf(site, id)}index.html` })));
 
 export function build() {
-  return { ...Object.fromEntries(PAGES.map(({ site, id, file }) => [file, page(site, id)])), '404.html': missing(), ...pictures() };
+  return { ...Object.fromEntries(PAGES.map(({ site, id, file }) => [file, page(site, id)])), '404.html': missing(), 'statistics/index.html': statistics(), ...pictures() };
 }
 
 const read = file => existsSync(join(root, file)) ? readFileSync(join(root, file), 'utf8') : '';

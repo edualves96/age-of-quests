@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { RANKING } from '../js/config.js';
+import { DATABASE } from '../js/config.js';
 import { PAGES, SITE, SITES, build, pathOf, sitemap } from '../tools/pages.js';
 
 const root = new URL('../', import.meta.url);
@@ -80,7 +80,7 @@ test('what search engines read about the games is valid', () => {
 test('the pages only trust their own scripts', () => {
   for (const { file, html } of pages) {
     const policy = one(html, /http-equiv="Content-Security-Policy" content="([^"]+)"/g);
-    assert.ok(!/https?:/.test(policy.replace(` ${RANKING?.url};`, ';')), file); // nothing from, or to, any other site but the ranking
+    assert.ok(!/https?:/.test(policy.replace(` ${DATABASE?.url};`, ';')), file); // nothing from, or to, any other site but our own database
     for (const [, script] of html.matchAll(/<script>([^]*?)<\/script>/g)) {
       assert.ok(policy.includes(createHash('sha256').update(script).digest('base64')), `${file} would block one of its scripts`);
     }
@@ -90,6 +90,16 @@ test('the pages only trust their own scripts', () => {
 test('the sitemap lists every page once and nothing else', () => {
   const listed = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
   assert.deepEqual(listed.toSorted(), pages.map(p => p.url).toSorted());
+});
+
+test('the statistics page stays out of search engines and of every other page', () => {
+  const html = files['statistics/index.html'];
+  assert.match(html, /<meta name="robots" content="noindex">/);
+  assert.ok(!read('sitemap.xml').includes('statistics'));
+  for (const p of pages) assert.ok(!/href="[^"]*statistics/.test(p.html), p.file);
+  const script = read('statistics/statistics.js'), owner = /const OWNER = '([\w-]+)'/;
+  assert.ok(!/\bimport\b/.test(script)); // it would mix with the games of an older release
+  assert.equal(script.match(owner)[1], read('js/visit.js').match(owner)[1]);
 });
 
 test('the texts of both languages have the same shape', () => {

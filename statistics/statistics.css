@@ -1,0 +1,62 @@
+/* The statistics page. The rest of its look comes from css/site.css. */
+:root { --mark: #2477a8; --line: #dfe5ea; }
+#site main { flex: 1; display: flex; flex-direction: column; }
+.topbar .language { background: none; min-height: 48px; color: var(--ink); border-radius: 12px; }
+
+h1:focus { outline: 0; box-shadow: none; } /* only so that a screen reader starts there */
+
+form { display: grid; gap: 8px; max-width: 420px; }
+label[for] { font-weight: 800; }
+#code { font: inherit; min-height: 52px; padding: 10px 14px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); width: 100%; }
+.quiet { background: var(--panel); box-shadow: inset 0 -4px 0 #d5c69e; width: auto; margin-top: 20px; }
+#site .notice { margin: 16px 0; max-width: 68ch; }
+.notice + .btn { max-width: 420px; }
+
+.beach { padding-top: 24px; transition: opacity .15s; }
+.waiting { opacity: .55; }
+.ranges { border: 0; padding: 0; margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; }
+.ranges label { position: relative; cursor: pointer; }
+.ranges input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.ranges span { display: grid; place-items: center; min-height: 48px; padding-inline: clamp(9px, 2.6vw, 18px); border-radius: 12px; background: var(--panel); font-weight: 700; }
+.ranges :checked + span { background: var(--ink); color: #fff; }
+.ranges :focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
+
+.panel, .tile { background: var(--panel); border-radius: 20px; padding: 18px 20px 20px; }
+.panel { margin-top: 20px; min-width: 0; }
+#site .panel h2 { font-size: 1.25rem; letter-spacing: -.01em; }
+.soft { color: var(--soft); margin-top: 8px; }
+.tiles { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.tile { display: flex; flex-direction: column; justify-content: space-between; gap: 4px; padding-block: 14px; }
+.tile dt { font-size: .95rem; font-weight: 600; color: var(--soft); line-height: 1.3; }
+.tile dd { font-size: 1.75rem; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
+.total { color: var(--soft); font-weight: 600; margin-top: 6px; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; }
+.total b { font-size: 3.25rem; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; color: var(--ink); }
+
+.chart { position: relative; margin-top: 12px; padding-top: 34px; }
+.chart svg { display: block; width: 100%; overflow: visible; border-radius: 8px; touch-action: pan-y; }
+.chart line { stroke: var(--line); }
+.chart text { font-size: 13px; fill: var(--soft); font-variant-numeric: tabular-nums; }
+.mark { fill: var(--mark); }
+.here { fill: var(--well); }
+.tip { position: absolute; top: 0; left: 0; background: var(--ink); color: #fff; border-radius: 8px; padding: 3px 10px; font-size: .95rem; white-space: nowrap; pointer-events: none; }
+.panel details { margin-top: 8px; background: var(--well); }
+.panel summary { font-weight: 700; }
+table { width: calc(100% - 32px); margin: 0 16px 16px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 0; border-top: 1px solid #d3dbe2; font-weight: 600; }
+thead th { border: 0; font-weight: 800; }
+td, thead th:last-child { text-align: right; }
+
+.lists { display: grid; gap: 20px; margin-top: 20px; }
+.lists .panel { margin: 0; }
+.bars { list-style: none; padding: 0; margin-top: 12px; display: grid; gap: 12px; }
+.bars li { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; line-height: 1.35; }
+.bars span { overflow-wrap: anywhere; }
+.bars b { font-variant-numeric: tabular-nums; }
+.bars i { grid-column: 1 / -1; height: 8px; width: max(3px, var(--part)); background: var(--mark); border-radius: 0 4px 4px 0; }
+.about { margin-top: 24px; max-width: 68ch; }
+
+@media (min-width: 760px) {
+  .lists { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+@media (prefers-reduced-motion: reduce) { .beach { transition: none; } }
+@media (forced-colors: active) { .mark { fill: CanvasText; } .bars i { background: CanvasText; } .ranges :checked + span { outline: 3px solid; } .panel, .tile { border: 1px solid; } }

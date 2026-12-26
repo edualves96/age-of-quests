@@ -2,7 +2,8 @@
 // They live on this device. The ranking (database/ranking.sql) is told the name and the points, never the age or the answers,
 // and only from the first right answer on. Without internet nothing is lost: it is told the next time.
 
-import { POINTS, RANKING } from './config.js';
+import { DATABASE, POINTS } from './config.js';
+import { call } from './database.js';
 import { T } from './i18n.js';
 import { randomName } from './names.js';
 
@@ -38,15 +39,6 @@ export function rightAnswer() {
 
 /* The ranking */
 
-async function call(name, details) {
-  const response = await fetch(`${RANKING.url}/rest/v1/rpc/${name}`, {
-    method: 'POST', headers: { apikey: RANKING.key, 'Content-Type': 'application/json' }, body: JSON.stringify(details),
-    referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(8000),
-  });
-  if (!response.ok) throw new Error(`The ranking answered ${response.status}`);
-  return response.status === 204 ? null : response.json();
-}
-
 let sending = null;
 async function tell() {
   if (!me.key) change({ key: crypto.randomUUID() });
@@ -56,7 +48,7 @@ async function tell() {
   if (player().key === key) change({ name: known.name, sent: known.points });
 }
 export function send() {
-  if (!RANKING || !player() || me.out || me.points <= me.sent) return sending;
+  if (!DATABASE || !player() || me.out || me.points <= me.sent) return sending;
   return sending ??= tell().catch(() => { /* no internet, or the ranking is resting: next time */ }).finally(() => { sending = null; });
 }
 

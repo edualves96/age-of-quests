@@ -3,14 +3,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-woNODL4Gkn0NtF4zPH7wYyDLkv7lw/Y4/72Wqi/pCiw=' 'sha256-tfK3VxfuED0HcLlU0qLUOuaUNo/e9aIg7vhu3FiP0+4='; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://zvzijgbrewpxfqnzvqnm.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-S+AyQa3uvzZ8v6Lp7U5Na4pcDt5puVnym+azZ2tBTQg=' 'sha256-tfK3VxfuED0HcLlU0qLUOuaUNo/e9aIg7vhu3FiP0+4='; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://zvzijgbrewpxfqnzvqnm.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Free Trivia Games With No Ads | Game With Knowledge</title>
 <meta name="description" content="Two calm trivia games for ages 6 and up. Build a town or make it in football by answering questions. Free, with no ads and no accounts, even offline.">
 <script>(function () {
   var saved = '', page = location.origin + location.pathname, from = document.referrer.split(/[?#]/)[0];
   try { saved = localStorage.getItem('age-of-quests-language') || ''; } catch (e) {}
-  if ((from === page || from.indexOf(page) !== 0) && /^pt/i.test(saved || navigator.language)) location.replace('pt/' + location.search + location.hash);
+  if ((from === page || from.indexOf(page) !== 0) && /^pt/i.test(saved || navigator.language)) {
+    window.moved = true; // for js/visit.js: this is not the visit, the next page is
+    window.name = 'from ' + document.referrer;
+    location.replace('pt/' + location.search + location.hash);
+  }
 })();</script>
 <script>(function () {
   var tries = 0, waiting = false;

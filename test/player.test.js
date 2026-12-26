@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { RANKING } from '../js/config.js';
+import { DATABASE } from '../js/config.js';
 import { NAMES, randomName } from '../js/names.js';
 import { SITES } from '../tools/pages.js';
 
@@ -29,5 +29,5 @@ test('the database knows the same names', () => {
 
 // Everything here is public. The other keys of the project open the whole database.
 test('only the key made to be public is in the game', () => {
-  if (RANKING) assert.ok(/^https:\/\/[a-z]+\.supabase\.co$/.test(RANKING.url) && RANKING.key.startsWith('sb_publishable_'));
+  if (DATABASE) assert.ok(/^https:\/\/[a-z]+\.supabase\.co$/.test(DATABASE.url) && DATABASE.key.startsWith('sb_publishable_'));
 });

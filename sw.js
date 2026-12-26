@@ -3,18 +3,18 @@
 // While you work on the game at http://localhost, this steps aside, so every reload shows your changes.
 
 /* Written by "npm run release". Do not edit by hand. */
-const RELEASE = 'a6c037521908e93d';
+const RELEASE = '1a7cbed55f9f5fc4';
 const FILES = {
-  './': '868979836b1d8ec5',
-  'city-building-game/': 'fe146253792ea59d',
-  'football-game/': '8e56636a9cce513f',
-  'about/': 'd1fc2b941c22fed8',
-  'privacy/': '84320d901e3174a2',
+  './': '032cb49a02b0f269',
+  'city-building-game/': '7e9a464450e109a7',
+  'football-game/': '12d865c9d13c1c04',
+  'about/': '0b8cc1181bb7b1ec',
+  'privacy/': '5dc6c89bd4395322',
   'pt/': 'b267f25e70a25ca5',
-  'pt/jogo-de-construir-cidades/': '968e5d789d17a0c2',
-  'pt/jogo-de-futebol/': '3d8aa71e3f7d5bd4',
-  'pt/sobre-nos/': '8e0ad1d830f48f67',
-  'pt/privacidade/': '64a8aa1e426c1aaa',
+  'pt/jogo-de-construir-cidades/': 'ac6a609a4fbb772b',
+  'pt/jogo-de-futebol/': '0fbf6828398073ce',
+  'pt/sobre-nos/': '9cb6c495588083ae',
+  'pt/privacidade/': 'a98f5334459f800d',
   'manifest.webmanifest': '3185c488f2cfc238',
   'manifest.pt.webmanifest': 'd662b690a25af19e',
   'art/football.svg': '99991688e750bfed',
@@ -31,7 +31,8 @@ const FILES = {
   'icons/maskable-512.png': 'f4caf96b481420a3',
   'js/art.js': 'd98089b38d69dd8a',
   'js/backup.js': '18579b1b2a5cf376',
-  'js/config.js': 'e4519ada081f68ff',
+  'js/config.js': 'cca88d452d0cbcef',
+  'js/database.js': '9602bf80bcfc6ac2',
   'js/engine.js': '7066069b2a841c7e',
   'js/football/art.js': '8441b5145b4a4152',
   'js/football/config.js': '3245331714796f6f',
@@ -41,9 +42,9 @@ const FILES = {
   'js/i18n.js': '511fc8b29957b8d5',
   'js/lang/en.js': 'cba175bb919e731d',
   'js/lang/pt.js': '320708c8d25bafc0',
-  'js/main.js': '07fa6c644294aeb2',
+  'js/main.js': 'cc8c3944ea0607f6',
   'js/names.js': 'cee33c1dd78f1edd',
-  'js/player.js': '01c5152e8c016218',
+  'js/player.js': 'd49d5327dd477236',
   'js/questions/en/level1.js': '7d04c30b4e818f38',
   'js/questions/en/level2.js': '489b7407d1bf935f',
   'js/questions/en/level3.js': 'a625037071b39e0d',
@@ -57,6 +58,7 @@ const FILES = {
   'js/scene.js': 'ff64bb6842cd8e0d',
   'js/shell.js': '22f93cefd0d8659f',
   'js/ui.js': '4e16f2adb7675ec7',
+  'js/visit.js': 'fdda4db68be51e57',
 };
 /* End of the written part. */
 

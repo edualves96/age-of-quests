@@ -1,5 +1,5 @@
 import './shell.js';
-import { AGES, BANDS, BUILDINGS, ENEMIES, FINAL_BUILDING, POINTS, RANKING, RULES } from './config.js';
+import { AGES, BANDS, BUILDINGS, DATABASE, ENEMIES, FINAL_BUILDING, POINTS, RULES } from './config.js';
 import * as E from './engine.js';
 import { building, emptyPlot, grove } from './art.js';
 import { Scene, time } from './scene.js';
@@ -11,6 +11,7 @@ import { PLAYER, comeBack, leave, newcomer, player, ranking, rightAnswer, send }
 import { $, answerList, closeButton, esc, icon, num, plus } from './ui.js';
 
 const SAVE = 'age-of-quests';
+const counter = import('./visit.js').catch(() => null); // some ad blockers stop it, and the games must work anyway
 const sheet = $('#sheet');
 const scene = new Scene($('#town'), id => game === 'town' && openBuilding(id));
 const football = createFootball({ met: () => state?.seen ?? [], openMenu: () => showFootballMenu() });
@@ -350,6 +351,7 @@ function goHome() {
 function enter(name, title, begin) {
   if (!game) page.at = scrollY;
   game = name;
+  counter.then(visit => visit?.gameOpened(name));
   sheet.close();
   const swap = () => {
     document.body.dataset.game = name;
@@ -440,7 +442,7 @@ function showMenu(confirming = null) {
 
 /* The ranking of all the games */
 
-const yourPoints = () => `<div class="group"><p>${you()}</p>${RANKING ? `<button class="btn quiet" data-do="ranking">${T.player.open}</button>` : ''}</div>`;
+const yourPoints = () => `<div class="group"><p>${you()}</p>${DATABASE ? `<button class="btn quiet" data-do="ranking">${T.player.open}</button>` : ''}</div>`;
 
 function rankingPanel(body) {
   const back = game && `<button class="btn quiet" data-do="${game === 'town' ? 'menu' : 'football-menu'}">${T.backup.back}</button>`;
@@ -626,6 +628,7 @@ function beat() {
   if (document.hidden) return; // coming back to the tab catches everything up
   if (game === 'football') return;
   if (!game) { if (state) scene.tick(Date.now()); return; }
+  if (document.body.dataset.game !== game) return; // the town is still opening
   const before = state.t;
   const finished = E.settle(state, Date.now());
   announce(finished);

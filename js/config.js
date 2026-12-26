@@ -11,9 +11,9 @@ export const LINKS = {
 
 export const POINTS = 10; // for each right answer, in any game (database/ranking.sql counts in tens too)
 
-// Where the ranking of all the games is: { url, key } of the Supabase project, or null for no ranking.
+// Where the ranking and the statistics are: { url, key } of the Supabase project, or null to do without both.
 // The key is the "publishable" one, made to be seen. Never put a secret key here.
-export const RANKING = {
+export const DATABASE = {
   url: 'https://zvzijgbrewpxfqnzvqnm.supabase.co',
   key: 'sb_publishable_HOZFrbWsSCB1M4PGABtFrA_6YqoB9d-',
 };

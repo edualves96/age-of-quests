@@ -1,6 +1,6 @@
 # Game With Knowledge / Joga com o Conhecimento
 
-Calm, single-player games where knowledge is the only currency. Nothing to buy, no accounts, no tracking. In European Portuguese and English.
+Calm, single-player games where knowledge is the only currency. Nothing to buy, no accounts, no ads. In European Portuguese and English.
 
 There are two games, and both are played by answering trivia:
 
@@ -29,7 +29,7 @@ Then open http://localhost:4310. Node is the only requirement; there is nothing 
 | Clubs, salaries, stars, length of a match, and the prices of the looks in Tactical Knowledge | `js/football/config.js` |
 | How the web pages are put together, and a new game on the home page | `tools/pages.js`, with the look in `css/site.css` |
 | Generated number puzzles | `js/questions/numbers.js` |
-| Points for a right answer, and which Supabase project has the ranking | `POINTS` and `RANKING` in `js/config.js` |
+| Points for a right answer, and which Supabase project has the ranking and the statistics | `POINTS` and `DATABASE` in `js/config.js` |
 | Players' names | `js/names.js`, and the same words in `database/ranking.sql` |
 | Artwork | `js/art.js`, and `js/football/art.js` for the football game. `tools/art.js` turns it into the pictures of the web pages |
 | Colours of each Age | top of `css/game.css`. Text and button colours: top of `css/site.css` |
@@ -52,15 +52,24 @@ GitHub Pages serves the `main` branch as it is, so every push updates the live g
 
 **Before every push, run `npm run release`.** It writes the web pages, and a fingerprint of each file into `sw.js`. A player's device downloads the new release in the background and switches to it on the home page, only once every file is there and matches. Without that step players simply stay on the previous release (`npm test` warns about it).
 
-Progress is saved in each player's browser, tied to the web address. Each game has its own save, and each one avoids questions already seen in the other. The menu of Age of Quests can turn a town into a code to paste on another device (`js/backup.js`). The only thing that leaves the device is what the ranking needs, below. The pages forbid the browser to contact any other site (`Content-Security-Policy` in `tools/pages.js`). If that ever changes, update the privacy page too: https://edualves96.github.io/age-of-quests/privacy/. Moving the game to another address starts everyone from zero.
+Progress is saved in each player's browser, tied to the web address. Each game has its own save, and each one avoids questions already seen in the other. The menu of Age of Quests can turn a town into a code to paste on another device (`js/backup.js`). The only things that leave the device are the ones the ranking and the statistics need, below. The pages forbid the browser to contact any other site (`Content-Security-Policy` in `tools/pages.js`). If that ever changes, update the privacy page too: https://edualves96.github.io/age-of-quests/privacy/. Moving the game to another address starts everyone from zero.
 
 ## The ranking
 
 Whoever starts a game gets a random name, such as CrazyNapkin, and every right answer in any game gives points (`js/player.js`). The ranking is a small database on [Supabase](https://supabase.com). To set up a new one:
 
 1. Create a Supabase project, open its SQL Editor, paste all of `database/ranking.sql` and run it once.
-2. Put the project's address and its **publishable** key in `RANKING`, in `js/config.js`. That key is made to be seen by everyone. The secret key and the database password never belong in this repository.
+2. Put the project's address and its **publishable** key in `DATABASE`, in `js/config.js`. That key is made to be seen by everyone. The secret key and the database password never belong in this repository.
 
 The database accepts three requests and nothing else: save points, show the ranking, and leave it. It only takes names from its own list, so nobody can put a rude word there. The answers are checked on the player's device, so someone who knows how could still send false points; the database only makes that slow. To remove a player, delete the row in the table `players` of the schema `ranking`.
 
 A free Supabase project is paused after about a week with little use, and comes back from its dashboard. Meanwhile the games work as usual and keep the points until the ranking is back.
+
+## The statistics
+
+`/statistics/` shows how many visits there are, from which countries, how people got here, and which games they open. No page links to it, and it only opens with a secret code. To set it up:
+
+1. In the SQL Editor of the same Supabase project, paste all of `database/statistics.sql` and run it once, after `database/ranking.sql`.
+2. Copy the code it shows at the end to a safe place. Only its fingerprint is saved, so it cannot be read again. If you lose it, run only the last part of the file again ("Your secret code"): it makes a new one, and the old one stops working.
+
+Each visit adds one to a few totals of the day (`js/visit.js`). There is no list of visits, nothing is left on the visitor's device, and nothing tells people apart, so the numbers are visits and not people. The country comes from the time zone of the device. These are not counted: reloads, going from page to page, robots, browsers that ask not to be tracked, some ad blockers, and any device where the statistics page remembers your code.
