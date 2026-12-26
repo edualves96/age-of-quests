@@ -1,2 +1,0 @@
-# Same bytes everywhere: sw.js checks each file against its fingerprint.
-* text=auto eol=lf
