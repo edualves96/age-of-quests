@@ -1,7 +1,7 @@
 // Every word of the web pages in English. The words inside the games are in js/lang/en.js.
 // After a change here, run: npm run release
 
-import { BANDS, LINKS, RULES } from '../js/config.js';
+import { BANDS, LINKS, POINTS, RULES } from '../js/config.js';
 import { MATCH, STARS, STARS_NEEDED } from '../js/football/config.js';
 import words from '../js/lang/en.js';
 
@@ -30,6 +30,11 @@ export default {
       picture: 'A football pitch seen from above, where the players are bottle caps with faces.',
     },
     next: { name: 'Next game', about: 'Still a secret.' },
+  },
+
+  ranking: {
+    title: 'One ranking for all the games',
+    about: 'Start a game and you get a random name, such as CrazyNapkin. Every right answer gives you points.',
   },
 
   calm: {
@@ -62,7 +67,9 @@ export default {
         ['Is it really free?', 'Yes. There is nothing to buy and there are no ads.'],
         ['Can I change how hard the questions are?', 'Yes, in the menu of each game, by choosing another age. That starts the game from the beginning.'],
         ['Do the two games share questions?', 'They use the same ones, but each game first gives you those you have not seen in either of them.'],
-        ['Can I play on another device?', 'Your town, yes. In the menu of Age of Quests, “Get my code” turns it into a code. On the other device, choose “I have a code” and paste it. For now, your football career stays on the device where you started it.'],
+        ['Can I play on another device?', 'Your town, yes. In the menu of Age of Quests, “Get my code” turns it into a code. On the other device, choose “I have a code” and paste it. Your name and your points, and for now your football career, stay on the device where you started.'],
+        ['What are the points for?', `For the ranking, which is the same for all the games. Every right answer is worth ${POINTS} points, whatever your age. They buy nothing and nobody can buy them.`],
+        ['Can I choose my name?', 'No. The games pick it at random, so nobody writes their real name or something rude. It never changes, unless you clear your browser data. If someone else already has it, yours gets a number.'],
         ['Can my town or my career disappear?', 'Yes, if you clear your browser data or play in a private window, because they are only saved in this browser. Some browsers also clear sites you have not opened in a while. To keep your town safe, save a copy of its code.'],
         ['Does it work without internet?', 'Yes, once you have opened it with a connection.'],
         ['How do I install it?', 'In your browser menu, choose “Install” or “Add to Home screen”. On an iPhone or iPad, it is under the Share button.'],
@@ -120,17 +127,20 @@ export default {
     privacy: {
       slug: 'privacy/', label: 'Privacy',
       title: 'Privacy Policy | Game With Knowledge',
-      description: 'Game With Knowledge collects nothing about you: no accounts, no ads, no cookies and no visitor statistics. See what stays on your own device.',
+      description: 'Game With Knowledge never asks who you are: no accounts, no ads and no cookies. The ranking only gets a random name and your points. See how it works.',
       heading: 'Privacy policy',
-      intro: '<b>In short: we do not collect any information about you.</b> There are no accounts, no ads, no cookies and no visitor statistics.',
+      intro: '<b>In short: we do not know who you are.</b> There are no accounts, no ads, no cookies and no visitor statistics. For the ranking, your device sends a random name and your points.',
       sections: [
         ['What stays on your device', 'Your town, your football career, the age groups you chose, the last language you used, and a copy of the games so they work offline. All of it is saved in your browser and none of it is sent to us.'],
+        ['What goes to the ranking', 'When you start a game you get a random name, such as CrazyNapkin. From your first right answer on, the ranking keeps that name, your points, when you joined, when you last scored, and a random key that proves the points are yours. Everyone can see the name and the points. Your age group and your answers are never sent.'],
+        ['Leaving the ranking', 'Open the ranking and choose “Leave the ranking”. Your name, points and key are deleted from it, and you can go on playing without it.'],
+        ['Where the ranking lives', `In a database at Supabase, a company that looks after databases. When your device talks to it, Supabase receives your IP address, as any website does. Read ${link(LINKS.database, "Supabase's privacy policy")}.`],
         ['Your town code', 'It holds your town, your age group and which questions you have seen. It has no name or contact details in it, and it only leaves your device if you share it.'],
         ['Where the games live', `The games are hosted on GitHub Pages. When you open them, GitHub receives your IP address, as any website does, and keeps it for security. We cannot see those records. Read ${link(LINKS.host, "GitHub's privacy statement")}.`],
         ['Children', 'The games never ask for a name, email, photo or any other personal detail. They only ask for an age group, to choose how hard the questions are.'],
-        ['Deleting everything', '“Start over”, in the menu of each game, deletes your town or your career. To delete the language and the copy of the games too, clear this site’s data in your browser.'],
+        ['Deleting everything', '“Start over”, in the menu of each game, deletes your town or your career. To delete your name, your points, the language and the copy of the games too, leave the ranking first and then clear this site’s data in your browser. Without the key, nobody can tell which name in the ranking was yours.'],
         ['Questions', `Write to us ${link(LINKS.report, 'on GitHub')}. That page is public, so leave personal details out. What you write there is covered by GitHub’s own rules.`],
-        ['Changes', 'If any of this changes, this page will say so. Last updated: 25 December 2026.'],
+        ['Changes', 'If any of this changes, this page will say so. Last updated: 26 December 2026.'],
       ],
     },
   },

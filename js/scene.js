@@ -43,6 +43,28 @@ export function road(from, to) {
     + `V${y1 - down * turn}Q${lane} ${y1} ${lane + b * turn} ${y1}H${x}`;
 }
 
+// Someone walking along a street and back, by CSS transforms only. Moving them with <animateMotion> looks the same, but the
+// browser then draws the whole town again for every step, which warms up a cheap phone and holds back updates of the game.
+export function walk(name, d, art, { seconds, delay, there, rest, back }) {
+  const spots = [];
+  let x = 0, y = 0;
+  for (const [, kind, numbers] of d.matchAll(/([MHVQ])([^MHVQ]*)/g)) {
+    const n = numbers.trim().split(/\s+/).map(Number);
+    if (kind === 'Q') { // two points are enough for a small corner
+      spots.push([(x + 2 * n[0] + n[2]) / 4, (y + 2 * n[1] + n[3]) / 4]);
+      [x, y] = [n[2], n[3]];
+    } else [x, y] = kind === 'M' ? n : kind === 'H' ? [n[0], y] : [x, n[0]];
+    spots.push([x, y]);
+  }
+  const far = spots.map((p, i) => i ? Math.hypot(p[0] - spots[i - 1][0], p[1] - spots[i - 1][1]) : 0);
+  far.forEach((_, i) => { if (i) far[i] += far[i - 1]; });
+  const at = ([x, y]) => `transform:translate(${+x.toFixed(1)}px,${+y.toFixed(1)}px)`, percent = n => `${+(n * 100).toFixed(2)}%`;
+  const go = spots.map((p, i) => [far[i] / far.at(-1), p]);
+  const frames = [...go.map(([part, p]) => [part * there, p]), ...go.toReversed().map(([part, p]) => [rest + (1 - part) * (back - rest), p]), [1, spots[0]]];
+  return `<style>@keyframes ${name}{${frames.map(([when, p]) => `${percent(when)}{${at(p)}}`).join('')}}</style>`
+    + `<g style="${at(spots[spots.length >> 1])};animation:${name} ${seconds}s linear ${delay}s infinite">${art}</g>`;
+}
+
 function seeded(seed) {
   let x = seed;
   return () => (x = (x * 16807) % 2147483647) / 2147483647;
@@ -175,7 +197,7 @@ export class Scene {
       `<path d="${d}" fill="none" stroke="var(--road)" stroke-width="13" stroke-linecap="round"/>`).join('');
     this.svg.querySelector('.folk').innerHTML = calm.matches ? '' : paths.map((d, i) => {
       const seconds = 16 + (i * 5) % 11;
-      return `<g><g class="step" style="animation-delay:${-i * 0.13}s">${peg(i)}</g><animateMotion path="${d}" dur="${seconds}s" begin="${-i * 3}s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1;0;0" keyTimes="0;.42;.5;.92;1"/></g>`;
+      return walk(`street-${i}`, d, `<g class="step" style="animation-delay:${-i * 0.13}s">${peg(i)}</g>`, { seconds, delay: -i * 3, there: .42, rest: .5, back: .92 });
     }).join('') + this.march(away);
   }
 
@@ -183,7 +205,8 @@ export class Scene {
   march(count) {
     const [x, y] = this.layout.at.barracks;
     return Array.from({ length: count }, (_, i) =>
-      `<g transform="translate(0 6)"><g class="step" style="animation-delay:${-i * 0.2}s">${soldier(i)}</g><animateMotion path="M${x} ${y + STREET}H${this.layout.exit}" dur="16s" begin="${(-1.5 - (count - i) * 0.6).toFixed(1)}s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1;0" keyTimes="0;.45;.55;1"/></g>`).join('');
+      walk(`march-${i}`, `M${x} ${y + STREET + 6}H${this.layout.exit}`, `<g class="step" style="animation-delay:${-i * 0.2}s">${soldier(i)}</g>`,
+        { seconds: 16, delay: +(-1.5 - (count - i) * 0.6).toFixed(1), there: .45, rest: .55, back: 1 })).join('');
   }
 
   // Called twice a second: only countdowns and rising walls move here.

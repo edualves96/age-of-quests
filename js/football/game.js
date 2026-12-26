@@ -6,7 +6,8 @@ import { KITS, crest, portrait, rivalKit, skinColour, surroundings } from './art
 import { Pitch } from './pitch.js';
 import { T } from '../i18n.js';
 import { wording } from '../questions/index.js';
-import { $, answerList, esc, icon, num } from '../ui.js';
+import { rightAnswer } from '../player.js';
+import { $, answerList, esc, icon, num, plus } from '../ui.js';
 
 const SAVE = 'tactical-knowledge';
 
@@ -106,7 +107,7 @@ export function createFootball({ met, openMenu }) {
       const { question, choice, result, near } = last;
       return `<div class="line"><span class="subject" data-cat="${question.cat}">${T.categories[question.cat]}</span></div>
         <p class="asked" id="fb-title">${esc(wording(question, T).q)}</p>${answerList(question, choice, result, true)}
-        <p class="verdict ${result.right ? 'good' : 'bad'}" role="status">${result.over ? W().whistle[result.event] ?? W().whistle[result.right ? 'right' : 'wrong'] : W().verdict[result.event](near)}</p>
+        <p class="verdict ${result.right ? 'good' : 'bad'}" role="status">${result.over ? W().whistle[result.event] ?? W().whistle[result.right ? 'right' : 'wrong'] : W().verdict[result.event](near)}${plus(result)}</p>
         <button class="btn" data-fb="next">${W().next}</button>`;
     },
 
@@ -186,6 +187,7 @@ export function createFootball({ met, openMenu }) {
     const result = F.answer(state, choice), after = { ball: match.ball, step: match.step };
     if (state.match) F.prepare(state, Math.random, met()); // saved together, so two open windows never disagree
     save();
+    if (result.right) rightAnswer();
     // One more thing worth saying: a shot comes next, or one more miss lets them score.
     const near = after.step === (result.event === 'pass' ? steps.ours : steps.theirs) - 1;
     last = { question, choice, result, near, match };

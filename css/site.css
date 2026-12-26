@@ -95,6 +95,9 @@ a.btn { display: grid; place-items: center; text-align: center; text-decoration:
 .how { min-height: 48px; padding-inline: 10px; display: grid; place-items: center; color: var(--ink); font-weight: 700; text-underline-offset: .2em; text-decoration-thickness: 2px; border-radius: 12px; }
 .how:hover { background: var(--well); }
 #card-football, .sky.football, [data-game="football"] { --go: #a4dd4c; --go-edge: #6da324; }
+.you { background: var(--panel); border-radius: 20px; padding: 18px 20px; margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.you > div { flex: 1 1 320px; }
+.you .btn { flex: 0 1 260px; }
 .secret { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .secret span { width: 44px; height: 44px; border: 3px dashed var(--ink); border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: 1.2rem; }
 

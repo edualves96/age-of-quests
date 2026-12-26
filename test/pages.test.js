@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { RANKING } from '../js/config.js';
 import { PAGES, SITE, SITES, build, pathOf, sitemap } from '../tools/pages.js';
 
 const root = new URL('../', import.meta.url);
@@ -79,7 +80,7 @@ test('what search engines read about the games is valid', () => {
 test('the pages only trust their own scripts', () => {
   for (const { file, html } of pages) {
     const policy = one(html, /http-equiv="Content-Security-Policy" content="([^"]+)"/g);
-    assert.ok(!/https?:/.test(policy), file); // nothing from, or to, any other site
+    assert.ok(!/https?:/.test(policy.replace(` ${RANKING?.url};`, ';')), file); // nothing from, or to, any other site but the ranking
     for (const [, script] of html.matchAll(/<script>([^]*?)<\/script>/g)) {
       assert.ok(policy.includes(createHash('sha256').update(script).digest('base64')), `${file} would block one of its scripts`);
     }

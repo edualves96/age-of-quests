@@ -1,7 +1,7 @@
 // Todas as palavras das páginas em português de Portugal. As dos jogos estão em js/lang/pt.js.
 // Depois de mudar alguma coisa aqui, corre: npm run release
 
-import { BANDS, LINKS, RULES } from '../js/config.js';
+import { BANDS, LINKS, POINTS, RULES } from '../js/config.js';
 import { MATCH, STARS, STARS_NEEDED } from '../js/football/config.js';
 import words from '../js/lang/pt.js';
 
@@ -30,6 +30,11 @@ export default {
       picture: 'Um campo de futebol visto de cima, em que os jogadores são caricas com cara.',
     },
     next: { name: 'Próximo jogo', about: 'Ainda é segredo.' },
+  },
+
+  ranking: {
+    title: 'Uma classificação para todos os jogos',
+    about: 'Começa um jogo e recebes um nome à sorte, como GuardanapoMaluco. Cada resposta certa dá-te pontos.',
   },
 
   calm: {
@@ -62,7 +67,9 @@ export default {
         ['É mesmo grátis?', 'Sim. Não há nada para comprar e não há anúncios.'],
         ['Posso mudar a dificuldade das perguntas?', 'Sim, no menu de cada jogo, ao escolher outra idade. Nesse caso, esse jogo começa do princípio.'],
         ['As perguntas são as mesmas nos dois jogos?', 'São, mas cada jogo dá-te primeiro as que ainda não viste em nenhum deles.'],
-        ['Posso jogar noutro dispositivo?', 'A tua vila, sim. No menu do Age of Quests, «Ver o meu código» transforma-a num código. No outro dispositivo, escolhe «Tenho um código» e cola-o. Para já, a carreira de futebol fica no dispositivo onde a começaste.'],
+        ['Posso jogar noutro dispositivo?', 'A tua vila, sim. No menu do Age of Quests, «Ver o meu código» transforma-a num código. No outro dispositivo, escolhe «Tenho um código» e cola-o. O teu nome, os teus pontos e, para já, a carreira de futebol ficam no dispositivo onde começaste.'],
+        ['Para que servem os pontos?', `Para a classificação, que é a mesma em todos os jogos. Cada resposta certa vale ${POINTS} pontos, seja qual for a tua idade. Não compram nada e ninguém os pode comprar.`],
+        ['Posso escolher o meu nome?', 'Não. Os jogos escolhem-no à sorte, para ninguém escrever o nome verdadeiro nem palavras feias. Nunca muda, a não ser que apagues os dados do navegador. Se já houver alguém com o mesmo, o teu leva um número.'],
         ['A minha vila ou a minha carreira podem desaparecer?', 'Podem, se apagares os dados do navegador ou jogares numa janela privada, porque só estão guardadas neste navegador. Alguns navegadores também apagam os dados de sites que não abres há algum tempo. Para não perderes a vila, guarda uma cópia do código dela.'],
         ['Funciona sem internet?', 'Sim, depois de o abrires uma vez com ligação.'],
         ['Como o instalo?', 'No menu do navegador, escolhe «Instalar» ou «Adicionar ao ecrã principal». No iPhone e no iPad, está no botão Partilhar.'],
@@ -120,17 +127,20 @@ export default {
     privacy: {
       slug: 'privacidade/', label: 'Privacidade',
       title: 'Política de privacidade | Joga com o Conhecimento',
-      description: 'O Joga com o Conhecimento não recolhe nada sobre ti: sem contas, sem anúncios, sem cookies e sem estatísticas. Vê o que fica no teu dispositivo.',
+      description: 'O Joga com o Conhecimento nunca pergunta quem és: sem contas, anúncios nem cookies. A classificação só recebe um nome à sorte e os teus pontos.',
       heading: 'Política de privacidade',
-      intro: '<b>Em poucas palavras: não recolhemos nenhuma informação sobre ti.</b> Não há contas, anúncios, cookies nem estatísticas de visitas.',
+      intro: '<b>Em poucas palavras: não sabemos quem és.</b> Não há contas, anúncios, cookies nem estatísticas de visitas. Para a classificação, o teu dispositivo envia um nome à sorte e os teus pontos.',
       sections: [
         ['O que fica no teu dispositivo', 'A tua vila, a tua carreira de futebol, as faixas etárias que escolheste, o último idioma que usaste e uma cópia dos jogos para funcionarem sem internet. Fica tudo guardado no teu navegador e nada nos é enviado.'],
+        ['O que vai para a classificação', 'Quando começas um jogo, recebes um nome à sorte, como GuardanapoMaluco. A partir da primeira resposta certa, a classificação guarda esse nome, os teus pontos, quando entraste, quando pontuaste pela última vez e uma chave aleatória que prova que os pontos são teus. Toda a gente pode ver o nome e os pontos. A tua faixa etária e as tuas respostas nunca são enviadas.'],
+        ['Sair da classificação', 'Abre a classificação e escolhe «Sair da classificação». O teu nome, os pontos e a chave são apagados de lá, e podes continuar a jogar sem ela.'],
+        ['Onde está a classificação', `Numa base de dados na Supabase, uma empresa que trata de bases de dados. Quando o teu dispositivo fala com ela, a Supabase recebe o teu endereço IP, como acontece em qualquer site. Lê a ${link(LINKS.database, 'política de privacidade da Supabase')}.`],
         ['O código da tua vila', 'Contém a tua vila, a faixa etária e as perguntas que já viste. Não leva nome nem contactos, e só sai do teu dispositivo se o partilhares.'],
         ['Onde estão os jogos', `Os jogos estão alojados no GitHub Pages. Quando os abres, o GitHub recebe o teu endereço IP, como acontece em qualquer site, e guarda-o por segurança. Nós não vemos esses registos. Lê a ${link(LINKS.host, 'declaração de privacidade do GitHub')}.`],
         ['Crianças', 'Os jogos nunca pedem nome, email, fotografia nem outros dados pessoais. Só perguntam a faixa etária, para escolher a dificuldade das perguntas.'],
-        ['Apagar tudo', '«Começar de novo», no menu de cada jogo, apaga a tua vila ou a tua carreira. Para apagar também o idioma e a cópia dos jogos, limpa os dados deste site no navegador.'],
+        ['Apagar tudo', '«Começar de novo», no menu de cada jogo, apaga a tua vila ou a tua carreira. Para apagar também o nome, os pontos, o idioma e a cópia dos jogos, sai primeiro da classificação e depois limpa os dados deste site no navegador. Sem a chave, ninguém consegue saber qual era o teu nome na classificação.'],
         ['Dúvidas', `Escreve-nos ${link(LINKS.report, 'no GitHub')}. Essa página é pública, por isso não deixes lá dados pessoais. O que lá escreveres segue as regras do próprio GitHub.`],
-        ['Alterações', 'Se alguma coisa mudar, esta página vai dizê-lo. Última atualização: 25 de dezembro de 2026.'],
+        ['Alterações', 'Se alguma coisa mudar, esta página vai dizê-lo. Última atualização: 26 de dezembro de 2026.'],
       ],
     },
   },

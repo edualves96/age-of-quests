@@ -6,6 +6,16 @@ export const LINKS = {
   code: 'https://github.com/edualves96/age-of-quests',
   report: 'https://github.com/edualves96/age-of-quests/issues',
   host: 'https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement',
+  database: 'https://supabase.com/privacy',
+};
+
+export const POINTS = 10; // for each right answer, in any game (database/ranking.sql counts in tens too)
+
+// Where the ranking of all the games is: { url, key } of the Supabase project, or null for no ranking.
+// The key is the "publishable" one, made to be seen. Never put a secret key here.
+export const RANKING = {
+  url: 'https://zvzijgbrewpxfqnzvqnm.supabase.co',
+  key: 'sb_publishable_HOZFrbWsSCB1M4PGABtFrA_6YqoB9d-',
 };
 
 export const RULES = {

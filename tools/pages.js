@@ -5,16 +5,18 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LINKS } from '../js/config.js';
+import { LINKS, RANKING } from '../js/config.js';
 import { BANK } from '../js/questions/index.js';
 import { moving, pictures } from './art.js';
 import en from '../site/en.js';
 import pt from '../site/pt.js';
+import { LANGUAGES } from '../js/i18n.js';
 
 export const SITE = 'https://edualves96.github.io/age-of-quests/';
 export const SITES = [en, pt];
 const root = fileURLToPath(new URL('../', import.meta.url));
 
+const words = site => LANGUAGES[site.code]; // those of the games
 const plain = html => html.replace(/<[^>]+>/g, '');
 const attr = text => plain(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const sha = text => `'sha256-${createHash('sha256').update(text).digest('base64')}'`;
@@ -79,8 +81,8 @@ function facts(site, id) {
 function head(site, id) {
   const page = site.pages[id], path = pathOf(site, id), url = SITE + path, home = id === 'home';
   const scripts = home ? [...(site.path ? [] : [CHOOSE_LANGUAGE]), recovery(site.trouble)] : [];
-  // Nothing on these pages may talk to another site: the browser itself keeps the promise made on the privacy page.
-  const policy = `default-src 'none'; script-src ${home ? `'self' ${scripts.map(sha).join(' ')}` : "'none'"}; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'`;
+  // These pages may talk to no other site but the ranking: the browser itself keeps the promise made on the privacy page.
+  const policy = `default-src 'none'; script-src ${home ? `'self' ${scripts.map(sha).join(' ')}` : "'none'"}; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'${home && RANKING ? ` ${RANKING.url}` : ''}; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'`;
   const other = [...SITES.map(s => [s.html, SITE + pathOf(s, id)]), ['pt', SITE + pathOf(pt, id)], ['x-default', SITE + pathOf(en, id)]];
   return lines(
     '<meta charset="utf-8">',
@@ -150,7 +152,7 @@ function home(site, path) {
       ${card(site, 'town', path)}
       ${card(site, 'football', path)}
     </div>
-    <p class="secret"><span aria-hidden="true">?</span><b>${site.games.next.name}</b> ${site.games.next.about}</p>
+${RANKING ? `    <div class="you"><div><h3>${site.ranking.title}</h3><p id="you">${site.ranking.about}</p></div><button class="btn" id="ranking">${words(site).player.open}</button></div>\n` : ''}    <p class="secret"><span aria-hidden="true">?</span><b>${site.games.next.name}</b> ${site.games.next.about}</p>
   </div></section>
 
   <div class="beach"><div class="wide columns">

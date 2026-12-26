@@ -1,5 +1,5 @@
 import './shell.js';
-import { AGES, BANDS, BUILDINGS, ENEMIES, FINAL_BUILDING, RULES } from './config.js';
+import { AGES, BANDS, BUILDINGS, ENEMIES, FINAL_BUILDING, POINTS, RANKING, RULES } from './config.js';
 import * as E from './engine.js';
 import { building, emptyPlot, grove } from './art.js';
 import { Scene, time } from './scene.js';
@@ -7,7 +7,8 @@ import { LANGUAGES, T } from './i18n.js';
 import { exists, wording } from './questions/index.js';
 import { codeFromTown, townFromCode } from './backup.js';
 import { createFootball } from './football/game.js';
-import { $, answerList, closeButton, esc, icon, num } from './ui.js';
+import { PLAYER, comeBack, leave, newcomer, player, ranking, rightAnswer, send } from './player.js';
+import { $, answerList, closeButton, esc, icon, num, plus } from './ui.js';
 
 const SAVE = 'age-of-quests';
 const sheet = $('#sheet');
@@ -254,7 +255,7 @@ function questionPanel() {
   let foot = `<p class="stakes">${stakes(id, view.action)}</p>`;
   if (result) {
     const [tone, text] = verdict(view), next = followUp(view);
-    foot = `<p class="verdict ${tone}" role="status">${text}</p><div class="row"><button class="btn quiet" data-do="close">${T.back}</button>${next ? `<button class="btn" data-ask="${next[0]}">${next[1]}</button>` : ''}</div>`;
+    foot = `<p class="verdict ${tone}" role="status">${text}${plus(result)}</p><div class="row"><button class="btn quiet" data-do="close">${T.back}</button>${next ? `<button class="btn" data-ask="${next[0]}">${next[1]}</button>` : ''}</div>`;
   }
   return `<div class="top plain"><span class="subject" data-cat="${question.cat}">${T.categories[question.cat]} <span class="soft">${fight || T.name(id)}</span></span>${closeButton()}</div>
     <h2 id="sheet-title">${esc(wording(question, T).q)}</h2>${answerList(question, choice, result)}${foot}`;
@@ -282,6 +283,7 @@ function choose(choice) {
   view.choice = choice;
   view.result = E.answer(state, view.id, view.action, choice, Date.now());
   save();
+  if (view.result.right) rightAnswer();
   drawAll();
   if (view.result.right && view.action === 'evolve') scene.celebrate(view.id);
   drawPanel();
@@ -317,11 +319,15 @@ function drawHome() {
     picture.append($('#town'));
     $('#card-town .picture').prepend(picture);
     drawTown(town);
-    $('#town').pauseAnimations(); // on the card it is a picture, which is easier on cheap phones
   }
   card('town', state, () => T.home.town(town.age));
   card('football', football.career, () => T.football.waiting(football.clubName()));
+  drawYou();
 }
+function drawYou() {
+  if (player() && $('#you')) $('#you').innerHTML = you();
+}
+const you = () => T.player.you(esc(player().name), num(player().points));
 
 // Back on the page, the keyboard goes on from the game just left.
 const focusCard = name => $(`#card-${name} .btn`).focus({ preventScroll: true });
@@ -350,6 +356,8 @@ function enter(name, title, begin) {
     document.title = `${title} | ${T.app}`;
     scrollTo(0, 0);
     begin();
+    const given = newcomer();
+    if (given) toast(T.player.hello(given));
   };
   if (!document.startViewTransition || document.hidden) return swap();
   const quick = document.documentElement.classList;
@@ -403,7 +411,6 @@ function play() {
   const away = E.settle(state, Date.now());
   enter('town', 'Age of Quests', () => {
     $('#goal').before($('#town'));
-    $('#town').unpauseAnimations();
     drawAll();
     $('#age').focus({ focusVisible: false });
     announce(away);
@@ -418,6 +425,7 @@ function showMenu(confirming = null) {
   show(`<div class="top plain"><h2 id="sheet-title">Age of Quests</h2>${closeButton()}</div>
     <p>${T.how(RULES.buildMinutes)}</p>
     ${total ? `<p>${T.answered(state.right, total)}</p>` : ''}
+    ${yourPoints()}
     <div class="group"><h3>${T.difficulty}</h3><div class="choices">${BANDS.map(b => `<button class="btn" data-reband="${b.id}" aria-pressed="${b.id === state.band}">${T.bands[b.id]}</button>`).join('')}</div>
       ${T.bands[confirming] ? sure(T.changeAgeAsk(T.bands[confirming]), `data-band="${confirming}"`) : ''}</div>
     <div class="group"><h3>${T.language}</h3><div class="choices">${languageLinks()}</div></div>
@@ -428,6 +436,37 @@ function showMenu(confirming = null) {
       ? sure(T.startOverAsk, 'data-do="wipe"')
       : `<button class="btn quiet" data-do="confirm">${T.startOver}</button>`}</div>`);
   if (confirming) sheet.querySelector('[data-do="menu"]').focus({ focusVisible: false }); // also scrolls to the question
+}
+
+/* The ranking of all the games */
+
+const yourPoints = () => `<div class="group"><p>${you()}</p>${RANKING ? `<button class="btn quiet" data-do="ranking">${T.player.open}</button>` : ''}</div>`;
+
+function rankingPanel(body) {
+  const back = game && `<button class="btn quiet" data-do="${game === 'town' ? 'menu' : 'football-menu'}">${T.backup.back}</button>`;
+  show(`<div class="top plain"><h2 id="sheet-title">${T.player.title}</h2>${closeButton()}</div>${body}${back || ''}`);
+}
+
+async function showRanking() {
+  const mine = view = { mode: 'ranking' }, P = T.player;
+  rankingPanel(`<p role="status">${P.loading}</p>`);
+  const found = await ranking().catch(() => null);
+  if (view !== mine || !sheet.open) return; // closed, or on to something else
+  if (!found) return rankingPanel(`<p role="status">${P.failed}</p>`);
+  const { me, top, players } = found, row = ({ place, name, points }) =>
+    `<li${name === me?.name ? ' class="mine" aria-current="true"' : ''}><b>${num(place)}</b><span>${esc(name).replace(/(?!^)\p{Lu}/u, '<wbr>$&')}</span><span>${P.points(num(points))}</span></li>`;
+  const about = me ? P.place(num(me.place), num(players)) : player()?.out ? P.out : P.notYet;
+  rankingPanel(`<p role="status">${player() ? `${you()} ` : ''}${about}</p>
+    ${top.length ? `<ol class="ranking">${top.map(row).join('')}${me && !top.some(t => t.name === me.name) ? row(me) : ''}</ol>` : ''}
+    <p class="stakes">${P.rule(POINTS)}</p>
+    ${me ? `<button class="btn quiet" data-do="leave">${P.leave}</button>` : player()?.out ? `<button class="btn" data-do="come-back">${P.comeBack}</button>` : ''}`);
+}
+
+function askLeave(failed) {
+  view = { mode: 'leave' };
+  rankingPanel(`<p>${T.player.leaveAsk}</p>${failed ? `<p class="verdict bad" role="alert">${T.player.failed}</p>` : ''}
+    <div class="row"><button class="btn quiet" data-do="ranking">${T.player.stay}</button><button class="btn danger" data-do="leave-now">${T.player.leave}</button></div>`);
+  sheet.querySelector('[data-do="ranking"]').focus({ focusVisible: false });
 }
 
 /* The football game: its first question and its menu. The rest is in js/football/game.js */
@@ -449,6 +488,7 @@ function showFootballMenu(confirming = null) {
   show(`<div class="top plain"><h2 id="sheet-title">${W.title}</h2>${closeButton()}</div>
     <p>${W.menuHow}</p>
     ${right + wrong ? `<p>${W.answered(right, right + wrong)}</p>` : ''}
+    ${yourPoints()}
     <div class="group"><h3>${T.difficulty}</h3><div class="choices">${BANDS.map(b => `<button class="btn" data-recareer="${b.id}" aria-pressed="${b.id === band}">${T.bands[b.id]}</button>`).join('')}</div>
       ${T.bands[confirming] ? sure(W.changeAgeAsk(T.bands[confirming]), `data-career="${confirming}"`) : ''}</div>
     <div class="group"><h3>${T.language}</h3><div class="choices">${languageLinks()}</div></div>
@@ -546,6 +586,10 @@ sheet.addEventListener('click', e => {
     check: () => checkCode(),
     open: () => start(view.town),
     install: async () => { await install(); if (game === 'football') showFootballMenu(); else showMenu(); },
+    ranking: () => showRanking(),
+    leave: () => askLeave(),
+    'leave-now': async () => { button.disabled = true; try { await leave(); showRanking(); } catch { askLeave(true); } },
+    'come-back': () => { comeBack(); showRanking(); },
     'football-menu': () => showFootballMenu(),
     'football-confirm': () => showFootballMenu('wipe'),
     'football-wipe': () => { football.wipe(); goHome(); showFootballStart(); },
@@ -559,6 +603,7 @@ sheet.addEventListener('close', () => {
   if (id) scene.focus(id);
 });
 $('#menu').addEventListener('click', () => showMenu());
+$('#ranking')?.addEventListener('click', showRanking);
 
 /* Time passing */
 
@@ -606,6 +651,7 @@ setInterval(beat, 500);
 document.addEventListener('visibilitychange', beat);
 // Open in two tabs? Follow whichever one was played last.
 addEventListener('storage', e => {
+  if (e.key === PLAYER) { if (!game) drawYou(); return; }
   if (e.key === football.key) {
     if (sheet.open && game === 'football') sheet.close();
     const there = football.reload();
@@ -659,6 +705,7 @@ drawWords();
 state = load();
 drawHome();
 route();
+send(); // points from the last time without internet
 // These were once panels of the home screen, with addresses such as .../age-of-quests/#privacy
 if (['#about', '#privacy'].includes(location.hash)) location.replace($(`[data-page="${location.hash.slice(1)}"]`).href);
 window.started = true; // see tools/pages.js
